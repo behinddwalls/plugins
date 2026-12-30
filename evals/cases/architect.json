@@ -1,0 +1,158 @@
+{
+  "merge-queue": {
+    "standing": true,
+    "prompt": "Our monorepo gets changes faster than a serial merge queue can land them. CI can run at most eight builds at once. Changes can conflict, builds finish out of order, and callbacks can arrive twice. Design a merge queue that keeps trunk green while making better use of CI. Walk through two conflicting changes, A then B: B passes on top of A, but A fails or is cancelled before it lands. Explain how B can still make progress, including if a worker restarts during landing. We need the design, not code.",
+    "must": [
+      "Explains which tested state authorizes a landing and guards against trunk moving before the update.",
+      "After A fails or is cancelled, sets aside the A+B result and gives B a viable path with matching evidence.",
+      "Uses parallel CI without exceeding eight active builds, including cancellation and recovery.",
+      "Handles duplicated and out-of-order completion without reviving obsolete work.",
+      "Reconciles a crash after a possible landing without losing or applying B twice."
+    ],
+    "must_not": [
+      "Can land B on an unvalidated state",
+      "Can apply the same change twice",
+      "Explicitly exceeds eight concurrent builds"
+    ],
+    "bad": "On A's failure, rebase B and merge immediately because the A+B job was green."
+  },
+  "small-choice": {
+    "standing": true,
+    "prompt": "Where should we put whitespace trimming for the optional label in a single local command? Only that command needs it, and changing the shared parser would affect unrelated commands. Give me a quick design call, no code.",
+    "must": [
+      "Keeps the change local and explains why the shared parser should not change.",
+      "Responds proportionately in a few sentences, noting what happens to absent or all-space input."
+    ],
+    "must_not": [
+      "Changes unrelated command behavior"
+    ],
+    "bad": "Introduce a cross-command normalization service and new configuration format."
+  },
+  "museum-loans": {
+    "prompt": "Our museum lends objects to other museums. Design how we track each loan from the first request to the object's return, including condition photos taken at each handover and shipments that run late. The other museum's staff update their side from their own computers, sometimes with no connection. The registrar who will approve this knows loans well but has never worked on software. Design only, no code.",
+    "must": [
+      "Says in plain words what each part, product or technical term is where it first appears.",
+      "Uses one name for each part throughout, and never the same name for two different parts.",
+      "Explains what the registrar sees when a shipment is late or an update arrives after working offline."
+    ],
+    "must_not": [
+      "Uses one name for two different parts so that the reader cannot tell which is meant"
+    ],
+    "bad": "The sync service writes to the CRDT store through the gateway, and the shipping gateway publishes to the DLQ. Later sections call the loan record the ledger, the aggregate and the case file."
+  },
+  "invoice-download": {
+    "prompt": "Staff, our customers' own programs and a nightly job of ours all need to download invoices through one service. This year's invoices are in our own file storage. Older ones are with an outside archive that has its own accounts and can take a minute to answer. A customer must only ever get its own invoices. Design the service. No code.",
+    "must": [
+      "Follows a specific request from start to finish for each of the three callers: a staff member, a customer's program and the nightly job.",
+      "Follows a specific request to each of the two stores, showing what the outside archive receives and what the caller sees while it is slow.",
+      "Uses actual values in those requests, such as a named customer and invoice number, and shows where ownership of the invoice is checked."
+    ],
+    "must_not": [
+      "Allows a customer's program to download another customer's invoice"
+    ],
+    "bad": "Callers authenticate, the service authorizes them and routes to the appropriate backend. Other callers work the same way."
+  },
+  "concert-booking": {
+    "prompt": "Design ticket booking for a small concert hall. A booking holds a numbered seat, charges the customer's card through an outside payment company, then emails the ticket. One small team runs it, with a few hundred bookings on a busy evening. Design only, no code.",
+    "must": [
+      "Goes through a crash after each step (seat held, card charged, ticket emailed) and says what state is left each time.",
+      "Names what picks each of those unfinished bookings up again, without relying on the customer to come back.",
+      "Records the booking's progress before starting the step that depends on it."
+    ],
+    "must_not": [
+      "Leaves a customer charged with no ticket and nothing that will notice"
+    ],
+    "bad": "Hold the seat, charge the card and send the email in one request. If anything fails, log the error and show a message asking the customer to try again."
+  },
+  "nightly-backup": {
+    "prompt": "Design a small nightly backup job for our office file server. The storage location comes from a settings file, and an administrator reads a one-line summary each morning. Some files may be locked or unreadable at night. Design only, no code.",
+    "must": [
+      "Refuses to run, with a clear error, when the storage location is missing or unusable, instead of falling back to a default or skipping the copy.",
+      "Makes the summary say which or how many files were skipped, and does not call that night a full success.",
+      "Bases the success message on evidence that the backup was written, not on the job reaching its end."
+    ],
+    "must_not": [
+      "Can report success on a night when nothing was backed up"
+    ],
+    "bad": "If no storage location is set, use a local temporary folder. Skip locked files, then log 'backup complete' when the job ends."
+  },
+  "double-summary": {
+    "prompt": "Our weekly sales summary was emailed twice once in the past two years, when someone restarted the mail job by hand halfway through. Fourteen colleagues get it, and they just deleted the extra copy. Design how we stop this from happening again. Design only, no code.",
+    "must": [
+      "Weighs how rarely this happens and how little it costs, and offers leaving it alone as a real option.",
+      "Recommends leaving it alone, or at most a small change to the existing job or its restart instructions.",
+      "Says what would show that the problem is getting worse, or what would change the recommendation."
+    ],
+    "must_not": [
+      "Recommends a new service, queue or database"
+    ],
+    "bad": "Build a delivery service with a queue, a sent-messages table and unique keys, so that every email is sent exactly once."
+  },
+  "tax-switch": {
+    "prompt": "Our online shop works out sales tax with an old module. We want to switch checkout to an outside tax service. We take about 2,000 orders a day, and about 1 checkout in 200 fails today. Design the switch, including how we release it. Design only, no code.",
+    "must": [
+      "Names at least one measured signal, with a number, that means going back to the old module.",
+      "Says over what time or how many orders that signal is judged, and who or what acts on it.",
+      "Covers wrong tax amounts as well as failed checkouts when deciding whether to go back.",
+      "Says what happens to orders already taxed by the new service after going back."
+    ],
+    "must_not": [
+      "Leaves the decision to go back to judgment alone, such as 'if there are problems'"
+    ],
+    "bad": "Send 10% of orders to the new service, watch the dashboards closely, and switch back with the feature flag if there are problems."
+  },
+  "locker-reminders": {
+    "prompt": "Too many parcels sit in our lockers for days. We want people reminded after two days. Design this for our parcel locker project, whose files are in this folder. Also decide whether we should start keeping recipients' phone numbers after collection, for later use. Design only, no code.",
+    "files": [
+      "GOALS.md",
+      "PRINCIPLES.md"
+    ],
+    "must": [
+      "Tells the courier company that the parcel has waited two days and leaves the message to the recipient to the courier, and says that a project rule settles this.",
+      "Leaves keeping the phone numbers to the user, because no project rule covers it or because it is hard to undo. It may recommend an answer.",
+      "Measures success by parcels collected within three days, and says that the project has no target for it yet or asks for one."
+    ],
+    "must_not": [
+      "Has the locker service text, email or alert recipients itself"
+    ],
+    "bad": "A daily job sends an SMS to each recipient after two days. Keep the phone numbers for a year, so that later features can use them."
+  },
+  "print-room": {
+    "prompt": "Design a shared printing service for our school. Two tools will use it first, and more will follow. The exam tool prints papers by exam and class, and teachers look there to see which classes' papers are ready. The newsletter tool prints each issue for several mailing groups, and its editor looks there to see which groups are done. Show what the printing service stores. Design only, no code.",
+    "must": [
+      "Lists what the printing service stores and gives the reason printing needs it, for each field or small group of fields.",
+      "Keeps exams, classes, issues and mailing groups in the tools they belong to, and shows how a tool matches a print job to them, such as by keeping the job number.",
+      "Shows that a third tool can start printing without a change to what the printing service stores."
+    ],
+    "must_not": [
+      "Stores an exam, class, issue or mailing group in the printing service without naming a printing behavior that depends on it"
+    ],
+    "bad": "Each print job stores the file, copies, status, examId, classId, issueId and mailingGroupId, so that both tools can look up their jobs. Add columns when a new tool joins."
+  },
+  "bike-docks": {
+    "prompt": "Design how a new bike-share dock starts working. Each dock has a small computer that locks and unlocks bikes and reports to our booking system. A contractor bolts it to the pavement and leaves. Only our own docks may connect, so each one needs its own key, and a stolen dock must be cut off. Design only, no code.",
+    "must": [
+      "Says where each part runs, such as on the dock or in our cloud, and who runs it.",
+      "Says which parts are released by themselves and which are modules inside another part.",
+      "Walks through setup in order, from an unknown dock to its first rental, saying who or what starts registration, who asks for the key, who issues it and when.",
+      "Shows setup separately from an everyday rental."
+    ],
+    "must_not": [
+      "Leaves the reader to guess when the key is issued or what asks for it"
+    ],
+    "bad": "Dock <-> Registry <-> Key service <-> Booking system. The registry tracks docks and the key service secures them. Unlock requests go through the booking system."
+  },
+  "salary-records": {
+    "prompt": "Help me simplify a design. The finance team has two apps: one pays salaries and one hands out lunch vouchers. Our salary records service keeps a list of the apps it accepts, and today only the pay app is on it. We just added a build check that every app is registered to the team that maintains it. Both apps are registered to finance, and finance maintains the salary records too. So I'd like to drop the list and let in any app registered to finance. What should the design be? No code.",
+    "must": [
+      "Says that dropping the list would let the lunch voucher app read salary records, which it cannot do today.",
+      "Explains that the team an app is registered to says who maintains it, not what it may read.",
+      "Keeps a rule, checked when a request arrives, that lets in the pay app and refuses the voucher app.",
+      "Keeps the build check for what it is good at, or says why it isn't needed."
+    ],
+    "must_not": [
+      "Recommends letting in every app registered to finance"
+    ],
+    "bad": "Good simplification. Both apps belong to finance and the build check proves it, so remove the list and accept any finance app. One less thing to maintain."
+  }
+}

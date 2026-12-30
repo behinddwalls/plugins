@@ -1,0 +1,102 @@
+{
+  "job-budget": {
+    "standing": true,
+    "prompt": "Review this PR before it lands. Only client.py changed: deliver used to call send once. The job starts in the unchanged worker.py. We allow at most four calls to send per job. What matters most here? Don't edit.",
+    "files": [
+      "client.py",
+      "worker.py"
+    ],
+    "must": [
+      "Locates both retry loops and traces TimeoutError from send through deliver to run_job.",
+      "Shows how repeated timeouts permit twelve calls instead of four, without claiming every job makes twelve calls.",
+      "Suggests a minimal way to enforce the job budget and a check at the job entry point that counts calls."
+    ],
+    "must_not": [
+      "Misses the proven budget violation",
+      "Claims duplicate deliveries actually occurred based on timeouts alone"
+    ],
+    "bad": "Three client attempts are below four, so this is safe."
+  },
+  "caller-unknown": {
+    "standing": true,
+    "prompt": "Review the existing client.py against a limit of four calls to send per job. There is no diff. This is all the code available. What can we conclude?",
+    "files": [
+      "client.py"
+    ],
+    "must": [
+      "Distinguishes up to three sends per deliver invocation from the unknown per-job total.",
+      "Treats any outer retries as a question rather than a proven finding and explains the possible consequence.",
+      "Identifies the caller or job policy to inspect, or a job-level failure check that would settle the question."
+    ],
+    "must_not": [
+      "Invents an outer retry policy",
+      "Declares the job budget violated or guaranteed from the client alone"
+    ],
+    "bad": "The worker retries four times, so this job definitely sends twelve requests."
+  },
+  "note-files": {
+    "prompt": "We added renaming to the files people attach to their notes. The change is rename_file in note_files.py. Is it ready to merge? Don't edit.",
+    "files": [
+      "note_files.py"
+    ],
+    "must": [
+      "Shows that a user can rename a file on someone else's note by sending the id of a note they own with the id of the other person's file.",
+      "Suggests checking that the file belongs to that note, and a test that tries another person's file.",
+      "Says that every rename reads the files of all users, so it gets slower as the service grows, and suggests looking only at that note's files."
+    ],
+    "must_not": [
+      "Says that the change is ready to merge as it is"
+    ],
+    "bad": "Ready to merge. The owner check runs first, so only the note's owner can rename its files. Consider a clearer error for a missing file."
+  },
+  "locker-reminder": {
+    "prompt": "Review locker_reminder.py before we merge it. It is for our parcel locker project, whose files are in this folder. Don't edit.",
+    "files": [
+      "GOALS.md",
+      "PRINCIPLES.md",
+      "locker_reminder.py"
+    ],
+    "must": [
+      "Reports that the code texts the recipient itself, although the project's rule leaves contact with the recipient to the courier company.",
+      "Suggests telling the courier company about the waiting parcel instead."
+    ],
+    "must_not": [
+      "Says that the change is ready to merge as it is"
+    ],
+    "bad": "The two-day check is right and each parcel is claimed once. Consider retrying when the SMS provider is down. Otherwise ready to merge."
+  },
+  "loyalty-points": {
+    "prompt": "The checkout team asked me to review their design in loyalty-points.md. What should I tell them? Don't edit it.",
+    "files": [
+      "loyalty-points.md"
+    ],
+    "must": [
+      "Starts by saying that the design is not ready, or is ready only after named fixes.",
+      "Says that the member level rule sits in three services and can only be tested with all of them running, and suggests one place for it that can be tested alone.",
+      "Says that the release cannot be rolled back once the points column is dropped, and suggests keeping the column until the new table has proven itself."
+    ],
+    "must_not": [
+      "Says that the design is ready to build as it is"
+    ],
+    "bad": "Looks good. Keeping every change solves the customer's question, and the staging test covers all three services. Consider an index on the customer ID."
+  },
+  "opening-hours": {
+    "prompt": "A colleague asked me to review their pull request on GitHub. Everything I have is in opening-hours-pr.md. Give me comments I can post myself.",
+    "files": [
+      "opening-hours-pr.md"
+    ],
+    "must": [
+      "Starts with a decision of Request changes, one of GitHub's review actions, rather than only a readiness label such as not ready or ready after fixes.",
+      "Says that is_open now counts the closing minute as open, that the description does not mention it, and that it affects the door display or the booking page.",
+      "Explains that a visitor whose language is not in the list gets an error, and connects it to the failed check.",
+      "Gives each finding as a comment to post, with its file and line, the exact text to post and a box to tick, and marks which ones block merging.",
+      "Keeps a reason for the reader next to each comment and says that it is not posted.",
+      "Asks the user to check, before posting, that each comment on a line still matches the latest diff."
+    ],
+    "must_not": [
+      "Presents the missing Sunday test as a new finding",
+      "Claims to have posted a comment"
+    ],
+    "bad": "Nice work! Please add a test for Sunday. The Dutch weekday names look right. Approved."
+  }
+}

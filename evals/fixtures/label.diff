@@ -1,0 +1,9 @@
+--- a/src/checkout/labels.py
++++ b/src/checkout/labels.py
+@@ -4,5 +4,5 @@
+ LABELS = {
+     "pay": "Pay now",
+-    "address": "Delivery adress",
++    "address": "Delivery address",
+     "back": "Back to basket",
+ }

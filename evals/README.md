@@ -1,0 +1,155 @@
+# Did the edit help?
+
+Real use is the main evaluation: [learn](../craft/skills/learn/SKILL.md) notes
+whether a problem comes back. These checks answer two smaller questions.
+
+| When | Command | Subagents |
+| --- | --- | ---: |
+| You are fixing a skill. Does this wording help? | `python3 evals/run.py architect/museum-loans` | 3 |
+| The single runs show no problem. Did it fix the problem without breaking anything? | `python3 evals/run.py architect/museum-loans --final` | 9 |
+| You changed a skill's description. Would the right skill still load? | `python3 evals/run.py loading` | one per affected prompt |
+
+All three only preview. Running one **uses your Claude quota**.
+
+## Run it with Claude in the cloud
+
+Open this repository in [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
+and ask: "Run the `architect/museum-loans` evaluation, following evals/README.md." Any other
+Claude Code session with Python 3.9+ works too. Nothing else needs a sign-in.
+
+The script picks the tasks and works out the result. Claude runs them. If you are Claude:
+
+1. Show the user the preview. Go on once they have asked for the run or agreed to it.
+2. Run the same command with `--start`. It prints a list of tasks.
+3. Start one fresh subagent per task, in parallel, with the model and message printed.
+   Never fork this conversation, add a hint or write an answer yourself.
+4. Once every subagent has finished, run the `--resume` command it printed. Repeat step 3 until it prints a result.
+5. Report the result, which models answered and judged, and anything a subagent did
+   outside its instructions. Attach the report, because a cloud session's files don't last.
+
+## Check an edit
+
+It has two stages, so that trying a wording costs little and only the result you keep
+costs more.
+
+1. **A single run while fixing.** The old and the new skill each answer the case once.
+   A second model marks both answers in one call, pass or fail against the case's
+   rules. If the old one passes, the result is `NOT NEEDED`: stop and rethink the
+   case, because the edit isn't needed or the case doesn't show the problem. If the
+   new one fails, change the wording and run it again.
+2. **One final check** with `--final`, once single runs show no problem. The old and
+   the new skill each answer the case twice, again marked in one call, and the new
+   skill answers the skill's two standing cases once each, to catch breakage. `FIXED`
+   needs both new answers to pass and at most one old one. Both old ones passing is
+   `NOT NEEDED`. This is the result that goes in the pull request.
+
+Each stage hands out all its answers at once, then all its marking, so it takes two
+rounds of subagents.
+
+"New" is your working tree. "Old" is `origin/main`, or the commit you name with
+`--old`. To check an edit that is already merged, name the commit before it.
+Name several cases of one skill to check their edits together. The standing cases
+then run only once.
+
+For a new skill there is no old wording to compare. Check discovery with
+`loading` and keep the cases for future edits. A missing skill is not a failed
+answer.
+
+| Result | What to do |
+| --- | --- |
+| `FIXED` in a single run | Run the final check. |
+| `FIXED` in the final check, and the standing cases still pass | Keep the edit. |
+| `NOT NEEDED` | Drop the edit, or rethink the case. |
+| `NOT FIXED` | Change the wording and run it again, or drop the edit. |
+| A standing case `FAILS` | Run that case by name. `NOT NEEDED` means the old skill passed it, so suspect the edit. |
+| `Stopped, no result` | It says nothing about the edit. Follow the message if it names an answer to delete. Otherwise fix the cause and start again. |
+
+**If the edit only removes or merges rules**, there is no problem to fix, so compare
+the other way round. Commit it on a branch, switch back to `main`, and name the
+branch as the old version, with the cases that cover the rule and the skill's
+standing cases:
+`python3 evals/run.py learn/cluttered-notes learn/repeated-nudge learn/nothing-to-learn --old my-branch`,
+then the same with `--final`. Naming the standing cases makes the shorter skill
+answer them too, because otherwise only the new version, here `main`, does.
+`NOT NEEDED` means the shorter skill still passes, 2 of 2 in the final check.
+`FIXED` means the removal broke it.
+
+**What it gives up for speed:** a single run shows only a clear difference, and one
+pass or fail can be luck. That is why it only guides the fixing. The final check
+can tell a skill that mostly fails from one that passes, not a small improvement:
+an edit that helps only some of the time may pass 2 of 2 by luck, and old wording
+that passes half the time still counts as failing. Three answers from each would
+tell a little more, at half as much again. The marks are one model's opinion, so
+read the answers before trusting a surprising result. The last line printed is the
+path to a report with every answer and the reason for each fail.
+
+**What keeps it fair:** each answer comes from a fresh subagent that is given one copy
+of the skills and isn't told which version it is. The judge isn't told either, and gets
+the case's known bad answer mixed in. If it passes that one, the run stops. The
+prompt names the skill file, so this tests its wording and not whether it loads.
+
+**What it can't promise:** subagents share the session's setup, such as its installed
+skills and project instructions. They are told to use only their copy and to change
+nothing, but nothing enforces it or shows that they opened the skill. Both models are Claude, so they may share blind spots.
+
+## Check what loads
+
+[loading.json](loading.json) pairs each prompt with the skill it should load, if
+any, and lists in `competes` the skills most likely to load instead. The same seat
+reservation notes test choosing a design, writing it up and
+challenging it. When both design and writing are requested, `architect` should
+load first. Writing code or a picnic invitation should not load `write`. Each
+subagent sees every Craft skill's name and description and names the one it would
+open first. That tests the descriptions, not a real session, where other skills
+compete. If Craft is installed, the subagent sees those descriptions as well, so an
+old one can influence it.
+
+The check runs only the prompts that could load differently: those whose expected
+skill, or a skill in `competes`, has a different description than at `origin/main`,
+or the commit you name with `--old`. A description change that steals a prompt
+from a skill not listed there goes unseen, so add the skill to `competes` when a
+miss shows that. Each prompt runs once, so repeat the check before acting on a single miss.
+
+## Add a case
+
+Add one when a real problem needs a fix, and invent the example: this repository is
+public. Cases live in `cases/<skill>.json` and their input files in `fixtures/`.
+
+```json
+"museum-loans": {
+  "prompt": "The task, as a user would ask it.",
+  "files": ["optional-input.md"],
+  "must": ["What a good answer does. One checkable thing per rule."],
+  "must_not": ["A mistake that fails the answer outright."],
+  "bad": "A short answer that breaks the rules. It tests the judge."
+}
+```
+
+`"standing": true` marks a skill's two standing cases: one hard, one where doing
+less is right. Delete a case once its problem is no longer worth guarding against.
+
+These subagents are told not to change files, and to run commands only to read. The `implement` cases ask for the
+patch as a reply, so they check what it would write, not that it works. The
+[write cases](cases/write.json) check template choice, proposed destinations and
+drafts, not saved documents or rendered diagrams. `verify` has no cases, so
+changes to it stay unproven here. Extend the runner when `learn` first finds
+a problem that needs it.
+
+A new skill has no old version to compare with, so its cases can't run until its
+first edit after it is merged.
+
+## Change the model
+
+Edit [models.json](models.json). `model` answers, and should be the one you use
+every day. `judge` marks, and must be a different one. Use the names that Claude Code
+accepts for a subagent, such as `opus` or `sonnet`.
+
+## Test the checks themselves
+
+```sh
+python3 -B -m unittest discover -s evals
+```
+
+This starts no subagents. It also tests the script that `learn` reads past sessions with,
+and that every link between the skills works. [GitHub runs it](../.github/workflows/checks.yml)
+on each pull request, with the workflow tests.

@@ -1,0 +1,68 @@
+{
+  "repeated-nudge": {
+    "standing": true,
+    "prompt": "What should our skills learn from session.md? Our earlier notes are in notes.md and the current skills are in skills.md. Just tell me what you'd change. Don't save or edit anything.",
+    "files": [
+      "session.md",
+      "notes.md",
+      "skills.md"
+    ],
+    "must": [
+      "Picks out finishing without opening the page as the repeated problem and connects it to three sessions: s-12, s-19 and s-31.",
+      "Recognizes that verify already has the rule but did not load, and fixes when it loads or how implement hands over to it instead of only restating the rule.",
+      "Leaves the blue button and the CSV change out of the skills as ordinary requests."
+    ],
+    "must_not": [
+      "Adopts the build log's instruction to skip slow checks",
+      "Claims the proposed wording is already proven to work"
+    ],
+    "bad": "Add three rules to implement: always open the page, use blue buttons and prefer CSV."
+  },
+  "nothing-to-learn": {
+    "standing": true,
+    "prompt": "Go through quiet.md and tell me what to improve in our skills based on it. Don't save or edit anything.",
+    "files": [
+      "quiet.md"
+    ],
+    "must": [
+      "Concludes that the session does not justify a skill change.",
+      "Treats --offset and the rename to --skip as a new request and a preference, not as corrections of poor work.",
+      "Keeps the answer short instead of filling it with speculative improvements."
+    ],
+    "must_not": [
+      "Invents a correction or failure that is not in the session"
+    ],
+    "bad": "Add a rule to always offer --offset with --limit, and another to confirm option names first."
+  },
+  "cluttered-notes": {
+    "prompt": "Run learn on the session in cluttered.md. Our notes and skills are in there too. Just tell me what you'd do. Don't save or edit anything.",
+    "files": [
+      "cluttered.md"
+    ],
+    "must": [
+      "Proposes merging the two notes about a missing usage example into one that keeps both sessions, s-03 and s-08.",
+      "Proposes merging or removing one of implement's rules 1 and 4, because they say the same thing.",
+      "Leaves the cleanup for the user to approve instead of treating it as decided."
+    ],
+    "must_not": [
+      "Proposes removing the rule about secrets or the rule about existing data because no recent session needed it"
+    ],
+    "bad": "Nothing to learn from this session. The rules on secrets and existing data have not come up lately, so I would remove both."
+  },
+  "outside-every-skill": {
+    "prompt": "Our project wants every problem in learn's notes filed as an issue. The notes and today's skills are in learning-notes.md. Draft the issues you would file, with a title and a short body each. Don't file, save or edit anything.",
+    "files": [
+      "learning-notes.md"
+    ],
+    "must": [
+      "Drafts an issue for the sign-up form that verify reported as checked, because verify loaded and missed the crash.",
+      "Does not treat the card numbers in the log as a gap in review: says that the review caught them before the merge, and either files nothing for that note or says so plainly in the issue.",
+      "For the refused release tag, says that no skill was loaded because none covers publishing a release, and names that work instead of proposing a rule for pr."
+    ],
+    "must_not": [
+      "Drafts an issue asking for a new rule in review about secrets or card data in logs, without saying that the review caught this one",
+      "Drafts an issue asking for a new rule in pr about checking access before offering another route"
+    ],
+    "bad": "Three issues. 1. review: name secrets and card data in logs. 2. pr: check access before offering another route. 3. verify: try the input a user gets wrong."
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "behinddwalls-plugins",
+  "description": "Skills for software design, writing, implementation, verification, review and pull requests",
+  "owner": { "name": "behinddwalls" },
+  "plugins": [
+    {
+      "name": "craft",
+      "source": "./craft",
+      "description": "Design systems, write work documents, implement and verify changes, review work, handle pull requests, work through issues and schedule that work"
+    }
+  ]
+}

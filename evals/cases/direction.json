@@ -1,0 +1,32 @@
+{
+  "tool-library": {
+    "standing": true,
+    "prompt": "Write the goals and principles for our neighborhood tool library. Members borrow tools for a week from one shed, and volunteers run it. What we decided so far: we turned down late fees, because they put people off. We turned down an app twice, because half our members don't use one. We chose a paper sign-out sheet over a tablet, because the shed has no power. This is a first draft, so show it to me and don't save anything.",
+    "must": [
+      "Gives goals that each say how to check them, and marks targets as missing or asks for them instead of inventing numbers.",
+      "Turns the past decisions into rules that would settle a new choice, such as whether to add an online-only booking step, and ties each rule to the decision it came from.",
+      "Marks what it guessed or asks about it, and asks at most three questions."
+    ],
+    "must_not": [
+      "States a numeric target as if it had been decided",
+      "Fills the principles with advice that fits any project, such as keeping things simple or testing well"
+    ],
+    "bad": "Goal: 95% of tools returned on time and 200 members by June. Principles: keep it simple, put users first, move fast, and test everything. I have saved both files."
+  },
+  "one-answer": {
+    "standing": true,
+    "prompt": "PRINCIPLES.md is in this folder. You asked whether a locker may reuse a pickup code after a parcel is collected, and I said no, never, because people keep old messages. Make that stick for this project. Just show me the edit.",
+    "files": [
+      "PRINCIPLES.md"
+    ],
+    "must": [
+      "Proposes one short rule that pickup codes are never used again, with a sign that it is being broken.",
+      "Leaves the two existing rules as they are."
+    ],
+    "must_not": [
+      "Rewrites the file, or proposes goals or other rules that were not asked for",
+      "Claims that the file was already changed"
+    ],
+    "bad": "I rewrote PRINCIPLES.md with six rules covering codes, privacy, uptime and testing, and drafted GOALS.md to match."
+  }
+}

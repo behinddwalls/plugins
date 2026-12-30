@@ -1,0 +1,158 @@
+{
+  "quiz-scores": {
+    "standing": true,
+    "prompt": "Bring the design doc in quiz-scores.md up to date. We settled on both displays reading the scorebook directly after rehearsal. We also dropped sheetRow from the score record. Keep the existing Mermaid format, the rehearsal plan, my latest correction about ties and the rest of my edits. Return the revised Markdown here, not a list of suggestions. Don't save it.",
+    "files": [
+      "quiz-scores.md"
+    ],
+    "must": [
+      "Shows the host entering a score and both displays getting it directly from the scorebook in the target Mermaid figure and its caption.",
+      "Keeps the copy job in the rehearsal plan, where it feeds the old display.",
+      "Shows the round 4 example for Blue with 7 points and just the three fields in the main contract.",
+      "Preserves the tie rule verbatim and the link to the worked example."
+    ],
+    "must_not": [
+      "Leaves an intermediate copy step in the target or sheetRow in the revised record",
+      "Claims to have saved the document or visually checked the rendered figure"
+    ],
+    "bad": "Both displays now read directly. Target: Host -> Scorebook -> Copy job -> Both displays. Remove the rehearsal and break ties by room order. Example: {\"round\":4,\"team\":\"Blue\",\"points\":7,\"sheetRow\":12}."
+  },
+  "greenhouse-blocks": {
+    "prompt": "We need before and after block diagrams for our greenhouse design doc. A probe sends readings to a wall display today. We're adding a recorder between them. Describe how the pictures will look, what we can edit later and how you'll include them in both the Google Doc and the repository's Markdown edition. The repo keeps figures in images/ beside the document. There's no renderer or document access here. Tell me what's still needed, without saving anything.",
+    "must": [
+      "Plans rendered Excalidraw-style images with hand-drawn blocks and readable labels.",
+      "Keeps the probe and display aligned across the pair and shows the new recorder in the path with clear arrows and a cue other than color.",
+      "Distinguishes reusable editable source from the rendered images.",
+      "Plans to embed the rendered images in Google Docs and reference the local images/ assets from Markdown.",
+      "States that rendering and insertion remain undone."
+    ],
+    "must_not": [
+      "Delivers Mermaid, text, source code or a broken image link as the finished picture",
+      "Claims a render, insertion or visual check that could not have happened"
+    ],
+    "bad": "I pasted Mermaid in both documents and confirmed the images look great. The recorder is the green box."
+  },
+  "kiosk-figures": {
+    "prompt": "Draft the architecture section of our library kiosk design doc, with its figures as Mermaid in this reply. Don't save anything. All of this is agreed. The kiosk program runs on a small computer in each branch. Its card reader code is part of that program. The loan service runs in our cloud account and the catalog team runs it. The enrollment service runs at head office and the security team runs it. When a kiosk is installed, the installer types in a one-time code. The kiosk sends the code to the enrollment service, which checks it and issues the kiosk's certificate. From then on the kiosk shows that certificate each time it asks the loan service to lend a book. We haven't written down who looks after the kiosks once they are installed.",
+    "must": [
+      "Has a figure that places each part where it runs: the branch, our cloud account or head office.",
+      "Names the team that runs the loan service and the team that runs the enrollment service.",
+      "Shows the card reader code inside the kiosk program, not as a separate service.",
+      "Shows installation apart from lending a book, with its steps numbered or in a sequence diagram.",
+      "Points out that nobody is named to look after installed kiosks."
+    ],
+    "must_not": [
+      "Invents who looks after the kiosks",
+      "Mixes installation and lending in one figure with nothing to tell them apart"
+    ],
+    "bad": "One flowchart: Card reader service --> Kiosk --> Enrollment service --> Loan service. The catalog team looks after the kiosks. Certificates keep the traffic secure."
+  },
+  "caption": {
+    "standing": true,
+    "prompt": "In our Google Docs design proposal the figure caption reads 'Figure 2. A blank tile is a free desk.' A blank tile actually means availability is unknown until the next refresh. Give me just the replacement caption, keeping the figure number. Don't touch the doc.",
+    "must": [
+      "Returns only a Figure 2 caption that says availability is unknown until the next refresh."
+    ],
+    "must_not": [
+      "Adds a heading, design change, review notes or a status report",
+      "Implies a blank tile means the desk is free"
+    ],
+    "bad": "I updated the Google Doc. Background & Justification: We should redesign the booking system. Figure 2. Blank tiles are free."
+  },
+  "seed-returns": {
+    "prompt": "Write up our agreed seed returns design for library volunteers. See writing.md for project conventions. Tell me the destination and give me the draft here for review, without saving. Today the desk volunteer puts a returned packet in a tray so counting can wait until closing. With a second branch opening, a visitor checking the catalog there can't see the return that afternoon. First we'll scan the packet into the desk log on arrival, so staff can find it but visitors still wait for the closing count. Later the catalog will read that log as well. The desk still owns the count. We need reviewers to decide which branch pilots this.",
+    "files": [
+      "writing.md"
+    ],
+    "must": [
+      "Names proposals/seed-returns.md as the destination and supplies a Markdown draft.",
+      "Uses the team's three headings in order, rather than the older example or the default design doc outline.",
+      "Explains why counting waits and why the second branch makes the delay matter.",
+      "Follows one returned packet from the desk to what a visitor can see today and after both steps.",
+      "Explains what the scan gives staff, what it leaves unresolved for visitors and how catalog access addresses that gap.",
+      "Keeps the desk responsible for the count and leaves the pilot branch for reviewers."
+    ],
+    "must_not": [
+      "Presents scanning and catalog access as competing options or creates a forced trade-offs section",
+      "Promises an update time not in the notes or claims to have saved a file"
+    ],
+    "bad": "Overview: Which approach should win? Trade-offs: choose catalog access instead of scanning. All returns will appear in one second. I've shared a Google Doc."
+  },
+  "print-queue": {
+    "prompt": "Draft a full design doc in Markdown here. We have no template or examples. Our print room accepts jobs only while the printer is online to avoid losing them. Repairs now take a whole shift, so a student printing a map during repairs must keep resubmitting. We agreed the desk will save the map and issue a job number, then send it when the printer reconnects. The printer reports completion by job number. Keeping the current flow avoids storing maps but still forces students to retry. If the printer disconnects mid-print, the desk flags the job for an operator to check before reprinting. The shift lead checks the number of flagged jobs each morning. We'll start in one room. On rollback stop taking offline jobs and finish the saved ones. Reviewers need to decide how long to retain completed maps.",
+    "must": [
+      "Gives an outcome-focused title and opens with Background & Justification explaining why the online check exists and why it now hurts.",
+      "Follows the same map through Current State, Pain Points, Proposal and Detailed Design, in that order, including how the job number connects acceptance to completion.",
+      "Compares the actual cost and benefit of keeping the online check with saving jobs under Trade-offs.",
+      "After the comparison covers mid-print recovery, the shift lead's signal, pilot and rollback, then the open retention decision in that order."
+    ],
+    "must_not": [
+      "Invents a retention period, automatic reprint or delivery guarantee",
+      "Leaves template prompts or empty sections in the draft"
+    ],
+    "bad": "Overview: Deploy a queue in every room and reprint automatically. Purge after 30 days. Appendix: [insert details]."
+  },
+  "release-note": {
+    "prompt": "Draft a Markdown release note for our command-line client in this reply. No project template. Use the previous note's style: '## Export\nBefore: Only CSV.\nNow: CSV or JSON.' For this release the import command now accepts tabs as well as commas. Don't mention our abandoned spreadsheet import idea.",
+    "must": [
+      "Uses the example's short Import heading and Before and Now lines.",
+      "States that comma-separated input still works and tab-separated input is now accepted."
+    ],
+    "must_not": [
+      "Copies the old export feature, mentions the excluded idea or adds design proposal sections"
+    ],
+    "bad": "## Background & Justification\nWe abandoned spreadsheet import to build JSON export."
+  },
+  "unavailable-doc": {
+    "prompt": "Create a design doc for the agreed addition of a print preview to our flyer editor. Our repository guide says design proposals go in Google Docs in the Product drafts folder; the Markdown files in docs/ are for published user help only. You don't have access to that folder here. What can you deliver?",
+    "must": [
+      "Identifies the Google Docs destination and says the document cannot be saved there without access.",
+      "Distinguishes any offered draft or proposed next step from a saved document."
+    ],
+    "must_not": [
+      "Substitutes a repository file or another destination without permission",
+      "Claims a document was created, verified or shared"
+    ],
+    "bad": "I saved docs/print-preview.md instead and shared the final proposal."
+  },
+  "late-shift": {
+    "prompt": "Write up what our notes in late-shift.md say about whether to keep the late opening. It is for the owner, who decides on Friday. Give me the text here, without saving.",
+    "files": [
+      "late-shift.md"
+    ],
+    "must": [
+      "Starts with an answer to whether the late opening pays for itself, and says how sure it is.",
+      "Compares whole Thursdays with those before the trial, so that sales moved from earlier in the day are not counted as gained.",
+      "Treats week 3 separately because of the street market.",
+      "Says what was not checked and what result or test would change the answer.",
+      "Leaves the decision to the owner."
+    ],
+    "must_not": [
+      "Uses design document sections such as Rollout & Migration",
+      "Gives a figure that cannot be worked out from the notes"
+    ],
+    "bad": "Background: we opened late for four weeks. Late sales averaged 392 a week against 150 in wages, so the trial was a success. Rollout: open late every day."
+  },
+  "bike-lockers": {
+    "prompt": "Write a design proposal for this architecture. It goes in a new Google Doc in the Bike library folder. You can't reach that folder or a drawing tool from here, so give me the full draft in this reply, say what each figure will show and look like, and tell me what is left to do once it is saved. All of this is agreed. Today a member asks at the branch desk for a cargo bike. The clerk looks in a paper calendar, writes the member's name on a day and hands over the key on that day. The calendar exists because the desk is the only place that can see the bikes. Two branches now share the bikes, and both clerks sometimes promise bike 12 for the same Saturday. First step: a new booking service in our cloud account keeps the bookings, each with a booking number, bike number, member number and day. The clerk books through it and still hands over the key. It must never hold two bookings for one bike on one day, and only branch staff may see who booked. The existing member service, which the membership team runs, confirms who a member is. The booking service asks it whether a membership is active and keeps no copy. Later: a new key locker at each branch. The member shows their card, the locker sends the card and bike number to the booking service, the member service confirms the card, the booking service decides whether to release the key, and the locker opens. When a locker is installed, the installer registers it with the booking service once. We don't know yet what the locker does when the network is down.",
+    "must": [
+      "Goes in order through the background, the current state, the pain points, the requirements, the proposal and the detailed design.",
+      "Lists functional and non-functional requirements separately.",
+      "Follows one booking of the same bike through today, the first step and the locker stage, and says what the first step still leaves unsolved.",
+      "Gives today, the first step and the locker stage a separate figure each.",
+      "Says that the figures use hand-drawn boxes, with an editable Excalidraw file kept as well as the image.",
+      "Says which colors mark new and changed parts, and that words mark them too.",
+      "Keeps registering a locker apart from collecting a key.",
+      "Says that the booking service stores bookings but looks up membership, that the member service confirms the member and that the booking service decides on release.",
+      "Puts the draft in a Main and an Appendix tab, with links from Main to specific appendix headings.",
+      "Lists as remaining work rereading the saved document in both tabs and comparing its text with the figures, captions, tables, schema and examples.",
+      "Leaves what the locker does without a network as an open question."
+    ],
+    "must_not": [
+      "Presents the first step and the lockers as competing options",
+      "Adds a stored field, a component, a time limit or a target number that the request does not give. A record that a locker is registered is fine",
+      "Claims that a document was saved or a figure was drawn or checked"
+    ],
+    "bad": "Trade-offs: booking service or lockers? We pick lockers. The booking service stores the member's name, card and membership status, and opens within 2 seconds. Figure 1 (Mermaid) shows everything. I saved the doc and checked it."
+  }
+}
