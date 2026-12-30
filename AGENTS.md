@@ -112,11 +112,16 @@ earlier round of `/craft:loop` opened.
 - **It contains the latest `main`.** Otherwise, update it and let the checks run again.
 - **Nobody who can write to this repository has asked to wait.**
 
-Merge with git, because GitHub's merge button and API put another email address on the
-commit. Use `git merge --no-ff` on the latest `main`, with the pull request's title and
-number as the message, and `Closes #<issue>` below it if it builds an issue. Push `main`
-without force. A squash would leave the pull request open, where it keeps its place in the loop.
-Then check that GitHub shows it as merged and that the checks pass on `main`.
+The ruleset on `main` requires a pull request and allows only squash merges. Merge with
+this command, naming the commit you checked and the pull request's title and number:
+
+```sh
+gh pr merge <n> --squash --match-head-commit <sha> --subject "<title> (#<n>)" --author-email 1304001+behinddwalls@users.noreply.github.com
+```
+
+Add `--body "Closes #<issue>"` if it builds an issue. Then check that GitHub shows it as
+merged, that the checks pass on `main` and that the squash commit's author is the
+noreply address. GitHub itself is always its committer.
 
 ## What needs a person
 
