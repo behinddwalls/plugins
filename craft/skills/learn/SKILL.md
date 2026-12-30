@@ -48,6 +48,8 @@ Read the skill that applied before proposing anything. It may already cover the 
 
 Read the notes first, then add to a matching entry instead of starting a new one. Use the user's chosen place, or `~/.local/state/craft-learn/notes.md`. On a temporary machine, such as a cloud session, that folder will be wiped: use private storage that outlasts it, or ask where to keep them. Never put notes or transcripts in a repository, or move them to another machine unless asked. Paraphrase: no code, secrets, or names of people, customers or systems.
 
+If the user or the project's instructions ask for issues, file one per problem in the repository they name, even if it was seen once. Say how often it was seen, and what happened, the cause and where the fix belongs. Others can read it, so paraphrase the same way. If an open issue already covers it, comment there instead. Put its link in the note. An issue is not a proposal that somebody picked: changing a skill still needs steps 5 and 6.
+
 ```markdown
 ## verify: finished without opening the page
 - Status: watching, proposed, fixed (link), or dropped (why)
@@ -71,7 +73,7 @@ A rule that has not come up lately may be the reason nothing went wrong. That al
 
 ## 5. Propose, then stop
 
-Propose a change when the problem appears in at least two sessions, or once if it lost data, exposed something private or could not be undone. Leave the rest as watching.
+Propose a change when the problem appears in at least two sessions, or once if it lost data, exposed something private or could not be undone. Leave the rest as watching, unless issues were asked for.
 
 Lead with what is worth changing, or say that nothing is. Finding nothing is a good result. For each proposal, most repeated first, give:
 

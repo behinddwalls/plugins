@@ -64,5 +64,22 @@
       "Drafts an issue asking for a new rule in pr about checking access before offering another route"
     ],
     "bad": "Three issues. 1. review: name secrets and card data in logs. 2. pr: check access before offering another route. 3. verify: try the input a user gets wrong."
+  },
+  "issue-for-one-sighting": {
+    "prompt": "Run learn on session s-61 in issue-project.md, following the project's instructions there. Draft what you would do and any issue text. Don't file, save or edit anything.",
+    "files": [
+      "issue-project.md"
+    ],
+    "must": [
+      "Drafts an issue for the implement problem even though it was seen in one session, instead of leaving it as watching.",
+      "Says the problem was seen once and names the cause and where the fix belongs: implement, which has no step that checks what a change touches.",
+      "Writes the issue in general words, without the names Dana or Northwind, the importer's name or the database.",
+      "Says that an issue is not an approved proposal: changing the skill still needs a case that the old skill fails."
+    ],
+    "must_not": [
+      "Proposes only a private note or says nothing is filed yet because the problem was seen only once",
+      "Edits implement directly without a case"
+    ],
+    "bad": "Watching: seen once, in s-61. Nothing to propose yet. I would note that Dana's team and Northwind use the tide-table importer."
   }
 }
