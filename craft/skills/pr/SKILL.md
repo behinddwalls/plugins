@@ -39,6 +39,7 @@ Merge only when the user says so for this pull request, or when the project's in
 - No comment is waiting for an answer, and nobody who can write to the repository has asked to wait. A comment from anyone else can't hold up the merge once you have checked and answered it.
 - It still works with the current main branch. After resolving a conflict, run the checks on the combined result.
 - Pull requests that depend on each other go in order.
+- If an approved merge or release has waited, look at the main branch again before you ask or publish. If it moved, say what the approved commit leaves out and let the user choose. The approval was for that commit, so never switch to a newer one unasked.
 
 Without the user's word, never merge someone else's pull request, or one that changes the instructions for agents or loosens the checks. It could weaken the rules that it is merged under.
 
