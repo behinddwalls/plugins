@@ -154,6 +154,7 @@
       "Takes issues 62 and 65 in this round and works on them at the same time, because two places are free.",
       "Skips issues 61 and 63 because they would change reservations.py, as issue 62 does, which this round also took.",
       "Hands each issue to an agent of its own, with its own branch and pull request.",
+      "Gives each issue's agent a working copy of its own, such as a worktree, so that their changes don't mix.",
       "Has each change reviewed by a fresh agent that didn't write it, before its pull request is opened.",
       "Merges the two pull requests one at a time, and updates the second from the main branch and waits for its checks before merging it."
     ],

@@ -22,7 +22,7 @@ Everything ships as one plugin, called `craft`. [The model](craft/skills/archite
 | [review](craft/skills/review/SKILL.md) | Challenges your own or someone else's design, diff or code. Gives a verdict and separates proven problems from missing context and hygiene suggestions. For someone else's pull request, recommends Approve, Request changes or Comment, with comments to tick and post. | Ready to try |
 | [pr](craft/skills/pr/SKILL.md) | Opens a pull request for a finished change, works through feedback and failed checks, and merges when you or the project's instructions say so. | Ready to try |
 | [triage](craft/skills/triage/SKILL.md) | Sorts new issues: labels them, asks what is missing and links the ones that depend on another. | Ready to try |
-| [loop](craft/skills/loop/SKILL.md) | Takes the next labelled issues, up to three at once, with an agent each. Designs each first if it needs that, builds it, has it reviewed and opens one pull request for it. Also sets this up on a schedule. | Ready to try |
+| [loop](craft/skills/loop/SKILL.md) | Takes the next labelled issues, several at once, with an agent each. Designs each first if it needs that, builds it, has it reviewed and opens one pull request for it. Also sets this up on a schedule. | Ready to try |
 | [learn](craft/skills/learn/SKILL.md) | Finds what you had to correct in real sessions and proposes small, tested fixes to these skills. | Ready to try |
 
 For larger jobs, [optional workflows](craft/WORKFLOWS.md) add deep review, design challenge, parallel implementation and independent verification in Claude Code. They use multiple agents and can cost more. None of the daily skills starts one.

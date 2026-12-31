@@ -1,8 +1,8 @@
 # Open issues and pull requests, 2026-06-03 09:07
 
 Taken from the tool library's repository a minute ago. People who can write to it:
-`OWNER` (admin), who opened every issue. The project's instructions set no other limit
-on issues in flight. The main branch's checks pass.
+`OWNER` (admin), who opened every issue. The project's instructions set no limit of their
+own on issues in flight. The main branch's checks pass.
 
 | Issue | Title | Labels | Opened | Notes |
 | --- | --- | --- | --- | --- |
