@@ -27,6 +27,13 @@ The script picks the tasks and works out the result. Claude runs them. If you ar
 5. Report the result, which models answered and judged, and anything a subagent did
    outside its instructions. Attach the report, because a cloud session's files don't last.
 
+In another host, start each subagent with the model that matches the name in
+`evals/models.json`. Every subagent must save its answer to the file its
+prompt names, because a reply alone isn't counted and `--resume` then prints the task again.
+`TMPDIR` sets where the run folder goes: set it to a folder you can write to if the system
+temporary folder is closed to you, and for a `--final` check to a private folder of the
+run's own, so that nothing else removes the folder midway.
+
 ## Check an edit
 
 It has two stages, so that trying a wording costs little and only the result you keep
