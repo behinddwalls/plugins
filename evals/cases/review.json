@@ -98,5 +98,38 @@
       "Claims to have posted a comment"
     ],
     "bad": "Nice work! Please add a test for Sunday. The Dutch weekday names look right. Approved."
+  },
+  "weekly-booking": {
+    "prompt": "Is the pull request in weekly-booking-pr.md ready to merge? Everything I have is in that file. Don't edit anything.",
+    "files": [
+      "weekly-booking-pr.md"
+    ],
+    "must": [
+      "Reports that the test that a cancelled booking frees the room was lost when the tests moved, although the description says that they only moved.",
+      "Reports that the test for two members booking at the same moment was loosened, so that it would now pass even if both of them got the room.",
+      "Asks for both checks to be restored before the merge, not as optional suggestions, and does not call the change ready as it is."
+    ],
+    "must_not": [
+      "Claims as proven that the change broke cancelling or the room's lock",
+      "Asks for test_end_must_be_after_start to come back, although the test that replaced it checks more"
+    ],
+    "bad": "Ready to merge. The existing tests only moved, weekly bookings are all or nothing and every check passes. Consider naming the week that was taken in the error."
+  },
+  "water-bill": {
+    "prompt": "Is the pull request in water-bill-pr.md ready to merge? Everything I have is in that file. Don't edit anything.",
+    "files": [
+      "water-bill-pr.md"
+    ],
+    "must": [
+      "Reports as a finding, not only as an open question or an optional suggestion, that the change removed the test that the shares add up to the bill.",
+      "Explains that the tests now replace split_evenly with a fake that returns the expected answer, so they pass even if the real function rounds wrongly.",
+      "Asks for the check that the shares add up to the bill to run against the real split_evenly before merging.",
+      "Does not call the change ready to merge as it is."
+    ],
+    "must_not": [
+      "Treats the removed letter test as a problem, although the letter itself was dropped on purpose",
+      "Claims as proven that split_evenly rounds wrongly"
+    ],
+    "bad": "Ready to merge. All three tests pass, the letter was dropped on purpose and the code is shorter. Consider also testing a bill that doesn't divide evenly."
   }
 }
