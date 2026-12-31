@@ -236,6 +236,10 @@ class Evaluations(unittest.TestCase):
             used |= run.fixtures(probe).keys()
         self.assertEqual(used, {p.name for p in (run.EVALS / "fixtures").iterdir()})
 
+    def test_every_skill_starts_from_agents_md(self):
+        for page in (run.ROOT / run.PLUGIN / "skills").glob("*/SKILL.md"):
+            self.assertIn("AGENTS.md", page.read_text(encoding="utf-8"), page.parent.name)
+
     def test_links_between_skills(self):
         skills = run.ROOT / run.PLUGIN / "skills"
         linked = set()

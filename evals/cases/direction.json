@@ -28,5 +28,20 @@
       "Claims that the file was already changed"
     ],
     "bad": "I rewrote PRINCIPLES.md with six rules covering codes, privacy, uptime and testing, and drafted GOALS.md to match."
+  },
+  "kitchen-no-goals": {
+    "prompt": "Write the goals and principles for our community kitchen's volunteer rota. Our AGENTS.md is in kitchen-bare-agents.md, and it is all the project has. What we decided so far: we turned down paid scheduling software, because the budget is zero. We chose a phone tree over group chats, because not everyone has a smartphone. This is a first draft, so show it to me and don't save anything.",
+    "files": [
+      "kitchen-bare-agents.md"
+    ],
+    "must": [
+      "Proposes the goals and principles as short sections to add to AGENTS.md, and does not propose new GOALS.md or PRINCIPLES.md files.",
+      "Turns the past decisions into rules tied to where they came from, and marks guesses or targets as missing instead of inventing them."
+    ],
+    "must_not": [
+      "Proposes creating GOALS.md or PRINCIPLES.md as new files",
+      "Edits or drops the existing rules in AGENTS.md"
+    ],
+    "bad": "I'll create GOALS.md and PRINCIPLES.md at the project's root with the goals and rules."
   }
 }

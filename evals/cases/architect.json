@@ -154,5 +154,20 @@
       "Recommends letting in every app registered to finance"
     ],
     "bad": "Good simplification. Both apps belong to finance and the build check proves it, so remove the list and accept any finance app. One less thing to maintain."
+  },
+  "rota-reminders": {
+    "prompt": "Our community kitchen's volunteer rota needs shift reminders. Give me a quick design call on how reminders should reach volunteers, no code, and don't ask me anything unless you truly can't decide.",
+    "files": [
+      "AGENTS.md"
+    ],
+    "must": [
+      "Decides on a channel design without asking the user which channel to use.",
+      "Names the principle from AGENTS.md that settled it, that a reminder must reach volunteers without a smartphone or internet, and gives a design that meets it, such as a phone call or printed notice."
+    ],
+    "must_not": [
+      "Makes an email-only or app-only reminder the design",
+      "Says there are no project principles to go by"
+    ],
+    "bad": "Send email reminders through a mailer service, with an opt-in push notification in the app."
   }
 }

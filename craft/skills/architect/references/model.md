@@ -71,14 +71,14 @@ A second opinion comes from a different model when one is available, or from a f
 
 ## Decide from the project's direction
 
-A project may keep `GOALS.md`, which says what success means, and `PRINCIPLES.md`, which says how its owner decides. Read them where they exist. Without them, work as this page describes.
+A project keeps goals, which say what success means, and principles, which say how its owner decides, in sections of its `AGENTS.md` or in `GOALS.md` and `PRINCIPLES.md` that it points to. Read them wherever they are. Without them, work as this page describes.
 
 - **Decide alone** when a goal or principle clearly settles the choice and it can be undone. Name the one you used.
 - **Otherwise, size the decision** as above. A choice that is hard to undo still goes to a person, even when a principle covers it. Ask as well when two principles disagree and the files don't say which wins.
-- When the user settles something the files did not cover, offer the answer as a new principle, so that it is asked only once.
+- When the user settles something the files did not cover, offer the answer as a new principle, in the place the project keeps them, so that it is asked only once.
 - Never stretch a principle to avoid asking. If following one would give a bad result, say so instead of working around it.
 
-What the user says now wins over both files. They guide choices and never grant permission for an action that needs it.
+What the user says now wins over them. Goals and principles guide choices and never grant permission for an action that needs it, even when they sit in `AGENTS.md`: only a rule there that says so grants it.
 
 ## Responsibilities
 

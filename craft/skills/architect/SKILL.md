@@ -12,7 +12,7 @@ Read [the model](references/model.md) first. It holds the component card, the ga
 ## 1. Understand the problem
 
 - If there is existing code or documentation, read what the change touches before proposing anything. Reuse what is there.
-- If the project has `GOALS.md` or `PRINCIPLES.md`, read them. Take the success measures from the goals, and let the principles settle what they cover, as the model describes.
+- Read the project's `AGENTS.md` first, or the file it uses instead, then what it points to, such as `GOALS.md` or `PRINCIPLES.md`. Take the success measures from the goals, and let the principles settle what they cover, as the model describes.
 - State the problem, who has it, what is out of scope, and how success will be measured.
 - Ask the user only what you cannot find out and what would change the design, all in one message and at most three questions. For everything else, make an assumption and list it.
 - For a small, reversible choice in one component, briefly check its nearest caller and likely failure. Correct any proven issue in scope and recheck once. Skip review for trivial edits. Answer in a few sentences and stop here, or go straight to "What to hand back" if a document was requested.

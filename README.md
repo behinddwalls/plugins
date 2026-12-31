@@ -121,7 +121,7 @@ Only people who can write to the repository can tell it what to build.
 /craft:loop pause the one on acme/web
 ```
 
-Use **direction** when agents keep asking you the same things about a project. It drafts two short files from what you have already decided: `GOALS.md` says what success means, and `PRINCIPLES.md` says how you choose. You correct the drafts before anything is saved. The other skills read the files where they exist and work as before where they don't. An agent then decides alone only when the files clearly settle a choice that can be undone.
+Use **direction** when agents keep asking you the same things about a project. It drafts two short sections from what you have already decided, for the project's `AGENTS.md`: goals say what success means, and principles say how you choose. A project that keeps `GOALS.md` and `PRINCIPLES.md` keeps them. You correct the drafts before anything is saved. Every skill starts from `AGENTS.md`, and the others read goals and principles wherever they are and work as before where there are none. An agent then decides alone only when they clearly settle a choice that can be undone. A principle never grants permission.
 
 ```
 /craft:direction for this project
