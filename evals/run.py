@@ -236,11 +236,17 @@ def descriptions(plugin):
     return found
 
 
-def affected(probes, old, new):
-    """Return the changed descriptions and the prompts that could load differently because of them."""
+def probes_at(ref):
+    """Read the loading prompts as they were at a commit."""
+    return json.loads(git("show", f"{ref}:evals/loading.json"))
+
+
+def affected(probes, old, new, known):
+    """Return the changed descriptions and the prompts to run: those that could load differently because
+    of them, and those that are not among the prompts the old commit already had."""
     before, after = descriptions(old), descriptions(new)
     changed = sorted(s for s in before.keys() | after.keys() if before.get(s) != after.get(s))
-    return changed, [p for p in probes if {p["expect"], *p["competes"]} & set(changed)]
+    return changed, [p for p in probes if {p["expect"], *p["competes"]} & set(changed) or p not in known]
 
 
 def check_loading(run, probes, plugin):
@@ -319,12 +325,14 @@ def main(argv=None):
     probes, cases, standing = [], [], []
     runs = FINAL_RUNS if args.final else 1
     if args.target == ["loading"]:
-        changed, probes = affected(read_json(EVALS / "loading.json"), plugin_at(args.old), new)
-        require(changed, f"No description changed since {args.old}. Use --old to name the commit before the edit.")
-        require(probes, f"No prompt in loading.json expects or competes with {', '.join(changed)}. Add one.")
-        print(f"Old: {args.old}. Changed descriptions: {', '.join(changed)}.")
-        print(f"Which skill would load: the {len(probes)} prompts that expect or compete with those skills, "
-              f"one subagent each on {models['model']}.")
+        changed, probes = affected(read_json(EVALS / "loading.json"), plugin_at(args.old), new,
+                                   probes_at(args.old))
+        require(probes or not changed, f"No prompt in loading.json expects or competes with {', '.join(changed)}. Add one.")
+        require(probes, f"No description changed and no prompt is new since {args.old}. "
+                        "Use --old to name the commit before the edit.")
+        print(f"Old: {args.old}. Changed descriptions: {', '.join(changed) or 'none'}.")
+        print(f"Which skill would load: the {len(probes)} prompts that are new or expect or compete with the "
+              f"changed descriptions, one subagent each on {models['model']}.")
     else:
         targets = list(dict.fromkeys(args.target))
         skill = targets[0].split("/")[0]
