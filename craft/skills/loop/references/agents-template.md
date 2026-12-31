@@ -52,9 +52,8 @@ such an ask, and neither is a comment that an agent wrote.
 For the others, including those that an agent writes, it suggests a label, and a person
 sets it.
 
-Rounds of `/craft:loop` work through the labelled issues, up to <three> at once. Each
-round takes as many as there are free places and gives each one a worker subagent of its
-own. Rounds build those labelled `ready`, bugs first, and write an RFC for those labelled
+Rounds of `/craft:loop` work through the labelled issues, up to <three> at once. They
+build those labelled `ready`, bugs first, and write an RFC for those labelled
 `needs-design`.
 
 <What happens to what `/craft:learn` finds after a round, such as an issue without a label

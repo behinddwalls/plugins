@@ -5,7 +5,7 @@ description: Work through a repository's labelled issues, several at once with a
 
 # Loop
 
-Do one round of a work loop: take as many issues as there are free places, and work on them at the same time, each with a worker of its own. Each issue ends in one pull request or a blocked issue, and a round with nothing to do ends at once. A round either designs or builds an issue, never both. Rounds may also overlap, and claims keep them apart. `/craft:triage` labels new issues. A round only takes issues that already have a label.
+Do one round of a work loop: take as many issues as there are free places, or fewer if the user asks, and work on them at the same time, each with a worker of its own. Each issue ends in one pull request or a blocked issue, and a round with nothing to do ends at once. A round either designs or builds an issue, never both. Rounds may also overlap, and claims keep them apart. `/craft:triage` labels new issues. A round only takes issues that already have a label.
 
 To set up, change or pause a loop instead, follow [setup](references/setup.md), and skip the rest of this page.
 
@@ -121,13 +121,13 @@ If this is an RFC of a significant design without an approval that counts, ask f
 
 Read the project's instructions as they are on the main branch, so that a change can't give itself permission. If they don't say that agents may merge without asking, stop here and leave the pull request to a person.
 
-If they do, follow steps 3 and 4 of `../pr/SKILL.md` and every condition that the project sets. Merge this round's pull requests one at a time, because each has to contain the latest main branch. Other rounds merge too, so the main branch may move while you wait. Update from it each time and wait for the checks again. A clean update needs no new review, but a conflict that you resolve does. If it still can't be merged, or it has to be left to a person, say on the pull request what is missing, and that the issue's label goes back to `needs-review` once that is settled or the pull request is merged. Then swap the label for `blocked`, and stop.
+If they do, follow steps 3 and 4 of `../pr/SKILL.md` and every condition that the project sets. Merge each of this round's pull requests as soon as it is ready, one at a time, because each has to contain the latest main branch. Other rounds merge too, so the main branch may move while you wait. Update from it each time and wait for the checks again. A clean update needs no new review, but a conflict that you resolve does. If it still can't be merged, or it has to be left to a person, say on the pull request what is missing, and that the issue's label goes back to `needs-review` once that is settled or the pull request is merged. Then swap the label for `blocked`, and stop.
 
 After the merge:
 
 - **An RFC:** swap the issue's label for `ready`, so that a later round builds it.
 - **A change:** remove `needs-review` from the closed issue.
-- **If the main branch's checks fail,** run the failed ones once more. If this change caused it, open a pull request from a round branch that undoes it, reopen the issue as `blocked` with the reason, and leave both to a person.
+- **If the main branch's checks fail,** merge nothing more in this round, and run the failed ones once more. If this change caused it, open a pull request from a round branch that undoes it, reopen the issue as `blocked` with the reason, and leave both to a person.
 
 ## If you are blocked
 
