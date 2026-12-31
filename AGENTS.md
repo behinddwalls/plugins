@@ -142,7 +142,8 @@ one of them: only Preetam merges it.
 `/craft:triage` sorts the issues here on a schedule of its own. It labels those that
 people with write access open, and suggests a label for the others, which a person sets.
 Rounds of `/craft:loop` work through the issues labelled `ready` and `needs-design`, up
-to three at once.
+to three at once. Each round takes as many as there are free places and works on them at
+the same time, with a worker subagent each.
 
 After a round of the loop that took an issue, however it ended, follow
 `craft/skills/learn/SKILL.md` for that round only. Instead of keeping private notes or

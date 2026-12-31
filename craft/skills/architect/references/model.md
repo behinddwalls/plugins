@@ -91,7 +91,7 @@ What the user says now wins over both files. They guide choices and never grant 
 | **review** | A verdict on a design or change, and a challenge to it | Proven issues, missing context and useful hygiene suggestions are distinguished |
 | **pr** | A pull request, then the change on the main branch when the user or the project's instructions say so | Main contains the version that was approved and checked, and its checks pass |
 | **triage** | Labels and dependency links for a repository's new issues, or a question | Every new issue has a label or a question, and only a person with write access made a stranger's or an agent's issue buildable |
-| **loop** | One pull request for the next labelled issue, with its design or the change, or a comment that says what blocks it. Its setup runs triage and the rounds on schedules | A fresh reviewer checked it, the project's checks pass, the issue's label says what happens next, and no more issues are in flight than allowed |
+| **loop** | One pull request for each labelled issue that a round takes, up to the free places, with its design or the change, or a comment that says what blocks it. Its setup runs triage and the rounds on schedules | A fresh reviewer checked it, the project's checks pass, the issue's label says what happens next, and no more issues are in flight than allowed |
 
 The implementer makes it work. The verifier determines whether it works. Neither redefines success.
 
