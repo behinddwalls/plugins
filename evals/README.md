@@ -114,7 +114,7 @@ old one can influence it.
 The check runs only the prompts that could load differently: those whose expected
 skill, or a skill in `competes`, has a different description than at `origin/main`,
 or the commit you name with `--old`, and those that `loading.json` has but that commit
-lacks. So a new prompt runs on its own, with no description change. A description change that steals a prompt
+lacks. A new prompt therefore runs on its own, with no description change. A description change that steals a prompt
 from a skill not listed there goes unseen, so add the skill to `competes` when a
 miss shows that. Each prompt runs once, so repeat the check before acting on a single miss.
 

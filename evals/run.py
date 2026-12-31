@@ -238,7 +238,10 @@ def descriptions(plugin):
 
 def probes_at(ref):
     """Read the loading prompts as they were at a commit."""
-    return json.loads(git("show", f"{ref}:evals/loading.json"))
+    try:
+        return json.loads(git("show", f"{ref}:evals/loading.json"))
+    except ValueError:  # a commit from before the file existed
+        return []
 
 
 def affected(probes, old, new, known):
