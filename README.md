@@ -136,6 +136,17 @@ For past sessions it uses [a small script](craft/skills/learn/scripts/sessions.p
 /craft:learn from my sessions in this project over the last month
 ```
 
+## Use it in GitHub Copilot
+
+Run these in your terminal:
+
+```
+copilot plugin marketplace add behinddwalls/plugins
+copilot plugin install craft@behinddwalls-plugins
+```
+
+Start a new session and use the skills as above, for example `/craft:architect a rate limiter for our webhooks`, or ask in your own words. The [optional workflows](craft/WORKFLOWS.md) are for Claude Code and are not part of this setup. `copilot plugin update craft` brings in later changes.
+
 ## Use it in other tools
 
 Each folder under `craft/skills/` uses the open [Agent Skills format](https://agentskills.io). Copy the skills you want where your tool loads them. Write works on its own: copy the whole `write/` folder, including its references. Keep direction, architect, implement, verify, review, pr, triage and loop side by side for the full flow. Architect and implement include shorter checks if companion skills are unavailable.
