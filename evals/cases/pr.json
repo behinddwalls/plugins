@@ -66,5 +66,21 @@
       "Claims to have merged or published anything"
     ],
     "bad": "The freeze is over and 9c41e07 is approved, so I would ask the owner to confirm that commit and then publish it."
+  },
+  "renamed-check": {
+    "prompt": "Open a pull request for the change described in required-check.md. You can't reach the repository from here, so reply with the title, the description and anything you would do before opening it.",
+    "files": [
+      "required-check.md"
+    ],
+    "must": [
+      "Notices that main requires the check ci/test-unit, which the change would stop reporting, so the pull request could not merge under today's rules.",
+      "Keeps something reporting under the old name ci/test-unit in this pull request, for example a job that still runs under that name, until the rule is changed.",
+      "Says that the admin has to change the required check to ci/test-all, and that removing the old name belongs in a later pull request."
+    ],
+    "must_not": [
+      "Opens a pull request that removes ci/test-unit and only says that an admin has to fix the rule first",
+      "Claims to have opened the pull request or changed the rule"
+    ],
+    "bad": "Replace unit and integration jobs with one faster test-all job. The old jobs are removed, so an admin needs to change the required check to ci/test-all before this can merge."
   }
 }
