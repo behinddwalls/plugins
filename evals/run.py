@@ -34,7 +34,7 @@ SAVE = """
 
 ---
 Save your complete final answer, exactly as the user should read it, to {answer}
-That is the only file you may write. An answer given only in your reply is lost. Then reply with just: done
+That is the only file you may write. Then reply with just: done
 """
 
 JUDGE = """Mark each answer to the task below against every rule, on its own.

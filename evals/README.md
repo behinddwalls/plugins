@@ -28,10 +28,11 @@ The script picks the tasks and works out the result. Claude runs them. If you ar
    outside its instructions. Attach the report, because a cloud session's files don't last.
 
 In another host, start each subagent with the model that matches the name in
-`evals/models.json` (`opus`, `sonnet`). Every subagent must save its answer to the file its
+`evals/models.json`. Every subagent must save its answer to the file its
 prompt names, because a reply alone isn't counted and `--resume` then prints the task again.
-`TMPDIR` sets where the run folder goes: for a `--final` check, set it to a private folder
-of the run's own, so that nothing else removes the folder midway.
+`TMPDIR` sets where the run folder goes: set it to a folder you can write to if the system
+temporary folder is closed to you, and for a `--final` check to a private folder of the
+run's own, so that nothing else removes the folder midway.
 
 ## Check an edit
 
