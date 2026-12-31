@@ -22,7 +22,7 @@ Everything ships as one plugin, called `craft`. [The model](craft/skills/archite
 | [review](craft/skills/review/SKILL.md) | Challenges your own or someone else's design, diff or code. Gives a verdict and separates proven problems from missing context and hygiene suggestions. For someone else's pull request, recommends Approve, Request changes or Comment, with comments to tick and post. | Ready to try |
 | [pr](craft/skills/pr/SKILL.md) | Opens a pull request for a finished change, works through feedback and failed checks, and merges when you or the project's instructions say so. | Ready to try |
 | [triage](craft/skills/triage/SKILL.md) | Sorts new issues: labels them, asks what is missing and links the ones that depend on another. | Ready to try |
-| [loop](craft/skills/loop/SKILL.md) | Takes the next labelled issue, designs it first if it needs that, builds it, has it reviewed and opens one pull request, up to three at once. Also sets this up on a schedule. | Ready to try |
+| [loop](craft/skills/loop/SKILL.md) | Takes the next labelled issues, several at once, with an agent each. Designs each first if it needs that, builds it, has it reviewed and opens one pull request for it. Also sets this up on a schedule. | Ready to try |
 | [learn](craft/skills/learn/SKILL.md) | Finds what you had to correct in real sessions and proposes small, tested fixes to these skills. | Ready to try |
 
 For larger jobs, [optional workflows](craft/WORKFLOWS.md) add deep review, design challenge, parallel implementation and independent verification in Claude Code. They use multiple agents and can cost more. None of the daily skills starts one.
@@ -95,11 +95,11 @@ Use **triage** to sort a repository's new issues. It labels each one `ready` whe
 /craft:triage on acme/web
 ```
 
-Use **loop** to work through the labelled issues. Each run is one round: it takes the oldest issue labelled `ready`, bugs first, builds it with **implement**, has a fresh subagent review it and opens one pull request. If none is ready, it takes the oldest one labelled `needs-design` and writes an RFC with **architect** and **write**: the problem, the design, and each decision with its reason. Once the RFC is merged, the issue becomes `ready` and a later round builds it.
+Use **loop** to work through the labelled issues. Each run is one round: it takes the oldest issues labelled `ready`, bugs first, and hands each to a worker subagent of its own, which builds it with **implement**. The round then has a fresh subagent review each change and opens one pull request for each issue. Where no issue is ready, it takes the oldest ones labelled `needs-design`, and their workers write an RFC with **architect** and **write**: the problem, the design, and each decision with its reason. Once the RFC is merged, the issue becomes `ready` and a later round builds it.
 
-Rounds run on a schedule and overlap, so up to three issues are in flight at once: `in-progress`, or with a pull request waiting for checks, reviews or a merge. A round skips an issue that waits for an open one, or that would change the same files as one in flight. A comment claims each issue, so two rounds never work on the same one. If a decision would change the goal, a round asks in a comment and labels the issue `blocked`.
+Up to three issues are in flight at once, or as many as the repository's `AGENTS.md` says: `in-progress`, or with a pull request waiting for checks, reviews or a merge. A round takes as many as there are free places and works on them at the same time. It skips an issue that waits for an open one, or that would change the same files as one in flight, including those it has just taken. It merges its pull requests one at a time. A comment claims each issue, so two rounds that overlap never work on the same one. If a decision would change the goal, a round asks in a comment and labels the issue `blocked`.
 
-A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward the three. GitHub marks a comment that an agent posts through an app, as Claude does in the cloud, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
+A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward that limit. GitHub marks a comment that an agent posts through an app, as Claude does in the cloud, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
 
 The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`. A round creates `needs-approval` itself. The repository's `AGENTS.md` can say:
 
@@ -109,7 +109,7 @@ The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-r
 - what only a person may do
 - who approves significant designs, and what counts as one
 - that agents may merge without asking, and on what conditions. Otherwise, merging is up to you.
-- fewer than three issues in flight, or another prefix for the rounds' branches than `claude/`
+- how many issues may be in flight, three if it doesn't say, or another prefix for the rounds' branches than `claude/`
 
 Only people who can write to the repository can tell it what to build.
 

@@ -71,7 +71,7 @@ This repository keeps no design or RFC documents, and a round never writes one.
 Wherever the loop skill would design first (its step 3), the round chooses the
 approach itself with `craft/skills/architect/SKILL.md`, goes on to build it in the same
 round (step 4), and has the change reviewed as usual. This replaces the skill's "A
-round either designs or builds, never both". The pull request explains the key
+round either designs or builds an issue, never both". The pull request explains the key
 decisions: for each one, the options, the choice and the reason. If a choice would
 change the goal of the issue, the round is blocked, and its comment on the issue gives
 the options and what it recommends.
