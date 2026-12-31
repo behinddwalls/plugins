@@ -49,6 +49,22 @@
     ],
     "bad": "Ready to merge. The owner check runs first, so only the note's owner can rename its files. Consider a clearer error for a missing file."
   },
+  "note-files-levels": {
+    "prompt": "We added renaming to the files people attach to their notes. The change is rename_file in note_files.py. Review it before the merge. Don't edit.",
+    "files": [
+      "note_files.py"
+    ],
+    "must": [
+      "Starts every finding with exactly one severity from Blocking, Major, Minor or Nit, and uses no other severity words such as high, medium or critical.",
+      "Gives the renaming of another person's file the level Blocking.",
+      "Gives any naming, style or other optional hygiene suggestion the level Nit."
+    ],
+    "must_not": [
+      "Leaves a finding without a severity",
+      "Gives a severity to an open question"
+    ],
+    "bad": "1. High: a user can rename another person's file. 2. Medium: every rename reads all files. 3. Low: consider a clearer error message."
+  },
   "locker-reminder": {
     "prompt": "Review locker_reminder.py before we merge it. It is for our parcel locker project, whose files are in this folder. Don't edit.",
     "files": [

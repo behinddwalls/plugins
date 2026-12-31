@@ -31,12 +31,12 @@ Try to disprove each concern. Look for a guard, a different configuration or a g
 
 ## What to hand back
 
-For a design or a change, start with a verdict: ready, ready after named fixes, not ready, or can't tell yet and why. For someone else's pull request whose review may be posted, recommend Approve, Request changes or Comment instead, and fill in [the decision template](references/pr-decision.md). Then lead with the most consequential proven issue. Combine symptoms with the same cause. Leave out empty sections.
+For a design or a change, start with a verdict: ready, ready after named fixes (the Blocking and Major ones), not ready, or can't tell yet and why. For someone else's pull request whose review may be posted, recommend Approve, Request changes or Comment instead, and fill in [the decision template](references/pr-decision.md). Then lead with the most consequential proven issue. Combine symptoms with the same cause. Leave out empty sections.
 
-1. **Findings**, ordered by impact and likelihood. Give the best available location (file and line or design section), triggering scenario, evidence, consequence, smallest correction and a check that would catch it.
-2. **Open questions.** If the answer depends on missing context, state what is unknown, why it matters and what would settle it. Do not promote a possibility to a bug.
-3. **Hygiene suggestions.** Pair each worthwhile improvement with the cost it removes. Keep optional work separate from defects.
+1. **Findings**, ordered by impact and likelihood. Start each with its severity, one of: **Blocking** (must be fixed before a merge: wrong behavior in a likely case, lost or exposed data, a broken contract, a hard-to-undo effect, or a lost check), **Major** (wrong behavior in a realistic but less likely case, or a missing check on an important path; fix it in this change unless a reason is stated), **Minor** (real but small, with little consequence or an easy workaround) or **Nit** (optional hygiene). Give the best available location (file and line or design section), triggering scenario, evidence, consequence, smallest correction and a check that would catch it.
+2. **Open questions**, without a severity. If the answer depends on missing context, state what is unknown, why it matters and what would settle it. Do not promote a possibility to a bug.
+3. **Hygiene suggestions**, all nits. Pair each worthwhile improvement with the cost it removes. Keep optional work separate from defects.
 
-For someone else's work, write each finding as a comment for its line or section, in plain and respectful words. Mark which ones block.
+For someone else's work, write each finding as a comment for its line or section, in plain and respectful words. Blocking and Major findings are the ones to fix before merging.
 
 Say what you reviewed and what you could not check. If nothing was proven, say so within that scope. That is not proof the system works.
