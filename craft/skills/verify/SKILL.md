@@ -18,7 +18,7 @@ For each measure, choose your own input, interface and expected result **before*
 ## 2. Try the change
 
 - Confirm you are running the changed version. Use a local or approved test environment and disposable data. Do not deploy, touch production data, or trigger real payments or messages. If you cannot isolate a check safely, mark it blocked.
-- Use the actual screen, command, API, or public library call. Try the normal case, the most damaging likely failure, and any boundary the measure depends on. Check the state left behind, not just the response. For example, after a rate limit rejects a request, check that no delivery was queued.
+- Use the actual screen, command, API, or public library call. Try the normal case, the most damaging likely failure, and any boundary the measure depends on. Check the state left behind, not just the response. For example, after a rate limit rejects a request, check that no delivery was queued. Give any check that can hang (a prompt, a lock, a server) a time limit of its own, so later checks still run. Report reaching it as a failed check, with what was still running.
 - Compare actual numbers with the requested limits under the stated conditions. Only then compare notes with the implementer. A mock, a build or someone else's test report cannot prove a path you did not exercise.
 
 ## What to hand back
