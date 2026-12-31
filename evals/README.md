@@ -7,7 +7,7 @@ whether a problem comes back. These checks answer two smaller questions.
 | --- | --- | ---: |
 | You are fixing a skill. Does this wording help? | `python3 evals/run.py architect/museum-loans` | 3 |
 | The single runs show no problem. Did it fix the problem without breaking anything? | `python3 evals/run.py architect/museum-loans --final` | 9 |
-| You changed a skill's description. Would the right skill still load? | `python3 evals/run.py loading` | one per affected prompt |
+| You changed a skill's description or added a prompt. Would the right skill load? | `python3 evals/run.py loading` | one per affected prompt |
 
 All three only preview. Running one **uses your Claude quota**.
 
@@ -113,7 +113,8 @@ old one can influence it.
 
 The check runs only the prompts that could load differently: those whose expected
 skill, or a skill in `competes`, has a different description than at `origin/main`,
-or the commit you name with `--old`. A description change that steals a prompt
+or the commit you name with `--old`, and those that `loading.json` has but that commit
+lacks. A new prompt therefore runs on its own, with no description change. A description change that steals a prompt
 from a skill not listed there goes unseen, so add the skill to `competes` when a
 miss shows that. Each prompt runs once, so repeat the check before acting on a single miss.
 

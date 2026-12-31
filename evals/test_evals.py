@@ -22,6 +22,7 @@ class Evaluations(unittest.TestCase):
         self.passes = lambda text: "new wording" in text  # what the judge accepts
         self.picks = lambda prompt: "none"
         self.asked = []  # the loading prompts handed out
+        self.old_probes = run.read_json(run.EVALS / "loading.json")  # the prompts the old commit had
         # The old plugin differs from the new one in a single line of architect.
         new = run.plugin_at()
         self.versions = {None: dict(new, **{"skills/architect/SKILL.md":
@@ -53,7 +54,8 @@ class Evaluations(unittest.TestCase):
         out = io.StringIO()
         with patch("tempfile.tempdir", str(self.home)), contextlib.redirect_stdout(out), \
                 patch("run.git", lambda *args: b"" if args[0] == "status" else b"abc1234\n"), \
-                patch("run.plugin_at", lambda ref=None: self.versions[ref]):
+                patch("run.plugin_at", lambda ref=None: self.versions[ref]), \
+                patch("run.probes_at", lambda ref: self.old_probes):
             return run.main(list(args)), out.getvalue()
 
     def check(self, *args):
@@ -197,7 +199,7 @@ class Evaluations(unittest.TestCase):
         for args, message in ((["architect/museum-loans", "--old", "same"], "is the same"),
                               (["architect/museum-loans", "--old", "renamed"], "There is no architect skill at renamed"),
                               (["architect/nope", "--old", "before"], "Not in the architect cases"),
-                              (["loading", "--old", "same"], "No description changed since same"),
+                              (["loading", "--old", "same"], "No description changed and no prompt is new since same"),
                               (["loading", "--old", "extra"], "No prompt in loading.json expects or competes with extra"),
                               (["architect/museum-loans", "review/job-budget", "--old", "before"], "Not in the architect cases"),
                               (["verify/any", "--old", "before"], "No cases for verify")):
@@ -221,6 +223,15 @@ class Evaluations(unittest.TestCase):
         self.assertEqual(code, 1)
         self.assertIn("expected none, got architect", out)
         self.assertIn("got an unclear reply (I would open review)", out)
+
+    def test_loading_new_prompts(self):
+        # A prompt that the old commit lacks runs even when no description changed.
+        self.versions["before"] = self.versions[None]
+        self.old_probes = self.old_probes[1:]
+        self.picks = lambda prompt: "none"
+        code, out, report = self.check("loading", "--old", "before", "--start")
+        self.assertEqual(len(self.asked), 1)
+        self.assertIn("Result: 0 of 1", report)
 
     def test_committed_cases(self):
         used = set()
