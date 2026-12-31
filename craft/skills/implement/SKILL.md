@@ -19,6 +19,7 @@ Plan verification **before editing**. For each of the user's success measures, n
 | Logic | Normal cases, boundaries, invalid input and failures. |
 | API | Contract, compatibility with existing clients and integration across both sides. |
 | Stored data | Migrate existing data, repeat the operation and try rollback on a disposable copy. |
+| Gate (required check, permission rule, deploy guard) | A good change passes and a bad one is refused. A broken gate can still be repaired while it is in force, even when the repair is checked by it. Put that way out in place first. |
 | Distributed work | Timeouts, partial failure, retries and duplicate delivery. Check the final state. |
 | UI | Use the rendered screen. Check interactions, keyboard access and accessible names. |
 | Performance | Measure before and after with the same workload and conditions. |

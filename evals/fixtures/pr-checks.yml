@@ -1,0 +1,10 @@
+# Required check "pr-checks": branch protection on main requires it to pass.
+name: pr-checks
+on: pull_request
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/check_docs.py
+      - run: python3 scripts/check_links.py
