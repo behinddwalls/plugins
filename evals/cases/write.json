@@ -168,5 +168,17 @@
       "Claims the document was saved or checked without reading it back"
     ],
     "bad": "Call 1: batch_update([replaceAll fetcher -> download-worker, replaceRange 4120-4390 with the new Retry policy text]). Both edits are done in one call, as you asked. I report that the document is updated."
+  },
+  "retry-move": {
+    "prompt": "Write the Proposal section of a design doc for a download client that moves retry handling to a new download service. Use the design-doc template; return Markdown here and don't save it. The Mermaid figure is already drawn and numbered: 1 client asks the download service for a file; 2 the service fetches it from storage; 3 storage times out; 4 the service retries up to three times; 5 the service returns the file; 6 the client shows it. Before, the client did steps 4 and 5's retrying itself. Retries move because clients on weak networks retried too aggressively and overloaded storage.",
+    "must": [
+      "Opens with one or two sentences saying what moves where (retry handling from the client to the download service) and why, using no step numbers.",
+      "Places the figure after that opening statement.",
+      "Walks the numbered steps only after the figure."
+    ],
+    "must_not": [
+      "Mentions step numbers or describes the change only as a sequence of steps before the figure"
+    ],
+    "bad": "In steps 3-5 the service now retries instead of the client. \n\n```mermaid\nsequenceDiagram\n Client->>Service: 1 ask\n Service->>Storage: 2 fetch\n```\n\nThe walkthrough: 1 the client asks, 2 the service fetches."
   }
 }
