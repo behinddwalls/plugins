@@ -10,7 +10,7 @@ Explain why the current system exists, what the problem is, who it affects and w
 
 ## Current State
 
-Explain the existing architecture. Then follow one concrete request from the person who starts it to the result they see. Name the owners of the data and actions along the way.
+Explain the existing architecture and show its figure before walking its numbered steps. Then follow one concrete request from the person who starts it to the result they see. Name the owners of the data and actions along the way.
 
 ## Pain Points
 
@@ -22,7 +22,7 @@ List what the design must do (**functional**) apart from how well it must do it 
 
 ## Proposal
 
-State the change and the intended outcome. Show the proposed architecture and what each part is responsible for. Walk the same request through it from start to finish. Make clear what changes, what stays and what is out of scope. For a design in stages, give each stage its own subsection and figure, as [writing style](../writing-style.md) describes.
+State the change and its outcome in a sentence or two, without step numbers. Then show the proposed architecture and what each part is responsible for, and only after it walk the same request through from start to finish. Make clear what changes, what stays and what is out of scope. For a design in stages, give each stage its own subsection and figure, as [writing style](../writing-style.md) describes.
 
 ## Detailed Design
 
