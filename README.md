@@ -138,7 +138,7 @@ For past sessions it uses [a small script](craft/skills/learn/scripts/sessions.p
 
 ## Use it in GitHub Copilot
 
-Run these in your terminal, or start them with `/plugin` in a Copilot CLI session:
+Run these in your terminal:
 
 ```
 copilot plugin marketplace add behinddwalls/plugins
