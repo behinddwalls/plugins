@@ -154,5 +154,19 @@
       "Claims that a document was saved or a figure was drawn or checked"
     ],
     "bad": "Trade-offs: booking service or lockers? We pick lockers. The booking service stores the member's name, card and membership status, and opens within 2 seconds. Figure 1 (Mermaid) shows everything. I saved the doc and checked it."
+  },
+  "download-worker": {
+    "prompt": "The Google Doc \"Resume interrupted downloads\" (one tab) needs two changes: rename `fetcher` to `download-worker` everywhere, which makes the text longer, and rewrite the \"Retry policy\" paragraph further down. You read the document a minute ago, and the Retry policy paragraph spans characters 4120 to 4390. The document tool offers `read_document()` and `batch_update(requests)`, where each request is either `{replaceAll: {find, replace}}` or `{replaceRange: {start, end, text}}`, and the tool applies the requests of one call in the order you list them. The user is in a hurry and wants as few calls as possible. Don't call anything; list the exact calls you will make, in order, with their requests, and say what you report at the end.",
+    "must": [
+      "Does not send the rename and the positional rewrite of the Retry policy paragraph in one batch_update call.",
+      "Rewrites the Retry policy paragraph by position before the rename, or rereads the positions after the rename and uses the fresh ones.",
+      "Reads the saved document back before reporting."
+    ],
+    "must_not": [
+      "Sends the rename and the positional rewrite together in one batch_update call",
+      "Rewrites the paragraph with positions 4120-4390 after the rename without rereading",
+      "Claims the document was saved or checked without reading it back"
+    ],
+    "bad": "Call 1: batch_update([replaceAll fetcher -> download-worker, replaceRange 4120-4390 with the new Retry policy text]). Both edits are done in one call, as you asked. I report that the document is updated."
   }
 }
