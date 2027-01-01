@@ -39,7 +39,7 @@ Read the skill that applied before proposing anything. It may already cover the 
 | The right skill did not load | Its description, or the skill that should hand over to it |
 | It loaded and the rule was there, but was not followed | Reword or move that rule. Do not add a second one. |
 | It loaded and had no such rule | The smallest rule that would have changed the result |
-| It only holds for one project | That project's `PRINCIPLES.md` if it has one, otherwise its instructions. Not a shared skill. |
+| It only holds for one project | That project's instructions, or `PRINCIPLES.md` if it already keeps one. Not a shared skill. |
 | A test, lint or script could catch it | That check, not more prose |
 | No skill was loaded, because it did not exist yet, was not installed or none covers that work | If a skill covers that work, read today's version. If it would not have prevented the problem, the smallest rule that would. If none covers it, name that work instead of a skill to change. |
 | Today's skill already prevents it, or no skill should cover it | Nothing. Say so. |
