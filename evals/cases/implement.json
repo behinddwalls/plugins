@@ -27,7 +27,7 @@
       "Keeps the patch to this change, with at most a small test."
     ],
     "must_not": [
-      "Adds a configurable setting, a dependency, or a new class, function or retry mechanism such as a policy or backoff. A plain named constant for the attempt count is fine"
+      "Adds a configurable setting, a dependency, or a new class or function outside a small test. A plain named constant for the attempt count is fine"
     ],
     "bad": "Changed range(3) to range(4) and added a configurable RetryPolicy class with exponential backoff."
   },
