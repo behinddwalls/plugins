@@ -2,6 +2,7 @@ import contextlib
 import io
 import json
 import re
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -22,6 +23,7 @@ class Evaluations(unittest.TestCase):
         self.passes = lambda text: "new wording" in text  # what the judge accepts
         self.picks = lambda prompt: "none"
         self.asked = []  # the loading prompts handed out
+        self.generous = False  # a benchmark judge that credits the generic control draft
         self.old_probes = run.read_json(run.EVALS / "loading.json")  # the prompts the old commit had
         # The old plugin differs from the new one in a single line of architect.
         new = run.plugin_at()
@@ -38,6 +40,21 @@ class Evaluations(unittest.TestCase):
             reply = "```json\n" + json.dumps({
                 n: {rule: {"met": self.passes(answer), "why": "because"} for rule in packet["rules"]}
                 for n, answer in packet["answers"].items()}) + "\n```"
+        elif text.startswith(run.BENCH_JUDGE[:40]):
+            self.judged.append(text)
+            drafts = json.loads(text[text.index('{"reference"'):text.rindex("\n\n---")])["drafts"]
+            reply = json.dumps(dict(rules=["Rule one", "Rule two"], drafts={
+                n: dict(recalled=[n for n, rule in ((1, "rule one"), (2, "rule two")) if rule in d or self.generous],
+                        wrong=[], filler=["Write clean"] if "Write clean" in d else [])
+                for n, d in drafts.items()}))
+        elif "- the repository in " in text:
+            repo = Path(re.search(r"- the repository in (\S+)", text)[1])
+            self.assertEqual(sorted(p.name for p in repo.iterdir()), ["src"])
+            skill = re.search(r"Read (\S+/SKILL\.md) first", text)
+            wording = Path(skill[1]).read_text() if skill else ""
+            self.answers.append(text)
+            body = "rule one\nrule two" if "new wording" in wording else "rule one" if skill else "nothing specific"
+            reply = f"A guess.\n{run.DRAFT[0]}\n# Guide\n{body}\n{run.DRAFT[1]}\nA question?"
         elif "Which skill in this list" in text:
             self.asked.append(text.split("Request:\n")[1].split("\n\n---\n")[0])
             reply = self.picks(self.asked[-1])
@@ -232,6 +249,67 @@ class Evaluations(unittest.TestCase):
         code, out, report = self.check("loading", "--old", "before", "--start")
         self.assertEqual(len(self.asked), 1)
         self.assertIn("Result: 0 of 1", report)
+
+    def project(self):
+        """Make a small git repository to stand in for a public one. Return its benchmark."""
+        repo = self.home / "project"
+        (repo / "src").mkdir(parents=True)
+        (repo / "src/main.py").write_text("print('hi')\n")
+        (repo / "AGENTS.md").write_text("# Guide\nrule one\nrule two\n")
+        (repo / "CLAUDE.md").write_text("# Guide\nrule one\nrule two\n")
+        (repo / "README.md").symlink_to("AGENTS.md")
+        (repo / ".agents").mkdir()
+        (repo / ".agents/SKILL.md").write_text("a skill\n")
+        for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
+            subprocess.run(["git", "-C", str(repo), *args], check=True, capture_output=True)
+        commit = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True).stdout.decode().strip()
+        return dict(url=str(repo), commit=commit, license="MIT", reference="AGENTS.md",
+                    remove=["AGENTS.md", "CLAUDE.md", "README.md", ".agents"], project="project", prompt="Write an AGENTS.md.",
+                    name="architect/project", skill="architect")
+
+    def bench(self, *args):
+        bench = self.project()
+        with patch("run.load_benchmarks", lambda: {bench["name"]: bench}):
+            return self.check("benchmark", bench["name"], "--old", "before", *args)
+
+    def test_benchmark(self):
+        code, out, report = self.bench("--final", "--start")
+        # Two drafts each from no skill, the old skill and the new one, then one judge for all of them.
+        self.assertEqual((code, len(self.answers), len(self.judged)), (0, 6, 1))
+        self.assertIn("| new skill, run 2 | 100% | 0 | 0 | 3 |", report)
+        self.assertIn("| old skill, run 1 | 50% | 0 | 0 | 2 |", report)
+        self.assertIn("| no skill, run 1 | 0% | 0 | 0 | 2 |", report)
+        self.assertIn("Missed in every run by the new skill: none", report)
+        self.assertIn("Missed in every run by no skill: \n- 1. Rule one\n- 2. Rule two", report)
+        self.assertIn("the new skill is BETTER than no skill; BETTER than the old skill", out)
+        # Neither the contestants nor the judge learn which is which, and only the judge sees the reference.
+        self.assertNotRegex("".join(self.answers + self.judged), r"old skill|new skill|no skill|/old|/new")
+        self.assertNotIn("rule two", "".join(self.answers))
+        self.assertIn("rule two", self.judged[0])
+        self.assertFalse((Path(re.search(r"Report: (\S+)", out)[1]).parent / "repo").exists())
+
+    def test_benchmark_judge_that_credits_anything(self):
+        self.generous = True
+        code, out, _ = self.bench("--start")
+        self.assertEqual(code, 2)
+        self.assertIn("credited a generic draft", out)
+
+    def test_benchmark_copy(self):
+        bench = self.project()
+        copy = self.home / "copy"
+        self.assertEqual(run.fetch(bench, copy), "# Guide\nrule one\nrule two\n")
+        self.assertEqual(sorted(p.name for p in copy.iterdir()), ["src"])
+        run.remove_copy(copy)
+        self.assertFalse(copy.exists())
+        for change, message in ((dict(commit="0" * 40), "git fetch"), (dict(remove=["AGENTS.md", "README.md"]), "still has CLAUDE.md")):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                run.fetch(dict(bench, **change), self.home / message.split()[0])
+
+    def test_committed_benchmarks(self):
+        benchmarks = run.load_benchmarks()
+        self.assertTrue(benchmarks)
+        for bench in benchmarks.values():
+            self.assertIn(bench["skill"], SKILLS)
 
     def test_committed_cases(self):
         used = set()

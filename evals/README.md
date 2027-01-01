@@ -1,15 +1,16 @@
 # Did the edit help?
 
 Real use is the main evaluation: [learn](../craft/skills/learn/SKILL.md) notes
-whether a problem comes back. These checks answer two smaller questions.
+whether a problem comes back. These checks answer three smaller questions.
 
 | When | Command | Subagents |
 | --- | --- | ---: |
 | You are fixing a skill. Does this wording help? | `python3 evals/run.py architect/museum-loans` | 3 |
 | The single runs show no problem. Did it fix the problem without breaking anything? | `python3 evals/run.py architect/museum-loans --final` | 9 |
 | You changed a skill's description or added a prompt. Would the right skill load? | `python3 evals/run.py loading` | one per affected prompt |
+| How does the skill do on a real project, against no skill? | `python3 evals/run.py benchmark agents-md/submitqueue --final` | 5 to 7 |
 
-All three only preview. Running one uses the host's model quota.
+All of them only preview. Running one uses the host's model quota.
 
 ## Run it
 
@@ -118,6 +119,41 @@ or the commit you name with `--old`, and those that `loading.json` has but that 
 lacks. A new prompt therefore runs on its own, with no description change. A description change that steals a prompt
 from a skill not listed there goes unseen, so add the skill to `competes` when a
 miss shows that. Each prompt runs once, so repeat the check before acting on a single miss.
+
+## Benchmark on a real project
+
+A case is invented, so it shows one problem. A benchmark shows how a skill does on a real
+project, against what its own maintainers wrote. [benchmarks.json](benchmarks.json) pins each
+public repository once, under `repos`: its URL, a commit, its license, the reference file
+that the drafts are compared with, and what to `remove` from the copy, such as the
+reference and other instructions for agents. Each entry under `benchmarks` names a
+skill, a pinned repository and the prompt, so any skill can use the same pin.
+
+At `--start`, the script fetches the pinned commit, without its history and without the
+removed paths, and stops if a copy of the reference is left. The reference stays out of
+the copy. The contestants draft the file from the copy in fresh subagents: no skill, the
+old skill where `--old` has a different one, and the new skill. Each drafts once, or twice
+with `--final`. One judge on the other model gets the reference and every draft, mixed in
+with a generic control draft, and isn't told which is which. It lists the reference's
+load-bearing rules, the ones an agent new to the project would get wrong, then marks for
+each draft the rules it recalls, its wrong or unsupported claims and its filler. The
+script counts each draft's lines. If the judge credits the control draft with the
+reference's rules, the run stops. The result is a table per draft, the rules each
+contestant missed in every run, and whether the new skill is `BETTER`, `WORSE` or `MIXED`
+against each other contestant. The copy is deleted at the end.
+
+**What it can't promise:** the rules come from one judge's reading of one project's file,
+the contestants can't see review history, and two drafts each show only a clear
+difference. Read the drafts before acting on a close result.
+
+**Nothing from the project is committed.** The report and the drafts quote it, so keep
+them in the session's files, and put only the numbers and short descriptions of the
+missed rules in the pull request.
+
+**Bump a pin** by changing its `commit` line, once the project's reference has changed in
+a way that matters. Run the benchmarks that use it on the old and on the new pin, and
+put both results in the pull request. The reference is read from the same commit, so
+both stay fixed until then.
 
 ## Add a case
 

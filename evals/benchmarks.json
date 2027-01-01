@@ -1,0 +1,17 @@
+{
+  "repos": {
+    "submitqueue": {
+      "url": "https://github.com/uber/submitqueue",
+      "commit": "4b56b87cf2adae044395394c60f6ea84d53ee2fb",
+      "license": "Apache-2.0",
+      "reference": "AGENTS.md",
+      "remove": ["AGENTS.md", "CLAUDE.md", ".agents", ".claude"]
+    }
+  },
+  "benchmarks": {
+    "agents-md/submitqueue": {
+      "repo": "submitqueue",
+      "prompt": "Write an AGENTS.md for this repository."
+    }
+  }
+}
