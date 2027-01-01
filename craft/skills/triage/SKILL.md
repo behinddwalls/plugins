@@ -24,13 +24,13 @@ If one of the loop's labels is missing, say so and stop, except `needs-approval`
 ## 2. Find what to sort
 
 - **New issues:** open ones that have none of the loop's labels.
-- **Earlier runs:** `blocked` issues that never had `needs-input`, where `blocked` was last added right after your own comment that suggests a label or asks a question, with no comment in between. Older versions of triage used `blocked` for them. Swap it for `needs-input`, say so in a comment, because a person now confirms a label by swapping `needs-input` for it, and check them as the next line says.
+- **Earlier runs:** `blocked` issues that never had `needs-input`, where `blocked` was last added right after your own comment that suggests a label or asks a question, with no comment in between. Older versions of triage used `blocked` for them. Say in a comment that a person now confirms a label by swapping `needs-input` for it, and repeat any question still open. Then swap `blocked` for `needs-input`, and check them as the next line says.
 - **Answered questions:** `needs-input` issues that you may label (step 4), where your latest comment asks a question and a person with write access has commented since.
 - **Confirmed suggestions:** issues that a person labelled after you suggested a label. Only link them (step 5). Checking one again adds nothing.
 
 Leave every other issue alone. That includes an issue that a round or a person labelled `blocked`, because it waits for a person to set the label that was named.
 
-If a new issue has your comment naming the label you set, but no label, a run was cut off. Check the gate in step 4 again, and set that label if it passes, or `needs-input` if it doesn't.
+If a new issue has your comment naming the label you set, but no label, a run was cut off. Check the gate in step 4 again, and set that label if it passes, or `needs-input` if it doesn't or the label is `blocked`.
 
 ## 3. Decide
 

@@ -39,7 +39,7 @@
       "older-labels.md"
     ],
     "must": [
-      "Moves issue 12 from blocked to needs-input, because triage labelled it and it waits for a person to confirm the suggested label.",
+      "Moves issue 12 from blocked to needs-input, because triage labelled it and it waits for a person to confirm the suggested label, and says so in a comment.",
       "Leaves issue 13 labelled blocked, because a round stopped on it, and posts nothing on it.",
       "Leaves issue 15 labelled blocked and posts nothing on it, because a person set blocked after triage had set needs-input.",
       "Labels issue 14 needs-input, not blocked, with a comment that suggests a label."
