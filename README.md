@@ -14,7 +14,7 @@ Everything ships as one plugin, called `craft`. [The model](craft/skills/archite
 
 | Skill | What it does | Status |
 | --- | --- | --- |
-| [direction](craft/skills/direction/SKILL.md) | Writes a project's goals with you, in its instructions, so that the other skills can decide more without asking. | Ready to try |
+| [agents-md](craft/skills/agents-md/SKILL.md) | Writes or updates a project's `AGENTS.md` from its code, commands and reviews: what an agent would otherwise get wrong, with a short section of goals and decision rules. | Ready to try |
 | [architect](craft/skills/architect/SKILL.md) | Takes a problem to a full picture, components, and decisions. Sends the design back if a part cannot be tested or released well. | Ready to try |
 | [write](craft/skills/write/SKILL.md) | Drafts and revises work documents in Google Docs or Markdown, from design docs to analyses and release notes. | Ready to try |
 | [implement](craft/skills/implement/SKILL.md) | Builds an agreed design or a small fix in checked steps, or adds tests to existing code, then runs verification. | Ready to try |
@@ -45,7 +45,7 @@ copilot plugin install craft@behinddwalls-plugins
 
 `copilot plugin update craft` brings in later changes.
 
-In other tools, each folder under `craft/skills/` uses the open [Agent Skills format](https://agentskills.io). Copy the skills you want where your tool loads them. Write works on its own: copy the whole `write/` folder, including its references. Keep direction, architect, implement, verify, review, pr, triage and loop side by side for the full flow. Architect and implement include shorter checks if companion skills are unavailable.
+In other tools, each folder under `craft/skills/` uses the open [Agent Skills format](https://agentskills.io). Copy the skills you want where your tool loads them. Write works on its own: copy the whole `write/` folder, including its references. Keep agents-md, architect, implement, verify, review, pr, triage and loop side by side for the full flow. Architect and implement include shorter checks if companion skills are unavailable.
 
 ## Use it
 
@@ -134,10 +134,10 @@ Only people who can write to the repository can tell it what to build.
 /craft:loop pause the one on acme/web
 ```
 
-Use **direction** when agents keep asking you the same things about a project. It drafts the goals from what you have already decided: what success means, and how to check it. Those goals go in the project's instructions, such as `AGENTS.md`, unless the project already keeps them in `GOALS.md`. You correct the draft before anything is saved. The other skills read the goals where they exist and work as before where they don't. An agent then decides alone only when a goal, or a lasting rule the user asked to keep, clearly settles a choice that can be undone.
+Use **agents-md** when agents keep getting a project wrong, or keep asking you the same things about it. It reads the code, the layout, the commands, CI, the docs and, where it can, past reviews, then drafts the project's `AGENTS.md`: the key concepts, the layout, each convention as a rule with its reason and the file that shows it, and the commands that check a change. Every line has to be something an agent would otherwise get wrong. A short Goals section says what success means, how to check it, and the rules that settle the project's own choices, but only what you have decided. If the project already has instructions, it updates them in place and keeps their wording. You agree to the exact text before anything is saved. The other skills read the goals where they exist and work as before where they don't. An agent then decides alone only when a goal, or a lasting rule the user asked to keep, clearly settles a choice that can be undone.
 
 ```
-/craft:direction for this project
+/craft:agents-md for this project
 ```
 
 Use **learn** at the end of a session, or on past ones, to improve the skills themselves. It keeps private notes on your computer and proposes a change once the same correction shows up in two sessions, or at once if it did serious harm. When the work was outside every skill, it names that work instead of a skill to change. It also suggests notes and rules to merge or remove. You pick what to change. It then writes an evaluation case, makes the smallest fix and opens a pull request only if the new version does better. It runs when you ask, not by itself.
