@@ -114,7 +114,7 @@ Up to three issues are in flight at once, or as many as the repository's `AGENTS
 
 A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward that limit. GitHub marks a comment that an agent posts through an app, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
 
-The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`, which a round sets when it stops. A round creates `needs-approval` itself, and triage creates `needs-input`. The repository's `AGENTS.md` can say:
+The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`. Triage never sets `blocked`: a round sets it when it stops. A round creates `needs-approval` itself, and triage creates `needs-input`. The repository's `AGENTS.md` can say:
 
 - that triage sorts its issues, without which triage labels nothing
 - which commands to run and which other reviews to do

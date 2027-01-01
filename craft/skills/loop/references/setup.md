@@ -38,7 +38,7 @@ Follow `../../pr/SKILL.md` to open a pull request with the rules. Leave the merg
 
 Tell the user what the approval rests on. A round can tell the user's own comment from one that an agent posted through a GitHub app. It can't tell an agent that uses the user's own sign-in or token, such as `gh` on their computer. There, only the rule stops it. To see which kind the scheduled runs are, look at `performed_via_github_app` on a comment that one of them posted.
 
-Tell the user, too, what triage will label: only the issues that people with write access open, and not those that an agent writes. For every other issue, it suggests a label, and a person confirms it by setting the label.
+Tell the user, too, what triage will label: only the issues that people with write access open, and not those that an agent writes. For every other issue, it suggests a label, and a person confirms it by swapping `needs-input` for the label.
 
 ## 4. Add the labels
 

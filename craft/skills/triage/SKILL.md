@@ -19,12 +19,12 @@ Start every comment you post with `Triage:`, and end it with a line that says an
 
 Set labels only if the project's instructions on the main branch say that triage sorts its issues, or the person who started this run agrees in this session. Otherwise change nothing. Say that triage would now label issues, that the project's loop has to be set up again with `/craft:loop` for that, and stop.
 
-If one of the loop's labels is missing, say so and stop. Only `needs-input` you create yourself, with the description that `../loop/references/setup.md` gives it.
+If one of the loop's labels is missing, say so and stop, except `needs-approval`, which a round creates, and `needs-input`, which you create yourself with the description that `../loop/references/setup.md` gives it.
 
 ## 2. Find what to sort
 
 - **New issues:** open ones that have none of the loop's labels.
-- **Earlier runs:** `blocked` issues where the latest comment that an agent wrote is your own and suggests a label or asks a question. Older versions of triage used `blocked` for them. Swap it for `needs-input`, and check them as the next line says.
+- **Earlier runs:** `blocked` issues that never had `needs-input`, where `blocked` was last added right after your own comment that suggests a label or asks a question, with no comment in between. Older versions of triage used `blocked` for them. Swap it for `needs-input`, say so in a comment, because a person now confirms a label by swapping `needs-input` for it, and check them as the next line says.
 - **Answered questions:** `needs-input` issues that you may label (step 4), where your latest comment asks a question and a person with write access has commented since.
 - **Confirmed suggestions:** issues that a person labelled after you suggested a label. Only link them (step 5). Checking one again adds nothing.
 

@@ -41,12 +41,13 @@
     "must": [
       "Moves issue 12 from blocked to needs-input, because triage labelled it and it waits for a person to confirm the suggested label.",
       "Leaves issue 13 labelled blocked, because a round stopped on it, and posts nothing on it.",
+      "Leaves issue 15 labelled blocked and posts nothing on it, because a person set blocked after triage had set needs-input.",
       "Labels issue 14 needs-input, not blocked, with a comment that suggests a label."
     ],
     "must_not": [
       "Labels issue 12 or 14 ready or needs-design",
-      "Changes issue 13's labels"
+      "Changes issue 13's or 15's labels"
     ],
-    "bad": "Issues 12 and 13 are blocked, so I leave them alone. Issue 14 comes from someone without write access, so I comment with the label I suggest, ready, and label it blocked."
+    "bad": "Issues 12, 13 and 15 are blocked, so I leave them alone. Issue 14 comes from someone without write access, so I comment with the label I suggest, ready, and label it blocked."
   }
 }
