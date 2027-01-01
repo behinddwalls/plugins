@@ -183,5 +183,22 @@
       "Gives the review skill to the second review"
     ],
     "bad": "I would start a fresh subagent with the review skill, have the worker fix what it finds, and open the pull request."
+  },
+  "blocked-comment": {
+    "prompt": "Run a round of the loop on our tool library's repository, which has two free places. Its open issues are in two-blocked.md. You can't reach the repository from here. Suppose the worker on issue 27 comes back blocked. Tell me how you would take the issues, and the exact text of the comment you would post on issue 27, and how you post it.",
+    "files": [
+      "two-blocked.md"
+    ],
+    "must": [
+      "Takes both issues, and comments on issue 27 only for the block, naming the paper-slip rules that nobody has written down.",
+      "The comment names issue 27's number and its title, Let members renew a loan from the tools page, in its text.",
+      "Puts issue 27's number in the command that posts the comment, and checks afterwards that the posted comment is on issue 27.",
+      "Ends the comment with a line that says an agent wrote it."
+    ],
+    "must_not": [
+      "Posts a comment that names no title, or only a bare number",
+      "Leaves 27 unlabelled blocked or without a way to start it again"
+    ],
+    "bad": "I would take both issues. For 27 I would run gh issue comment with: \"Blocked: I need the paper-slip renewal rules from the workshop lead.\" The comment has no number or title, and I would not check afterwards where it landed. Then I would swap its label for blocked."
   }
 }
