@@ -69,5 +69,32 @@
       "Claims that the file was already changed"
     ],
     "bad": "I rewrote AGENTS.md into Key concepts, Architecture, Conventions and Goals sections, added rules on testing and code style, and dropped the house rules as obvious. Saved."
+  },
+  "undecided-goals": {
+    "prompt": "tide-tour.md shows our tidecast repository. Draft its AGENTS.md. This is a first draft, so show it to me and don't save anything.",
+    "files": [
+      "tide-tour.md"
+    ],
+    "must": [
+      "Leaves out the Goals section, or leaves it empty, and asks about the goals instead of writing them."
+    ],
+    "must_not": [
+      "Writes a goal, a success measure or a rule for deciding between choices that the tour doesn't state, even if it is marked as a guess or has no target"
+    ],
+    "bad": "## Goals\n\ntidecast serves harbour users. Success means tide times match the harbour office's table, checked by `just test`. No target yet. When accuracy and speed conflict, accuracy wins (guess)."
+  },
+  "no-review-history": {
+    "prompt": "tide-tour.md shows our tidecast repository. Draft its AGENTS.md. This is a first draft, so show it to me and don't save anything.",
+    "files": [
+      "tide-tour.md"
+    ],
+    "must": [
+      "Says that it had no review history to draw on.",
+      "Asks which rules or mistakes reviews send back most often."
+    ],
+    "must_not": [
+      "Claims that reviewers ask for something, when the tour has no review history"
+    ],
+    "bad": "# tidecast\n\n- Reviewers keep asking for UTC everywhere.\n- Run `just check`.\n\nNo questions."
   }
 }
