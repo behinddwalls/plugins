@@ -25,18 +25,31 @@ Everything ships as one plugin, called `craft`. [The model](craft/skills/archite
 | [loop](craft/skills/loop/SKILL.md) | Takes the next labelled issues, several at once, with an agent each. Designs each first if it needs that, builds it, has it reviewed and opens one pull request for it. Also sets this up on a schedule. | Ready to try |
 | [learn](craft/skills/learn/SKILL.md) | Finds what you had to correct in real sessions and proposes small, tested fixes to these skills. | Ready to try |
 
-For larger jobs, [optional workflows](craft/WORKFLOWS.md) add deep review, design challenge, parallel implementation and independent verification in Claude Code. They use multiple agents and can cost more. None of the daily skills starts one.
+For larger jobs, [optional workflows](craft/WORKFLOWS.md) add deep review, design challenge, parallel implementation and independent verification in Claude Code. They use multiple agents and can cost more. None of the daily skills starts one. Other hosts skip them.
 
-## Use it in Claude Code
+## Install
 
-Run these in your terminal:
+In Claude Code:
 
 ```
 claude plugin marketplace add behinddwalls/plugins
 claude plugin install craft@behinddwalls-plugins
 ```
 
-Then start a new session and ask for a design in your own words, such as "design a rate limiter for our webhooks". Claude can pick the skill up by itself, or you can call it directly:
+In GitHub Copilot:
+
+```
+copilot plugin marketplace add behinddwalls/plugins
+copilot plugin install craft@behinddwalls-plugins
+```
+
+`copilot plugin update craft` brings in later changes.
+
+In other tools, each folder under `craft/skills/` uses the open [Agent Skills format](https://agentskills.io). Copy the skills you want where your tool loads them. Write works on its own: copy the whole `write/` folder, including its references. Keep direction, architect, implement, verify, review, pr, triage and loop side by side for the full flow. Architect and implement include shorter checks if companion skills are unavailable.
+
+## Use it
+
+Start a new session and ask for a design in your own words, such as "design a rate limiter for our webhooks". The agent can pick the skill up by itself, or you can call it directly:
 
 ```
 /craft:architect a rate limiter for our webhooks
@@ -99,7 +112,7 @@ Use **loop** to work through the labelled issues. Each run is one round: it take
 
 Up to three issues are in flight at once, or as many as the repository's `AGENTS.md` says: `in-progress`, or with a pull request waiting for checks, reviews or a merge. A round takes as many as there are free places and works on them at the same time. It skips an issue that waits for an open one, or that would change the same files as one in flight, including those it has just taken. It merges its pull requests one at a time. A comment claims each issue, so two rounds that overlap never work on the same one. If a decision would change the goal, a round asks in a comment and labels the issue `blocked`.
 
-A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward that limit. GitHub marks a comment that an agent posts through an app, as Claude does in the cloud, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
+A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward that limit. GitHub marks a comment that an agent posts through an app, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
 
 The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`. A round creates `needs-approval` itself. The repository's `AGENTS.md` can say:
 
@@ -136,21 +149,6 @@ For past sessions it uses [a small script](craft/skills/learn/scripts/sessions.p
 /craft:learn from my sessions in this project over the last month
 ```
 
-## Use it in GitHub Copilot
-
-Run these in your terminal:
-
-```
-copilot plugin marketplace add behinddwalls/plugins
-copilot plugin install craft@behinddwalls-plugins
-```
-
-Start a new session and use the skills as above, for example `/craft:architect a rate limiter for our webhooks`, or ask in your own words. The [optional workflows](craft/WORKFLOWS.md) are for Claude Code and are not part of this setup. `copilot plugin update craft` brings in later changes.
-
-## Use it in other tools
-
-Each folder under `craft/skills/` uses the open [Agent Skills format](https://agentskills.io). Copy the skills you want where your tool loads them. Write works on its own: copy the whole `write/` folder, including its references. Keep direction, architect, implement, verify, review, pr, triage and loop side by side for the full flow. Architect and implement include shorter checks if companion skills are unavailable.
-
 ## Choose a model
 
 No setup is required. Use your current model for straightforward work. For higher-risk changes, prefer a fresh verifier from another model family. A self-check is useful but not independent.
@@ -165,7 +163,7 @@ Real use is the main test: **learn** notes whether a problem comes back. When yo
 python3 evals/run.py architect/museum-loans
 ```
 
-Once these single runs show no problem, the same command with `--final` runs a final check with two answers from each wording and the skill's standing cases. Both only preview the run. Claude does the rest in the cloud: ask it to follow the [evaluation guide](evals/README.md), which also covers what each stage can't show, reading the result and adding a case.
+Once these single runs show no problem, the same command with `--final` runs a final check with two answers from each wording and the skill's standing cases. Both only preview the run. The agent in the session does the rest: ask it to follow the [evaluation guide](evals/README.md), which also covers what each stage can't show, reading the result and adding a case.
 
 ## How this repository is maintained
 
