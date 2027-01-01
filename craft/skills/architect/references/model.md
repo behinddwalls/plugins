@@ -116,12 +116,12 @@ Use the current model for straightforward work. Respect the user's choices and t
 These are starting suggestions, not benchmark winners or defaults. Do not apply them unless the user opts in. To opt in, copy this example into your tool's personal instructions and adapt it to the models and effort levels it supports:
 
 ```text
-For Craft, prefer these models and reasoning efforts when available and authorized:
-Design: Claude Opus 5.6, xhigh
-Implementation: Claude Opus 5.6, high (xhigh for complex changes)
-Independent verification: GPT-6.3 Astra, high
-Independent review: GPT-6.3 Astra, xhigh
-Simple exploration: Claude Sonnet 5.6, medium
+For Craft, prefer these roles when the host offers a matching model and effort:
+Design: a strong model, high effort
+Implementation: a strong model, medium effort, or high effort for a complex change
+Independent verification: a model from another family, high effort
+Independent review: a model from another family, high effort
+Simple exploration: a faster model, medium effort
 ```
 
 These are roles, not commands. Craft does not switch models. Use the host's controls if a manual choice is needed.

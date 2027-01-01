@@ -9,15 +9,15 @@ whether a problem comes back. These checks answer two smaller questions.
 | The single runs show no problem. Did it fix the problem without breaking anything? | `python3 evals/run.py architect/museum-loans --final` | 9 |
 | You changed a skill's description or added a prompt. Would the right skill load? | `python3 evals/run.py loading` | one per affected prompt |
 
-All three only preview. Running one **uses your Claude quota**.
+All three only preview. Running one uses the host's model quota.
 
-## Run it with Claude in the cloud
+## Run it
 
-Open this repository in [Claude Code on the web](https://code.claude.com/docs/en/claude-code-on-the-web)
-and ask: "Run the `architect/museum-loans` evaluation, following evals/README.md." Any other
-Claude Code session with Python 3.9+ works too. Nothing else needs a sign-in.
+Open this repository in a coding agent that can start subagents, with Python 3.9+,
+and ask: "Run the `architect/museum-loans` evaluation, following evals/README.md."
+Nothing else needs a sign-in.
 
-The script picks the tasks and works out the result. Claude runs them. If you are Claude:
+The script picks the tasks and works out the result. The agent runs them. If you are that agent:
 
 1. Show the user the preview. Go on once they have asked for the run or agreed to it.
 2. Run the same command with `--start`. It prints a list of tasks.
@@ -27,7 +27,7 @@ The script picks the tasks and works out the result. Claude runs them. If you ar
 5. Report the result, which models answered and judged, and anything a subagent did
    outside its instructions. Attach the report, because a cloud session's files don't last.
 
-In another host, start each subagent with the model that matches the name in
+Start each subagent with the model that matches the name in
 `evals/models.json`. Every subagent must save its answer to the file its
 prompt names, because a reply alone isn't counted and `--resume` then prints the task again.
 `TMPDIR` sets where the run folder goes: set it to a folder you can write to if the system
@@ -97,7 +97,7 @@ prompt names the skill file, so this tests its wording and not whether it loads.
 
 **What it can't promise:** subagents share the session's setup, such as its installed
 skills and project instructions. They are told to use only their copy and to change
-nothing, but nothing enforces it or shows that they opened the skill. Both models are Claude, so they may share blind spots.
+nothing, but nothing enforces it or shows that they opened the skill. If the answer model and the judge come from the same family, they may share blind spots.
 
 ## Check what loads
 
@@ -149,8 +149,8 @@ first edit after it is merged.
 ## Change the model
 
 Edit [models.json](models.json). `model` answers, and should be the one you use
-every day. `judge` marks, and must be a different one. Use the names that Claude Code
-accepts for a subagent, such as `opus` or `sonnet`.
+every day. `judge` marks, and must be a different one. Use the names that the host
+accepts for a subagent. The checked-in defaults are `opus` and `sonnet`.
 
 ## Test the checks themselves
 

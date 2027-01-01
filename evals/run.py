@@ -1,6 +1,6 @@
 """Check whether a skill edit helped, or which skill loads. Previews unless given --start.
 
-This script starts no agents. It writes each task to a file and lists the ones to run. Claude runs them
+This script starts no agents. It writes each task to a file and lists the ones to run. The host runs them
 with fresh subagents, then calls this again with --resume. See evals/README.md.
 """
 
@@ -312,7 +312,7 @@ def main(argv=None):
                         help=f"answer {FINAL_RUNS} times with each version and run the standing cases, "
                              "instead of a single run while fixing")
     step = parser.add_mutually_exclusive_group()
-    step.add_argument("--start", action="store_true", help="write the first tasks for Claude to run")
+    step.add_argument("--start", action="store_true", help="write the first tasks for the host to run")
     step.add_argument("--resume", type=Path, metavar="FOLDER", help="continue a run once its tasks are done")
     args = parser.parse_args(argv)
     if bool(args.target) == bool(args.resume):
