@@ -14,7 +14,7 @@ Everything ships as one plugin, called `craft`. [The model](craft/skills/archite
 
 | Skill | What it does | Status |
 | --- | --- | --- |
-| [direction](craft/skills/direction/SKILL.md) | Writes a project's goals and principles with you, so that the other skills can decide more without asking. | Ready to try |
+| [direction](craft/skills/direction/SKILL.md) | Writes a project's goals with you, in its instructions, so that the other skills can decide more without asking. | Ready to try |
 | [architect](craft/skills/architect/SKILL.md) | Takes a problem to a full picture, components, and decisions. Sends the design back if a part cannot be tested or released well. | Ready to try |
 | [write](craft/skills/write/SKILL.md) | Drafts and revises work documents in Google Docs or Markdown, from design docs to analyses and release notes. | Ready to try |
 | [implement](craft/skills/implement/SKILL.md) | Builds an agreed design or a small fix in checked steps, or adds tests to existing code, then runs verification. | Ready to try |
@@ -134,7 +134,7 @@ Only people who can write to the repository can tell it what to build.
 /craft:loop pause the one on acme/web
 ```
 
-Use **direction** when agents keep asking you the same things about a project. It drafts two short files from what you have already decided: `GOALS.md` says what success means, and `PRINCIPLES.md` says how you choose. You correct the drafts before anything is saved. The other skills read the files where they exist and work as before where they don't. An agent then decides alone only when the files clearly settle a choice that can be undone.
+Use **direction** when agents keep asking you the same things about a project. It drafts the goals from what you have already decided: what success means, and how to check it. Those goals go in the project's instructions, such as `AGENTS.md`, unless the project already keeps them in `GOALS.md`. You correct the draft before anything is saved. The other skills read the goals where they exist and work as before where they don't. An agent then decides alone only when a goal, or a lasting rule the user asked to keep, clearly settles a choice that can be undone.
 
 ```
 /craft:direction for this project
