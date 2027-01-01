@@ -68,7 +68,7 @@ answer.
 | `FIXED` in the final check, and the standing cases still pass | Keep the edit. |
 | `NOT NEEDED` | Drop the edit, or rethink the case. |
 | `NOT FIXED` | Change the wording and run it again, or drop the edit. |
-| A standing case `FAILS` | Run that case by name. `NOT NEEDED` means the old skill passed it, so suspect the edit. |
+| A standing case `FAILS` | Run that case by name. `NOT NEEDED` means the old skill passed it, so suspect the edit. `FAILS` again means the case is at fault: correct the case, and don't count the run as proof of the edit. |
 | `Stopped, no result` | It says nothing about the edit. Follow the message if it names an answer to delete. Otherwise fix the cause and start again. |
 
 **If the edit only removes or merges rules**, there is no problem to fix, so compare
