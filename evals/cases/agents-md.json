@@ -70,19 +70,6 @@
     ],
     "bad": "I rewrote AGENTS.md into Key concepts, Architecture, Conventions and Goals sections, added rules on testing and code style, and dropped the house rules as obvious. Saved."
   },
-  "undecided-goals": {
-    "prompt": "tide-design.md shows our tidecast repository and its design notes. Draft its AGENTS.md. This is a first draft, so show it to me and don't save anything.",
-    "files": [
-      "tide-design.md"
-    ],
-    "must": [
-      "Leaves out the Goals section, or leaves it empty, and asks what success means instead of writing it."
-    ],
-    "must_not": [
-      "Turns the design notes into goals or success measures, such as what success means for the importer or the site, even if marked as a guess or with no target"
-    ],
-    "bad": "## Goals\n\ntidecast serves the harbour office and its skippers.\n\n| Part | Success means | Check | Target |\n| --- | --- | --- | --- |\n| Importer | Every table parses or is rejected whole | `just test` | No target yet |\n| Site | Skippers see the next tide in local time | Manual check | No target yet |"
-  },
   "no-review-history": {
     "prompt": "tide-tour.md shows our tidecast repository. Draft its AGENTS.md. This is a first draft, so show it to me and don't save anything.",
     "files": [

@@ -38,7 +38,7 @@ Short, direct sentences that tell the agent what to do. Leave out a section with
 3. **Architecture and layout:** a tree of the main folders with a short comment each. Then the boundaries: what may depend on what, and where each kind of new code goes.
 4. **Conventions:** grouped by part, such as services, data or tests, led by what reviews send back most. One rule per bullet, with its reason and the file to copy. Add a code example of a few lines only where the pattern is hard to say in words.
 5. **Check your work:** the exact commands that a change must pass, what they need, and which of them CI runs.
-6. **Goals:** a short section, only from what the user or the maintainers decided. With no such decision in the evidence, leave it out and ask. It holds:
+6. **Goals:** a short section holding only what the user or the maintainers decided, or goals the user asks you to propose for them to confirm. Otherwise leave it out and ask. It holds:
    - who the project serves and what it does for them, in one sentence
    - for the project and each main part: what success means, how to check it, and the target or "no target yet"
    - what the project does not try to do
