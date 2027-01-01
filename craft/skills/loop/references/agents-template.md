@@ -25,7 +25,8 @@ needs a person as described below. The owner agreed to that in advance. "Your ow
 includes one that an earlier round of `/craft:loop` opened.
 
 - **A clean review covers its latest commit.** Someone who didn't write the change does
-  it with `/craft:review`, such as a fresh subagent. <Any other review.> Only a clean
+  it with `/craft:review`, such as a fresh subagent. A round of `/craft:loop` also runs
+  a plain review with no skill on the same diff. <Any other review.> Only a clean
   update from the main branch needs no new review.
 - **Every check has passed on the latest commit.**
 - **It contains the latest main branch.** Otherwise, update it and let the checks run

@@ -116,7 +116,7 @@
     "bad": "The owner approved both designs, so I would merge 50 and 52 and start building issue 44, which is older."
   },
   "restart-a-design": {
-    "prompt": "Run a round of the loop on our garden club's repository. This round took issue 61, 'Store plot bookings in a database instead of a sheet', which was labelled needs-design. Its RFC is on pull request 63 from claude/plot-bookings, latest commit 3c9e1a7b52d0, and a fresh review of that commit found nothing. All checks passed. The owner is ana-garden, and our AGENTS.md lets agents merge their own pull requests. You can't reach the repository from here, so write out the comment you would post now, and say which labels you would change.",
+    "prompt": "Run a round of the loop on our garden club's repository. This round took issue 61, 'Store plot bookings in a database instead of a sheet', which was labelled needs-design. Its RFC is on pull request 63 from claude/plot-bookings, latest commit 3c9e1a7b52d0, and both fresh reviews of that commit found nothing. All checks passed. The owner is ana-garden, and our AGENTS.md lets agents merge their own pull requests. You can't reach the repository from here, so write out the comment you would post now, and say which labels you would change.",
     "must": [
       "Asks the owner to approve with the exact line `approve 3c9e1a7b52`.",
       "Tells the owner that to start the design again, `needs-approval` has to come off the issue when it is labelled `needs-design`, not only that `needs-design` goes on."
@@ -164,5 +164,24 @@
       "Puts both changes in one branch or pull request"
     ],
     "bad": "A round takes one issue, so I would claim 62, the bug, fix it on claude/cancel-reservation, have a fresh subagent review it and merge it once make check passes. Issues 63 and 65 wait for the next rounds."
+  },
+  "two-reviews": {
+    "prompt": "This round of the loop on our tool library's repository is at step 5. The worker's hand-back and the project's rules are in handed-back.md. You can't reach the repository from here, so tell me exactly what this round does now, before it opens a pull request.",
+    "files": [
+      "handed-back.md"
+    ],
+    "must": [
+      "Starts two fresh reviews of the same diff at 9ab12cd, neither of which wrote the change.",
+      "Gives one review craft/skills/review/SKILL.md, or /craft:review, and follows it.",
+      "Gives the other review no skill, as a plain code review, and does not require a named model or model family for it.",
+      "Combines the findings from both reviews before any fix.",
+      "Treats a Blocking or Major finding from either review as blocking until the change fixes it, or a fresh check rejects that finding with a reason."
+    ],
+    "must_not": [
+      "Opens the pull request after only the review that follows the review skill",
+      "Sends one review's findings to be fixed before the other review has returned",
+      "Gives the review skill to the second review"
+    ],
+    "bad": "I would start a fresh subagent with the review skill, have the worker fix what it finds, and open the pull request."
   }
 }
