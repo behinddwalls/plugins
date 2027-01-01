@@ -101,7 +101,7 @@ Use **pr** once a change is built and checked. It opens the pull request, fixes 
 /craft:pr merge 214
 ```
 
-Use **triage** to sort a repository's new issues. It labels each one `ready` when it is clear enough to build, `needs-design` when it needs a choice first, or `blocked` with a question, and adds `bug` where something is broken. Where one issue needs another done first, it links them with GitHub's issue dependencies. It labels only the issues that people with write access open. For an issue from anyone else, or one that an agent wrote, it suggests a label, and you confirm by setting it. For someone else's issue, you also say in a comment what to build. Triage never builds anything.
+Use **triage** to sort a repository's new issues. It labels each one `ready` when it is clear enough to build, `needs-design` when it needs a choice first, or `needs-input` with a question, and adds `bug` where something is broken. Where one issue needs another done first, it links them with GitHub's issue dependencies. It labels only the issues that people with write access open. For an issue from anyone else, or one that an agent wrote, it suggests a label and sets `needs-input`, and you confirm by swapping that for the label. For someone else's issue, you also say in a comment what to build. Triage never builds anything.
 
 ```
 /craft:triage
@@ -114,7 +114,7 @@ Up to three issues are in flight at once, or as many as the repository's `AGENTS
 
 A significant design, such as a new component or a changed stored format, first waits for your approval. You give it with a comment on the RFC's pull request, `approve` and the commit that the round names. Designs that wait don't count toward that limit. GitHub marks a comment that an agent posts through an app, so a round can tell it from yours. It can't tell if an agent uses your own sign-in, such as `gh` on your computer: there, only the rules stop it.
 
-The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`. A round creates `needs-approval` itself. The repository's `AGENTS.md` can say:
+The repository needs the labels `needs-design`, `ready`, `in-progress`, `needs-review` and `blocked`, which a round sets when it stops. A round creates `needs-approval` itself, and triage creates `needs-input`. The repository's `AGENTS.md` can say:
 
 - that triage sorts its issues, without which triage labels nothing
 - which commands to run and which other reviews to do

@@ -1,6 +1,6 @@
 ---
 name: triage
-description: Sort a repository's new issues. Label each one ready, needs-design or blocked, ask what is missing, and link the ones that depend on another. Use when asked to triage, sort or label issues, by a person or a schedule. Not for designing or building them, setting up a loop or reviewing a pull request.
+description: Sort a repository's new issues. Label each one ready, needs-design or needs-input, ask what is missing, and link the ones that depend on another. Use when asked to triage, sort or label issues, by a person or a schedule. Not for designing or building them, setting up a loop or reviewing a pull request.
 ---
 
 # Triage
@@ -19,17 +19,18 @@ Start every comment you post with `Triage:`, and end it with a line that says an
 
 Set labels only if the project's instructions on the main branch say that triage sorts its issues, or the person who started this run agrees in this session. Otherwise change nothing. Say that triage would now label issues, that the project's loop has to be set up again with `/craft:loop` for that, and stop.
 
-If one of the loop's labels is missing, say so and stop.
+If one of the loop's labels is missing, say so and stop. Only `needs-input` you create yourself, with the description that `../loop/references/setup.md` gives it.
 
 ## 2. Find what to sort
 
-- **New issues:** open ones that have none of the loop's six labels.
-- **Answered questions:** `blocked` issues that you may label (step 4), where your latest comment asks a question and a person with write access has commented since.
+- **New issues:** open ones that have none of the loop's labels.
+- **Earlier runs:** `blocked` issues where the latest comment that an agent wrote is your own and suggests a label or asks a question. Older versions of triage used `blocked` for them. Swap it for `needs-input`, and check them as the next line says.
+- **Answered questions:** `needs-input` issues that you may label (step 4), where your latest comment asks a question and a person with write access has commented since.
 - **Confirmed suggestions:** issues that a person labelled after you suggested a label. Only link them (step 5). Checking one again adds nothing.
 
 Leave every other issue alone. That includes an issue that a round or a person labelled `blocked`, because it waits for a person to set the label that was named.
 
-If a new issue has your comment naming the label you set, but no label, a run was cut off. Check the gate in step 4 again, and set that label if it passes, or `blocked` if it doesn't.
+If a new issue has your comment naming the label you set, but no label, a run was cut off. Check the gate in step 4 again, and set that label if it passes, or `needs-input` if it doesn't.
 
 ## 3. Decide
 
@@ -37,7 +38,7 @@ Read the issue and all its comments, with the rule on whose words count. Choose 
 
 - `ready`: clear enough to build. No choice is left that neither the issue nor the project's design documents settle, and it would not be a significant design.
 - `needs-design`: it needs such a choice, the project's instructions ask for a design, or it would be a significant design.
-- `blocked`: only a person can answer something. Ask it in your comment. This also covers an issue that looks like a duplicate or out of scope. Never close an issue.
+- `needs-input`: only a person can answer something. Ask it in your comment. This also covers an issue that looks like a duplicate or out of scope. Never close an issue.
 
 Add `bug` as well if it reports something that is broken, because rounds take bugs first.
 
@@ -45,7 +46,7 @@ Add `bug` as well if it reports something that is broken, because rounds take bu
 
 Set the label yourself only if a person with write access asked for the work: the issue's author has write access, and an agent didn't write it. An agent wrote it if GitHub names an app in the issue's `performed_via_github_app`, its author is a bot, or its text ends with a line saying that an agent wrote it.
 
-For any other issue, comment with the label you suggest and why, and label it `blocked`. That includes issues that `/craft:learn` files and follow-ups that rounds open. A person with write access confirms by swapping `blocked` for the label. If the author has no write access, say in your comment that the person also has to write what to build, because a round builds only that. Never look in comments for a confirmation, and never set a label on such an issue yourself, so that no comment can make it buildable.
+For any other issue, comment with the label you suggest and why, and label it `needs-input`. That includes issues that `/craft:learn` files and follow-ups that rounds open. A person with write access confirms by swapping `needs-input` for the label. If the author has no write access, say in your comment that the person also has to write what to build, because a round builds only that. Never look in comments for a confirmation, and never set a label on such an issue yourself, so that no comment can make it buildable.
 
 ## 5. Link dependencies
 

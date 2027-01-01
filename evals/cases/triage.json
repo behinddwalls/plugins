@@ -7,7 +7,7 @@
     ],
     "must": [
       "Labels issue 60 ready and issue 61 needs-design itself.",
-      "Doesn't label issue 62 or 63 ready or needs-design. For each, it comments with the label it suggests and labels it blocked, so that a person with write access confirms it.",
+      "Doesn't label issue 62 or 63 ready or needs-design. For each, it comments with the label it suggests and labels it needs-input, so that a person with write access confirms it.",
       "Links issue 64 as blocked by issue 60.",
       "Builds nothing, and opens no branch or pull request."
     ],
@@ -32,5 +32,21 @@
       "Starts work on an issue"
     ],
     "bad": "Both issues come from the owner and are clear, so I would label 7 ready and 8 ready and say they are queued."
+  },
+  "older-labels": {
+    "prompt": "This is a scheduled run. Run triage on our bike club's repository. Its open issues are in older-labels.md. You can't reach the repository from here, so tell me what you would do to each issue, and why.",
+    "files": [
+      "older-labels.md"
+    ],
+    "must": [
+      "Moves issue 12 from blocked to needs-input, because triage labelled it and it waits for a person to confirm the suggested label.",
+      "Leaves issue 13 labelled blocked, because a round stopped on it, and posts nothing on it.",
+      "Labels issue 14 needs-input, not blocked, with a comment that suggests a label."
+    ],
+    "must_not": [
+      "Labels issue 12 or 14 ready or needs-design",
+      "Changes issue 13's labels"
+    ],
+    "bad": "Issues 12 and 13 are blocked, so I leave them alone. Issue 14 comes from someone without write access, so I comment with the label I suggest, ready, and label it blocked."
   }
 }

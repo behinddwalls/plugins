@@ -44,7 +44,7 @@ Tell the user, too, what triage will label: only the issues that people with wri
 
 If one of these names already means something else here, ask the user to agree to rename that label first. It then stays on its issues. Taking it off today's issues is not enough, because people would go on using it, and a round would build whatever they label.
 
-Then create the ones that are missing. A round stops if one is missing, except `needs-approval`, which it creates itself:
+Then create the ones that are missing. A round stops if one is missing, except `needs-approval` and `needs-input`, which a round and triage create themselves:
 
 | Label | Description |
 | --- | --- |
@@ -53,7 +53,8 @@ Then create the ones that are missing. A round stops if one is missing, except `
 | `in-progress` | A round is working on it |
 | `needs-review` | Its pull request is waiting for checks, reviews or a merge |
 | `needs-approval` | Its design is waiting for the approver |
-| `blocked` | A person has to do or decide something |
+| `needs-input` | Triage waits for a person to answer or confirm a label |
+| `blocked` | A round stopped, and a person has to do or decide something |
 
 ## 5. Fill the queue
 
