@@ -13,7 +13,7 @@ Nobody may be watching. Wait for checks and reviews to finish, but never for a p
 
 Work on the repository the user names, or the current one. Use whatever access to GitHub this session has. Some places allow only `gh api`, whose list of issues also contains the pull requests: skip entries with a `pull_request` field.
 
-**Labels.** The repository needs all of them. If one is missing, say so and stop. Only `needs-approval` you create yourself when you first need it. An issue is new while it has none of them.
+**Labels.** The repository needs all of them. If one is missing, say so and stop, except `needs-approval`, which you create yourself when you first need it, and `needs-input`, which triage creates. An issue is new while it has none of them.
 
 | Label | Meaning |
 | --- | --- |
@@ -22,11 +22,12 @@ Work on the repository the user names, or the current one. Use whatever access t
 | `in-progress` | A round is working on it |
 | `needs-review` | Its pull request is waiting for checks, reviews or a merge |
 | `needs-approval` | Its design is waiting for the approver |
-| `blocked` | A person has to do or decide something |
+| `needs-input` | Triage waits for a person to answer or confirm a label |
+| `blocked` | A round stopped, and a person has to do or decide something |
 
 To swap labels, always add the new one first and then remove the old one. If the round ends in between, a person can see the extra label, while an issue without any is sorted again as new. An old label left behind starts the same work twice.
 
-**In flight.** An issue is in flight while it is labelled `in-progress` or `needs-review`. At most three are in flight at once, or the number that the project's instructions set. Issues labelled `needs-approval` or `blocked` don't count, because they wait for a person.
+**In flight.** An issue is in flight while it is labelled `in-progress` or `needs-review`. At most three are in flight at once, or the number that the project's instructions set. Issues labelled `needs-approval`, `needs-input` or `blocked` don't count, because they wait for a person.
 
 **Round branches.** Each issue gets a branch of its own. A round's branch starts with `claude/`, or with the prefix that the project's instructions name, so that later rounds find its pull request.
 
@@ -73,7 +74,7 @@ First look at the issues labelled `needs-approval`. If the approver has commente
 
 Then fill the places that are still free. Take the oldest open issue labelled `ready`, but one that is also labelled `bug` goes first. If there is none, take one labelled `needs-design` in the same way. Take one at a time, until no place is free or no issue is left. If this round has no issue, say so and end the round. Skip an issue if any of these is true:
 
-- It is also labelled `blocked`, or this round has already worked on it.
+- It is also labelled `blocked` or `needs-input`, or this round has already worked on it.
 - It is blocked by an open issue: a link in `repos/{owner}/{repo}/issues/{number}/dependencies/blocked_by`, or a `Blocked by #<number>` line in a comment of triage's own, as `../triage/SKILL.md` describes.
 - It would change the same files as an issue in flight, including those that this round has just taken. Compare what it and its RFC say with the files that the open pull requests of rounds change, and with the text and RFCs of the other `in-progress` issues, whose rounds may not have a pull request yet. If you are unsure, skip it.
 - Triage may not label it, because someone without write access opened it or an agent wrote it, and no `labeled` event that set `ready` or `needs-design` came from someone with write access.
