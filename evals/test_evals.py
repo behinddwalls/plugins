@@ -24,6 +24,9 @@ class Evaluations(unittest.TestCase):
         self.picks = lambda prompt: "none"
         self.asked = []  # the loading prompts handed out
         self.generous = False  # a benchmark judge that credits the generic control draft
+        # What a benchmark contestant drafts, from the skill it was given ("" for none).
+        self.drafts = lambda wording: ("rule one\nrule two" if "new wording" in wording
+                                       else "rule one" if wording else "nothing specific")
         self.old_probes = run.read_json(run.EVALS / "loading.json")  # the prompts the old commit had
         # The old plugin differs from the new one in a single line of architect.
         new = run.plugin_at()
@@ -49,12 +52,16 @@ class Evaluations(unittest.TestCase):
                 for n, d in drafts.items()}))
         elif "- the repository in " in text:
             repo = Path(re.search(r"- the repository in (\S+)", text)[1])
-            self.assertEqual(sorted(p.name for p in repo.iterdir()), ["src"])
+            self.assertEqual(sorted(p.name for p in repo.iterdir()), [".gitattributes", "src"])
             skill = re.search(r"Read (\S+/SKILL\.md) first", text)
             wording = Path(skill[1]).read_text() if skill else ""
             self.answers.append(text)
-            body = "rule one\nrule two" if "new wording" in wording else "rule one" if skill else "nothing specific"
-            reply = f"A guess.\n{run.DRAFT[0]}\n# Guide\n{body}\n{run.DRAFT[1]}\nA question?"
+            body = self.drafts(wording)
+            reply = body if body.startswith("#") else f"A guess.\n{run.DRAFT[0]}\n# Guide\n{body}\n{run.DRAFT[1]}\nA question?"
+            # The reference is nowhere in the run folder while the contestants work.
+            folder = prompt.parents[2]
+            self.assertFalse([f for f in folder.rglob("*") if f.is_file() and b"rule two" in f.read_bytes()
+                              and "tasks" not in f.parts])
         elif "Which skill in this list" in text:
             self.asked.append(text.split("Request:\n")[1].split("\n\n---\n")[0])
             reply = self.picks(self.asked[-1])
@@ -252,12 +259,13 @@ class Evaluations(unittest.TestCase):
 
     def project(self):
         """Make a small git repository to stand in for a public one. Return its benchmark."""
-        repo = self.home / "project"
+        repo = Path(tempfile.mkdtemp(dir=self.home)) / "project"
         (repo / "src").mkdir(parents=True)
         (repo / "src/main.py").write_text("print('hi')\n")
         (repo / "AGENTS.md").write_text("# Guide\nrule one\nrule two\n")
         (repo / "CLAUDE.md").write_text("# Guide\nrule one\nrule two\n")
         (repo / "README.md").symlink_to("AGENTS.md")
+        (repo / ".gitattributes").write_text("src/** export-ignore\n")
         (repo / ".agents").mkdir()
         (repo / ".agents/SKILL.md").write_text("a skill\n")
         for args in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "x"]):
@@ -288,6 +296,21 @@ class Evaluations(unittest.TestCase):
         self.assertIn("rule two", self.judged[0])
         self.assertFalse((Path(re.search(r"Report: (\S+)", out)[1]).parent / "repo").exists())
 
+    def test_benchmark_verdicts(self):
+        for drafts, verdict in ((lambda w: "rule one" if w else "rule one\nrule two", "WORSE than no skill"),
+                                (lambda w: "rule one", "MIXED against no skill")):
+            with self.subTest(verdict):
+                self.drafts = drafts
+                code, out, _ = self.bench("--start")
+                self.assertEqual(code, 1)
+                self.assertIn(verdict, out)
+
+    def test_benchmark_answer_without_markers(self):
+        self.drafts = lambda wording: "# Guide\nrule one, and I used a skill"
+        code, out, _ = self.bench("--start")
+        self.assertEqual(code, 2)
+        self.assertRegex(out, r"no <<<DRAFT and DRAFT>>> lines\. Delete \S+/tasks/01/answer\.md")
+
     def test_benchmark_judge_that_credits_anything(self):
         self.generous = True
         code, out, _ = self.bench("--start")
@@ -298,12 +321,27 @@ class Evaluations(unittest.TestCase):
         bench = self.project()
         copy = self.home / "copy"
         self.assertEqual(run.fetch(bench, copy), "# Guide\nrule one\nrule two\n")
-        self.assertEqual(sorted(p.name for p in copy.iterdir()), ["src"])
+        # Everything in the commit, even what .gitattributes leaves out of an archive, and nothing to write to.
+        self.assertEqual(sorted(p.name for p in copy.iterdir()), [".gitattributes", "src"])
+        self.assertTrue((copy / "src/main.py").is_file())
+        with self.assertRaises(PermissionError):
+            (copy / "src/new.py").write_text("x")
         run.remove_copy(copy)
         self.assertFalse(copy.exists())
-        for change, message in ((dict(commit="0" * 40), "git fetch"), (dict(remove=["AGENTS.md", "README.md"]), "still has CLAUDE.md")):
+        for change, message in ((dict(commit="0" * 40), "git fetch"),
+                                (dict(remove=["AGENTS.md", "README.md"]), "still has CLAUDE.md"),
+                                (dict(reference="README.md", remove=["README.md"]), "is missing or a link")):
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 run.fetch(dict(bench, **change), self.home / message.split()[0])
+        nested = Path(bench["url"]) / "docs"
+        nested.mkdir()
+        (nested / "agents.md").write_text("other\n")
+        subprocess.run(["git", "-C", str(nested.parent), "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(nested.parent), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y"],
+                       check=True)
+        head = subprocess.run(["git", "-C", str(nested.parent), "rev-parse", "HEAD"], capture_output=True).stdout
+        with self.assertRaisesRegex(ValueError, "still has docs/agents.md"):
+            run.fetch(dict(bench, commit=head.decode().strip()), self.home / "nested")
 
     def test_committed_benchmarks(self):
         benchmarks = run.load_benchmarks()

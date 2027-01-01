@@ -132,19 +132,24 @@ skill, a pinned repository and the prompt, so any skill can use the same pin.
 At `--start`, the script fetches the pinned commit, without its history and without the
 removed paths, and stops if a copy of the reference is left. The reference stays out of
 the copy. The contestants draft the file from the copy in fresh subagents: no skill, the
-old skill where `--old` has a different one, and the new skill. Each drafts once, or twice
+old skill where `--old` has a different version of it, and the new skill. Each drafts once, or twice
 with `--final`. One judge on the other model gets the reference and every draft, mixed in
 with a generic control draft, and isn't told which is which. It lists the reference's
 load-bearing rules, the ones an agent new to the project would get wrong, then marks for
 each draft the rules it recalls, its wrong or unsupported claims and its filler. The
 script counts each draft's lines. If the judge credits the control draft with the
-reference's rules, the run stops. The result is a table per draft, the rules each
-contestant missed in every run, and whether the new skill is `BETTER`, `WORSE` or `MIXED`
-against each other contestant. The copy is deleted at the end.
+reference's rules, or finds no filler in it, the run stops. The result is a table per
+draft and the rules each contestant missed in every run. The new skill is `BETTER` than
+another contestant when its mean recall is no lower and it makes no more wrong claims,
+and one of the two is better. `WORSE` is the reverse, and anything else is `MIXED`.
+Filler and length are reported but don't decide. The copy is deleted once there is a
+result. To delete one left by an abandoned run, run `chmod -R u+w` on it first.
 
 **What it can't promise:** the rules come from one judge's reading of one project's file,
 the contestants can't see review history, and two drafts each show only a clear
-difference. Read the drafts before acting on a close result.
+difference. A host that loads skills by itself could give the baseline one, so report
+anything a subagent did outside its instructions, as for any check. Read the drafts
+before acting on a close result.
 
 **Nothing from the project is committed.** The report and the drafts quote it, so keep
 them in the session's files, and put only the numbers and short descriptions of the

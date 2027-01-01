@@ -7,6 +7,7 @@ with fresh subagents, then calls this again with --resume. See evals/README.md.
 """
 
 import argparse
+import base64
 import hashlib
 import io
 import json
@@ -19,6 +20,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 
@@ -305,9 +307,19 @@ def fetch(bench, copy):
         fetched("init", "-q")
         fetched("fetch", "-q", "--depth", "1", bench["url"], bench["commit"])
         require(fetched("rev-parse", "FETCH_HEAD").decode().strip() == bench["commit"], "fetched another commit")
+        entry = fetched("ls-tree", "FETCH_HEAD", "--", bench["reference"]).decode()
+        require(entry and not entry.startswith("120000"),
+                f"{bench['name']}: {bench['reference']} is missing or a link. Pin the file it points to.")
         reference = fetched("show", f"FETCH_HEAD:{bench['reference']}").decode("utf-8")
+        # The copy is the commit as it is, whatever the project's .gitattributes leave out of an archive.
+        (Path(tmp) / ".git/info/attributes").write_text("* -export-ignore -export-subst\n")
         archive = tarfile.open(fileobj=io.BytesIO(fetched("archive", "--format=tar", "FETCH_HEAD")))
-    members = [m for m in archive.getmembers() if not m.name.startswith("/") and ".." not in Path(m.name).parts]
+
+    def inside(name):
+        return not name.startswith("/") and ".." not in Path(name).parts
+    # Nothing may land or point outside the copy, on any Python version.
+    members = [m for m in archive.getmembers() if inside(m.name) and (m.isfile() or m.isdir()
+                                                                       or m.issym() and inside(m.linkname))]
     if hasattr(tarfile, "data_filter"):
         archive.extractall(copy, members, filter="data")
     else:
@@ -335,11 +347,12 @@ def remove_copy(copy):
     shutil.rmtree(copy, ignore_errors=True)
 
 
-def draft(answer):
-    """Return the file that an answer wrote between the markers, or the whole answer."""
+def draft(answer, where):
+    """Return the file that an answer wrote between the markers. Anything outside them would unblind the judge."""
     start, end = (re.escape(m) for m in DRAFT)
-    found = re.search(rf"(?ms)^{start}[ \t]*\n(.*?)^{end}[ \t]*$", answer)
-    return found[1].strip() if found else answer
+    found = re.search(rf"(?ms)^{start}[ \t]*\r?\n(.*?)^{end}[ \t]*\r?$", answer)
+    require(found, f"An answer has no {DRAFT[0]} and {DRAFT[1]} lines. Delete {where} and resume to redo it.")
+    return found[1].strip()
 
 
 def check_benchmark(run, bench, reference, copy, plugins, runs):
@@ -349,7 +362,7 @@ def check_benchmark(run, bench, reference, copy, plugins, runs):
     """
     contestants = [name for name in ("none", "old", "new") if name == "none" or plugins.get(name)]
     jobs = [(name, n) for name in contestants for n in range(1, runs + 1)]
-    answers = []
+    answers, paths = [], []
     for name, _ in jobs:
         skills, prompt = "", bench["prompt"]
         if name != "none":
@@ -357,26 +370,30 @@ def check_benchmark(run, bench, reference, copy, plugins, runs):
             prompt = f"Read {plugins[name]}/skills/{bench['skill']}/SKILL.md first and follow it for this task.\n\n" + prompt
         answers.append(run.ask(BENCH_ANSWER.format(repo=copy, skills=skills) + "\n" + prompt,
                                save=BENCH_SAVE.format(start=DRAFT[0], end=DRAFT[1], answer="{answer}")))
+        paths.append(run.answer)
+    require(not run.waiting or copy.is_dir(), "The copy of the repository is gone. Start the benchmark again.")
     run.wait()
     labels = [f"{'no skill' if name == 'none' else name + ' skill'}, run {n}" for name, n in jobs]
     for label, answer in zip(labels, answers):
         run.note(f"## {bench['name']}, {label}\n\n{answer}", show=False)
-    drafts = [draft(answer) for answer in answers] + [CONTROL]
+    drafts = [draft(answer, where) for answer, where in zip(answers, paths)] + [CONTROL]
     mixed = list(enumerate(drafts))
     random.Random(json.dumps(mixed)).shuffle(mixed)
     packet = dict(reference=reference, drafts={str(n): text for n, (_, text) in enumerate(mixed, 1)})
     reply = run.ask(BENCH_JUDGE.format(repo=copy) + json.dumps(packet, ensure_ascii=False), role="judge")
     where = run.answer
+    require(not run.waiting or copy.is_dir(), "The copy of the repository is gone. Start the benchmark again.")
     run.wait()
     try:
         marks = json.loads(reply[reply.index("{"):reply.rindex("}") + 1])
         rules = marks["rules"]
-        require(rules and all(isinstance(r, str) for r in rules), "no rules")
+        require(isinstance(rules, list) and rules and all(isinstance(r, str) for r in rules), "no rules")
         scores = [None] * len(mixed)
         for n, (index, _) in enumerate(mixed, 1):
             score = marks["drafts"][str(n)]
+            require(all(isinstance(score[k], list) for k in ("recalled", "wrong", "filler")), "a score is not a list")
             recalled = {int(r) for r in score["recalled"]} & set(range(1, len(rules) + 1))
-            scores[index] = dict(recalled=recalled, wrong=list(score["wrong"]), filler=list(score["filler"]))
+            scores[index] = dict(recalled=recalled, wrong=score["wrong"], filler=score["filler"])
     except (ValueError, KeyError, TypeError, AttributeError) as error:
         raise ValueError(f"Cannot read the judge's reply ({error}): {reply[:240]}\n"
                          f"Delete {where} and resume to judge again.") from error
@@ -408,9 +425,10 @@ def check_benchmark(run, bench, reference, copy, plugins, runs):
     new, verdicts = totals["new"], []
     for name in contestants[:-1]:
         other, label = totals[name], "no skill" if name == "none" else "the old skill"
-        if new["recall"] > other["recall"] and new["wrong"] <= other["wrong"]:
+        recall, wrong = new["recall"] - other["recall"], other["wrong"] - new["wrong"]  # above 0 favours new
+        if recall >= 0 and wrong >= 0 and (recall or wrong):
             verdicts.append((True, f"BETTER than {label}"))
-        elif new["recall"] < other["recall"]:
+        elif recall <= 0 and wrong <= 0 and (recall or wrong):
             verdicts.append((False, f"WORSE than {label}"))
         else:
             verdicts.append((False, f"MIXED against {label}"))
@@ -485,7 +503,8 @@ def resume(folder):
     try:
         if saved.get("bench"):
             plugins = dict(new=new, old=saved["old"] and folder / "plugins" / saved["old"])
-            good = check_benchmark(run, saved["bench"], saved["reference"], folder / "repo", plugins, saved["runs"])
+            reference = zlib.decompress(base64.b64decode(saved["reference"])).decode("utf-8")
+            good = check_benchmark(run, saved["bench"], reference, folder / "repo", plugins, saved["runs"])
             remove_copy(folder / "repo")
         elif saved["probes"]:
             good = check_loading(run, saved["probes"], new)
@@ -540,7 +559,8 @@ def main(argv=None):
         skill = bench["skill"]
         require(f"skills/{skill}/SKILL.md" in new, f"There is no {skill} skill in the working tree.")
         old = plugin_at(args.old)
-        old = old if f"skills/{skill}/SKILL.md" in old and old != new else None
+        mine = lambda plugin: {n: text for n, text in plugin.items() if n.startswith(f"skills/{skill}/")}
+        old = old if mine(old) and mine(old) != mine(new) else None
         changed = sorted(n for n in (old or new).keys() | new.keys() if (old or {}).get(n) != new.get(n)) if old else []
         contestants = ["no skill"] + (["the old skill"] if old else []) + ["the new skill"]
         print(f"Benchmark: {bench['name']}, {bench['url']} at {bench['commit'][:12]} ({bench['license']}). "
@@ -603,14 +623,21 @@ def main(argv=None):
              f"{models['model']} answers{', ' + models['judge'] + ' judges' if old or bench else ''}.")
     if bench:
         about += f"\n\nRepository: {bench['url']} at {bench['commit']} ({bench['license']})."
-    about += f"\n\nChanged{' descriptions' if probes else ''}: {', '.join(changed) or 'none'}"
+    if changed:
+        about += f"\n\nChanged{' descriptions' if probes else ''}: {', '.join(changed)}"
     for item in probes + cases + standing:
         write_files(folder / "fixtures", fixtures(item))
     # Later edits to the skills or cases must not change a run that has started.
     saved = dict(about=about, models=models, probes=probes, cases=cases, standing=standing, runs=runs,
                  new=save(new), old=old and save(old))
     if bench:
-        saved.update(bench=bench, reference=fetch(bench, folder / "repo"))
+        try:
+            reference = fetch(bench, folder / "repo")
+        except (OSError, ValueError, tarfile.TarError):
+            remove_copy(folder)
+            raise
+        # Packed, so that a contestant who searches the run folder doesn't come across the answer.
+        saved.update(bench=bench, reference=base64.b64encode(zlib.compress(reference.encode("utf-8"))).decode())
     (folder / "run.json").write_text(json.dumps(saved), encoding="utf-8")
     return resume(folder)
 
@@ -618,6 +645,6 @@ def main(argv=None):
 if __name__ == "__main__":
     try:
         sys.exit(main())
-    except (OSError, subprocess.SubprocessError, ValueError) as error:
+    except (OSError, subprocess.SubprocessError, ValueError, tarfile.TarError) as error:
         print(f"Cannot run: {error}", file=sys.stderr)
         sys.exit(2)
