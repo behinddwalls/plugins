@@ -31,6 +31,8 @@ If a bug's cause is unknown, find it before fixing. Reproduce it, or gather evid
 
 Build the smallest useful change you can check on its own. Write a focused test that would survive a rewrite. Test what callers see, not private methods, incidental call order or mocks that copy the code. Wait for the event itself, not a fixed sleep. Check the kind of error, not its wording. A fake must reject what the real thing rejects and be able to return its slow and failed answers. Keep at least one test against the real thing for each important connection, and check that CI runs it.
 
+For new behavior, break the code in the way each new test's name or comment says it catches, not only the easiest way, to see it fail, then restore it. Look at what the test's data can reach: a test passes when its data never gets to the case it names.
+
 - Preserve contracts unless a change was agreed. Skip unrelated cleanup and abstractions without a present need.
 - Use the domain's names. Give each piece of state one owner. Keep business rules separate from storage, network and framework code.
 - Reuse existing utilities and the standard library. Explain why a new dependency is needed.
