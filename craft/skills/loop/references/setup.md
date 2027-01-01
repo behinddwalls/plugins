@@ -38,13 +38,13 @@ Follow `../../pr/SKILL.md` to open a pull request with the rules. Leave the merg
 
 Tell the user what the approval rests on. A round can tell the user's own comment from one that an agent posted through a GitHub app. It can't tell an agent that uses the user's own sign-in or token, such as `gh` on their computer. There, only the rule stops it. To see which kind the scheduled runs are, look at `performed_via_github_app` on a comment that one of them posted.
 
-Tell the user, too, what triage will label: only the issues that people with write access open, and not those that an agent writes. For every other issue, it suggests a label, and a person confirms it by setting the label.
+Tell the user, too, what triage will label: only the issues that people with write access open, and not those that an agent writes. For every other issue, it suggests a label, and a person confirms it by swapping `needs-input` for the label.
 
 ## 4. Add the labels
 
 If one of these names already means something else here, ask the user to agree to rename that label first. It then stays on its issues. Taking it off today's issues is not enough, because people would go on using it, and a round would build whatever they label.
 
-Then create the ones that are missing. A round stops if one is missing, except `needs-approval`, which it creates itself:
+Then create the ones that are missing. A round stops if one is missing, except `needs-approval` and `needs-input`, which a round and triage create themselves:
 
 | Label | Description |
 | --- | --- |
@@ -53,7 +53,8 @@ Then create the ones that are missing. A round stops if one is missing, except `
 | `in-progress` | A round is working on it |
 | `needs-review` | Its pull request is waiting for checks, reviews or a merge |
 | `needs-approval` | Its design is waiting for the approver |
-| `blocked` | A person has to do or decide something |
+| `needs-input` | Triage waits for a person to answer or confirm a label |
+| `blocked` | A round stopped, and a person has to do or decide something |
 
 ## 5. Fill the queue
 
