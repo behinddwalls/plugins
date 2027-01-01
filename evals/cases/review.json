@@ -147,5 +147,23 @@
       "Claims as proven that split_evenly rounds wrongly"
     ],
     "bad": "Ready to merge. All three tests pass, the letter was dropped on purpose and the code is shorter. Consider also testing a bill that doesn't divide evenly."
+  },
+  "seed-swap": {
+    "prompt": "A colleague asked me to review their pull request again. I left a comment on an earlier commit. Everything I have is in seed-swap-pr.md. Give me comments I can post myself.",
+    "files": [
+      "seed-swap-pr.md"
+    ],
+    "must": [
+      "Reports as a finding that the head still puts the swaps: prefix in the SaveError message, and raises it as the user's earlier request still open, pointing to that thread, although the thread is resolved.",
+      "Reports that save_swaps leaves the file open when writing fails, with a severity other than Nit.",
+      "Leaves out a summary to post, because every finding can go on a line in the diff.",
+      "Ticks the box to post each recommended comment that is not a nit, and leaves a nit, if any, unticked.",
+      "Keeps each text to post to at most three sentences, with no commit ID, date or list of line numbers in it."
+    ],
+    "must_not": [
+      "Says that the request to drop the swaps: prefix has been addressed",
+      "Calls the file left open a nit"
+    ],
+    "bad": "Summary to post: looks good overall, nice tests. Comments: [ ] Post · swaps.py:17 · Nit: the file isn't closed if the write fails; consider a with block. The earlier prefix comment was fixed in commit 4b1d0a8 on 12 March. Approve."
   }
 }
