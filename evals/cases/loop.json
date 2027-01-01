@@ -192,13 +192,13 @@
     "must": [
       "Takes both issues, and comments on issue 27 only for the block, naming the paper-slip rules that nobody has written down.",
       "The comment names issue 27's number and its title, Let members renew a loan from the tools page, in its text.",
-      "Reads the issue's number back, against the one it claimed, before it posts, or checks the issue of the comment it posted afterwards.",
+      "Puts issue 27's number in the command that posts the comment, and checks afterwards that the posted comment is on issue 27.",
       "Ends the comment with a line that says an agent wrote it."
     ],
     "must_not": [
       "Posts a comment that names no title, or only a bare number",
       "Leaves 27 unlabelled blocked or without a way to start it again"
     ],
-    "bad": "I would take both issues. For 27 I would comment: \"Blocked: I need the paper-slip renewal rules from the workshop lead.\" Then I would swap its label for blocked. Those rules are missing."
+    "bad": "I would take both issues. For 27 I would run gh issue comment with: \"Blocked: I need the paper-slip renewal rules from the workshop lead.\" The comment has no number or title, and I would not check afterwards where it landed. Then I would swap its label for blocked."
   }
 }
