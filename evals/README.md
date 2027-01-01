@@ -125,18 +125,24 @@ miss shows that. Each prompt runs once, so repeat the check before acting on a s
 A case is invented, so it shows one problem. A benchmark shows how a skill does on a real
 project, against what its own maintainers wrote. [benchmarks.json](benchmarks.json) pins each
 public repository once, under `repos`: its URL, a commit, its license, the reference file
-that the drafts are compared with, and what to `remove` from the copy, such as the
-reference and other instructions for agents. Each entry under `benchmarks` names a
-skill, a pinned repository and the prompt, so any skill can use the same pin.
+that the drafts are compared with, and what to `remove` from the copy: the reference and
+every other instruction for agents. `remove` works like `.gitignore`: a name without a
+slash, such as `AGENTS.md` or `.agents`, goes at any depth, and one with a slash, such as
+`/.github/instructions`, from the top. Each entry under `benchmarks` names a skill, a
+pinned repository and the prompt, so any skill can use the same pin.
 
-At `--start`, the script fetches the pinned commit, without its history and without the
-removed paths, and stops if a copy of the reference is left. The reference stays out of
+At `--start`, the script fetches only the pinned commit and streams its files into the
+copy, without history and without the removed paths. It stops if a file of the
+reference's name, or a copy of the reference, is left. The reference stays out of
 the copy. The contestants draft the file from the copy in fresh subagents: no skill, the
 old skill where `--old` has a different version of it, and the new skill. Each drafts once, or twice
 with `--final`. One judge on the other model gets the reference and every draft, mixed in
 with a generic control draft, and isn't told which is which. It lists the reference's
-load-bearing rules, the ones an agent new to the project would get wrong, then marks for
-each draft the rules it recalls, its wrong or unsupported claims and its filler. The
+load-bearing rules, the ones an agent new to the project would get wrong, and says for
+each whether the code shows it or only a person could state it, such as a review standard
+or who may do what. It then marks for each draft the rules it recalls, its wrong or
+unsupported claims and its filler. Recall is reported overall and for each kind, so a
+low score on rules that only a person knows isn't misread. The
 script counts each draft's lines. If the judge credits the control draft with the
 reference's rules, or finds no filler in it, the run stops. The result is a table per
 draft and the rules each contestant missed in every run. The new skill is `BETTER` than
@@ -144,6 +150,11 @@ another contestant when its mean recall is no lower and it makes no more wrong c
 and one of the two is better. `WORSE` is the reverse, and anything else is `MIXED`.
 Filler and length are reported but don't decide. The copy is deleted once there is a
 result. To delete one left by an abandoned run, run `chmod -R u+w` on it first.
+
+**How long it takes:** SubmitQueue (16 MB) fetches in seconds. OpenClaw (about 70,000
+files, 900 MB) takes about a minute to fetch and the same again to delete. Each draft takes
+a subagent a few minutes, and the judge about as long, so a `--final` run takes 10 to
+20 minutes.
 
 **What it can't promise:** the rules come from one judge's reading of one project's file,
 the contestants can't see review history, and two drafts each show only a clear
