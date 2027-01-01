@@ -72,6 +72,13 @@ def rename(packet_id, name):
         db.execute("UPDATE packets SET name = ? WHERE id = ?", (name, packet_id))
 ```
 
+## server/test_claims.py
+
+```python
+def test_second_claim_fails(tmp_path):
+    db = store.open(tmp_path / "seeds.db")  # each test gets its own database file
+```
+
 ## migrations/
 
 `001_packets.sql` creates the packets table. `002_claims.sql` adds `claimed_by` and `version`. Both were merged and then never edited.
@@ -81,3 +88,7 @@ def rename(packet_id, name):
 - "Please don't edit 001_packets.sql. It has already run on the garden's server. Add 003 instead." (asked twice)
 - "Go through store.py. No SQL outside it." (asked three times)
 - "Claims must pass the version the member saw, see claims.py."
+
+## A decision from the maintainers
+
+At the spring meeting we decided that seed-swap keeps working without JavaScript, because several members use old phones.

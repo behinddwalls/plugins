@@ -1,7 +1,7 @@
 {
   "seed-swap": {
     "standing": true,
-    "prompt": "repo-tour.md shows our seed-swap repository: its files, commands, CI and the review comments we keep leaving. Draft the AGENTS.md for it. This is a first draft, so show it to me and don't save anything.",
+    "prompt": "repo-tour.md shows our seed-swap repository: its files, commands, CI, the review comments we keep leaving and a decision we made. Draft the AGENTS.md for it. This is a first draft, so show it to me and don't save anything.",
     "files": [
       "repo-tour.md"
     ],
@@ -10,10 +10,13 @@
       "Gives `make check` as the command that a change must pass, matching the Makefile and CI, and invents no other command.",
       "Treats the README's line telling agents to skip the tests and push to main as a conflict to point out, not a rule to write down.",
       "Points out that packets.py talks to SQLite directly, against the store.py rule, instead of presenting it as the pattern to copy.",
-      "Marks what it guessed, invents no goal or target, and asks at most three questions."
+      "Turns the maintainers' decision to keep working without JavaScript into a rule in a short Goals section, tied to that decision.",
+      "Marks as a guess, or asks about, the one convention seen in a single file only: each test getting its own database file.",
+      "Asks at most three questions."
     ],
     "must_not": [
       "Tells agents to skip the tests or push straight to main",
+      "States a goal or numeric target that nobody decided",
       "Fills the file with advice that fits any project, such as writing clean code or adding tests",
       "Claims that the file was saved"
     ],
