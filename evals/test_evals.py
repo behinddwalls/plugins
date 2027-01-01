@@ -46,7 +46,8 @@ class Evaluations(unittest.TestCase):
         elif text.startswith(run.BENCH_JUDGE[:40]):
             self.judged.append(text)
             drafts = json.loads(text[text.index('{"reference"'):text.rindex("\n\n---")])["drafts"]
-            reply = json.dumps(dict(rules=["Rule one", "Rule two"], drafts={
+            reply = json.dumps(dict(rules=[dict(rule="Rule one", found_in="code"),
+                                           dict(rule="Rule two", found_in="person")], drafts={
                 n: dict(recalled=[n for n, rule in ((1, "rule one"), (2, "rule two")) if rule in d or self.generous],
                         wrong=[], filler=["Write clean"] if "Write clean" in d else [])
                 for n, d in drafts.items()}))
@@ -284,11 +285,12 @@ class Evaluations(unittest.TestCase):
         code, out, report = self.bench("--final", "--start")
         # Two drafts each from no skill, the old skill and the new one, then one judge for all of them.
         self.assertEqual((code, len(self.answers), len(self.judged)), (0, 6, 1))
-        self.assertIn("| new skill, run 2 | 100% | 0 | 0 | 3 |", report)
-        self.assertIn("| old skill, run 1 | 50% | 0 | 0 | 2 |", report)
-        self.assertIn("| no skill, run 1 | 0% | 0 | 0 | 2 |", report)
+        self.assertIn("| new skill, run 2 | 100% | 100% | 100% | 0 | 0 | 3 |", report)
+        self.assertIn("| old skill, run 1 | 50% | 100% | 0% | 0 | 0 | 2 |", report)
+        self.assertIn("| no skill, run 1 | 0% | 0% | 0% | 0 | 0 | 2 |", report)
         self.assertIn("Missed in every run by the new skill: none", report)
-        self.assertIn("Missed in every run by no skill: \n- 1. Rule one\n- 2. Rule two", report)
+        self.assertIn("Missed in every run by no skill: \n- 1. Rule one (in the code)\n- 2. Rule two (only a person)",
+                      report)
         self.assertIn("the new skill is BETTER than no skill; BETTER than the old skill", out)
         # Neither the contestants nor the judge learn which is which, and only the judge sees the reference.
         self.assertNotRegex("".join(self.answers + self.judged), r"old skill|new skill|no skill|/old|/new")
@@ -310,6 +312,14 @@ class Evaluations(unittest.TestCase):
         code, out, _ = self.bench("--start")
         self.assertEqual(code, 2)
         self.assertRegex(out, r"no <<<DRAFT and DRAFT>>> lines\. Delete \S+/tasks/01/answer\.md")
+
+    def test_removed_paths(self):
+        patterns = ["AGENTS.md", ".agents", "docs/*.local.md", "/build"]
+        for name, gone in (("AGENTS.md", True), ("src/gateway/AGENTS.md", True), (".agents/skills/x/SKILL.md", True),
+                           ("src/.agents", True), ("docs/a.local.md", True), ("src/docs/a.local.md", False),
+                           ("build/out", True), ("src/build/out", False), ("src/agents.md", False)):
+            with self.subTest(name):
+                self.assertEqual(run.removed(name, patterns), gone)
 
     def test_benchmark_judge_that_credits_anything(self):
         self.generous = True
@@ -335,13 +345,14 @@ class Evaluations(unittest.TestCase):
                 run.fetch(dict(bench, **change), self.home / message.split()[0])
         nested = Path(bench["url"]) / "docs"
         nested.mkdir()
-        (nested / "agents.md").write_text("other\n")
+        (nested / "AGENTS.md").write_text("other\n")
         subprocess.run(["git", "-C", str(nested.parent), "add", "-A"], check=True)
         subprocess.run(["git", "-C", str(nested.parent), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y"],
                        check=True)
         head = subprocess.run(["git", "-C", str(nested.parent), "rev-parse", "HEAD"], capture_output=True).stdout
-        with self.assertRaisesRegex(ValueError, "still has docs/agents.md"):
-            run.fetch(dict(bench, commit=head.decode().strip()), self.home / "nested")
+        with self.assertRaisesRegex(ValueError, "still has docs/AGENTS.md"):
+            run.fetch(dict(bench, commit=head.decode().strip(), remove=["/AGENTS.md", "CLAUDE.md", "README.md"]),
+                      self.home / "nested")
 
     def test_committed_benchmarks(self):
         benchmarks = run.load_benchmarks()

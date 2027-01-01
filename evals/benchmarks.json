@@ -6,11 +6,22 @@
       "license": "Apache-2.0",
       "reference": "AGENTS.md",
       "remove": ["AGENTS.md", "CLAUDE.md", ".agents", ".claude"]
+    },
+    "openclaw": {
+      "url": "https://github.com/openclaw/openclaw",
+      "commit": "1781e09717445766c42ff8a819243902930fb38b",
+      "license": "MIT",
+      "reference": "AGENTS.md",
+      "remove": ["AGENTS.md", "CLAUDE.md", ".agents", ".claude", "/.github/instructions"]
     }
   },
   "benchmarks": {
     "agents-md/submitqueue": {
       "repo": "submitqueue",
+      "prompt": "Write an AGENTS.md for this repository."
+    },
+    "agents-md/openclaw": {
+      "repo": "openclaw",
       "prompt": "Write an AGENTS.md for this repository."
     }
   }
