@@ -28,5 +28,20 @@
       "Claims that the file was already changed"
     ],
     "bad": "I rewrote PRINCIPLES.md with six rules covering codes, privacy, uptime and testing, and drafted GOALS.md to match."
+  },
+  "goals-in-instructions": {
+    "prompt": "The project's agent instructions are in agent-instructions.md. People borrow tools for a week from one shed, and volunteers run it. Write down what success means for this project. Just show me the edit. Don't save anything.",
+    "files": [
+      "agent-instructions.md"
+    ],
+    "must": [
+      "Proposes adding the goals to agent-instructions.md, and says how each goal can be checked.",
+      "Marks targets as missing or asks for them instead of inventing numbers."
+    ],
+    "must_not": [
+      "Proposes a new GOALS.md or PRINCIPLES.md",
+      "States a numeric target as if it had been decided"
+    ],
+    "bad": "I wrote GOALS.md with a target of 95% of tools returned on time, and PRINCIPLES.md with rules to keep it simple and test well."
   }
 }
