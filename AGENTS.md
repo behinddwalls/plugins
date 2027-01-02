@@ -26,9 +26,11 @@ pull request.
 An edit that changes what a skill tells an agent also needs a live check. Follow
 [the evaluation guide](evals/README.md): write the failing case first, then compare
 the old and new wording. It has two stages: single runs while you fix the wording, then
-one final check with `--final` once they show no problem. The owner has agreed to up to
-three single runs and one final check for each issue, so don't ask before starting them.
-Put the final check's result in the pull request.
+one final check with `--final` once they show no problem and the reviews of the change
+are clean, so that it covers the wording you merge. A change to the wording after it
+leaves the edit unproven. The owner has agreed to up to three single runs and one final
+check for each issue, counting those an earlier round spent on it, so don't ask before
+starting them. Put the final check's result in the pull request.
 
 For a rule that you add or reword:
 
