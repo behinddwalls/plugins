@@ -32,8 +32,9 @@ before starting them. Start the final check only once the single runs show no pr
 and the reviews of the change are clean, with no Blocking or Major finding left, so that
 it covers the wording that gets merged. Whoever had the change reviewed runs it, or hands
 it back to a worker. A reword that a review asked for needs no single run before the
-final check, and any it gets counts toward the three. A change to the skill's wording or its case after the final check leaves the edit
-unproven, so you are blocked. Put the final check's result in the pull request.
+final check, and any it gets counts toward the three. A change to the skill's wording or
+its case after the final check leaves the edit unproven, so you are blocked. Put the
+final check's result in the pull request.
 
 For a rule that you add or reword:
 
