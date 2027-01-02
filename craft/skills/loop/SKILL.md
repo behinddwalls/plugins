@@ -55,7 +55,7 @@ An agent that uses the approver's own sign-in, such as `gh` on their computer, l
 First, settle what earlier rounds left behind. For every open issue labelled `needs-review`, look at its latest pull request from a round branch of this repository:
 
 - **A merged RFC:** swap the label for `ready`, whoever merged it.
-- **Closed without a merge:** a person turned it down. Ask in a comment what to do, and swap the label for `blocked`.
+- **Closed without a merge:** comment, and swap the label for `blocked`. If its events in `repos/{owner}/{repo}/issues/{number}/events` show a force push of the main branch or the deletion of its branch at the moment it closed, a reset of the main branch closed it. Say so, and ask once for all such pull requests whether to rebuild them from the new main branch. Never push, reopen or merge their old branches, which still hold the history that the reset removed. Otherwise a person turned it down: ask what to do.
 
 If the checks that a merge needs failed on the latest commit of the main branch, start nothing. Wait for them if they are still running. If they failed because of the last merge, and that came from a round, do what step 7 says about it.
 
