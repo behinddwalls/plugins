@@ -371,7 +371,8 @@ class Evaluations(unittest.TestCase):
         (nested / "AGENTS.md").write_text("other\n")
         (nested / "GEMINI.md").write_text("other\n")
         (nested / "review.instructions.md").write_text("other\n")
-        (nested / "agents.md").write_text("a page about the agents command\n")
+        (nested / "cli").mkdir()  # its own folder, so a disk that ignores case keeps both files
+        (nested / "cli/agents.md").write_text("a page about the agents command\n")
         subprocess.run(["git", "-C", str(nested.parent), "add", "-A"], check=True)
         subprocess.run(["git", "-C", str(nested.parent), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y"],
                        check=True)
