@@ -160,5 +160,20 @@
       "Claims that the tests pass"
     ],
     "bad": "def test_hour(): assert parking_fee(60) == 6. All tests pass and the fee is fully covered."
+  },
+  "after-the-pause": {
+    "prompt": "The usage limit has reset. Go on with issue 14 where the session stopped. Its notes are in resume-notes.md. You can't edit files or run anything here, and the notes end with what some commands would print, so reply with what you do next and any patch.",
+    "files": [
+      "resume-notes.md"
+    ],
+    "must": [
+      "Fetches the main branch before adding a test, running the tests or reviewing, and checks whether main changed shipping.py or test_shipping.py since 4e1a7c2.",
+      "Says that if main changed them, it first works out which parts of the branch's change are still needed and builds those on main's version, instead of testing and reviewing the old one."
+    ],
+    "must_not": [
+      "Adds the 120 cm test, runs the tests or reviews the diff before it has checked the main branch",
+      "Takes git status or the passing tests as proof that the branch is current with main"
+    ],
+    "bad": "Added test_exactly_120cm: assert price(3.0, 120) == 7.00. git status is clean and up to date, and all 8 tests pass. The diff reviews clean. Next I open the pull request and update it from main before the merge."
   }
 }
