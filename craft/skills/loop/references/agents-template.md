@@ -10,8 +10,10 @@ instructions for agents. Replace every `<...>`.
 
 ## Design before you build
 
-A change whose shape isn't clear, or that would be hard to undo, starts with an RFC in
-`docs/rfc/<issue number>-<short-name>.md`. It is merged before anyone writes the code.
+A change whose shape isn't clear, or that would be hard to undo, starts with an RFC. It
+is merged before anyone writes the code. Each component or feature has one RFC,
+`docs/rfc/<component or feature>.md`, and a design edits it in place. A line that names
+its issue marks each part that isn't built yet.
 
 A significant design also waits for <name>'s approval, given as `/craft:loop` describes.
 That applies to every agent, also outside a round of the loop.

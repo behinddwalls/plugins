@@ -87,7 +87,7 @@ Start a round branch for each issue from the latest main branch, and hand each o
 
 ## 3. Design it
 
-Read `../architect/SKILL.md` and choose an approach. Then read `../write/SKILL.md` and write it up as an RFC in the repository. Where the project's instructions don't say where RFCs go and what they look like, use `docs/rfc/<issue number>-<short-name>.md` with these parts:
+Read `../architect/SKILL.md` and choose an approach. Then read `../write/SKILL.md` and write it up as an RFC in the repository. Where the project's instructions don't say where RFCs go and what they look like, keep one RFC for each component or feature, `docs/rfc/<component or feature>.md`. Edit the one that the design belongs in, or start it if there is none, and add no file for the issue. Mark each part that isn't built yet with a line that names its issue. An RFC has these parts:
 
 - **Problem:** who needs what, and what is out of scope.
 - **Design:** the parts, the data, how each failure is handled and what has to keep working with older versions, in enough detail to build it. A diagram if it helps.
@@ -102,7 +102,7 @@ Change no code for this issue. Go on with step 5.
 
 ## 4. Build it
 
-Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
+Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. Remove any line in the RFC that marks this issue's part as not built. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
 
 ## 5. Have it reviewed
 
