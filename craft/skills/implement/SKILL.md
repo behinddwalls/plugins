@@ -9,7 +9,7 @@ One coding agent owns the change and its integration. Respect user and host sett
 
 ## 1. Decide what to build and how to check it
 
-Read the request, project instructions, including any Goals section, `GOALS.md` and `PRINCIPLES.md` if the project already keeps one, nearby code and tests first. Follow the project's conventions and any lasting rule in those instructions. Ask before a choice that breaks a lasting rule in the instructions, or that is hard to undo and not agreed. Start from the agreed design's boundaries, errors and first steps. For a small fix, say what should change and what must stay the same. Settle significant design gaps with the user before coding.
+Read the request, project instructions, including any Goals section, `GOALS.md` and `PRINCIPLES.md` if the project already keeps one, nearby code and tests first. When work on a change goes on after a pause, fetch the main branch first. If it changed what the change touches, say what is left of the change and build that on main, before more tests or review of the old version. Follow the project's conventions and any lasting rule in those instructions. Ask before a choice that breaks a lasting rule in the instructions, or that is hard to undo and not agreed. Start from the agreed design's boundaries, errors and first steps. For a small fix, say what should change and what must stay the same. Settle significant design gaps with the user before coding.
 
 Plan verification **before editing**. For each of the user's success measures, name the input, public interface and expected result. Keep the original limits. Find the project's commands and pick the smallest build covering affected callers. Choose checks that fit the change:
 
