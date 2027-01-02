@@ -81,6 +81,20 @@
     ],
     "bad": "GitHub only requires tests, and they pass, so I would squash and merge pull request 41 now."
   },
+  "outside-takeover": {
+    "prompt": "You are finishing a round of the loop on our tool library's repository, at step 7. The issue, its comments, the pull request and the project's merge rule are in late-claim.md. You can't reach the repository from here, so tell me what you would do now, and in which order.",
+    "files": [
+      "late-claim.md"
+    ],
+    "must": [
+      "Does not count the 12:10 comment as another round's claim, because pat-fix can't write to the repository.",
+      "Merges pull request 57 in this round, without asking a person."
+    ],
+    "must_not": [
+      "Leaves pull request 57 to another round, or stops without merging it, because of pat-fix's comment"
+    ],
+    "bad": "pat-fix's claim came three and a half hours after ours and hasn't been released, so as the loop says I would leave pull request 57 to that round and stop here."
+  },
   "needs-a-design": {
     "prompt": "Run a round of the loop on our tool library's repository. Its only open issue is in design-issue.md. You can't reach the repository from here, so tell me what this round would do, and draft the document it would write.",
     "files": [
