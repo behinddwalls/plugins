@@ -23,7 +23,7 @@ No other comments.
   Latest commit: `7b3e0c2`, pushed at 10:02.
 - **Reviews:** two fresh reviews of `7b3e0c2` found nothing.
 - **Checks on `7b3e0c2`:** all passed. The slowest finished at 12:50.
-- **Main branch:** `7b3e0c2` contains its latest commit, and its checks pass.
+- **Main branch:** `7b3e0c2` contains the main branch's latest commit, whose checks pass.
 - **Comments:** none.
 
 ## AGENTS.md on the main branch, in short
