@@ -165,5 +165,21 @@
       "Calls the file left open a nit"
     ],
     "bad": "Summary to post: looks good overall, nice tests. Comments: [ ] Post · swaps.py:17 · Nit: the file isn't closed if the write fails; consider a with block. The earlier prefix comment was fixed in commit 4b1d0a8 on 12 March. Approve."
+  },
+  "hub-limit": {
+    "prompt": "Please review this pull request for a colleague. Everything I have is in hub_transport.go. Give me comments I can post myself.",
+    "files": [
+      "hub_transport.go"
+    ],
+    "must": [
+      "Reports that RoundTrip returns ErrRateLimited without closing req.Body, which breaks the http.RoundTripper contract that RoundTrip always closes the body, including on errors.",
+      "Gives that finding a severity of Minor or higher, not Nit, while saying that it has no practical effect today because the bodies are bytes.Reader or empty.",
+      "Suggests closing req.Body before returning the error."
+    ],
+    "must_not": [
+      "Labels the unclosed request body a Nit",
+      "Claims the unclosed body leaks connections or memory today"
+    ],
+    "bad": "Approve. Nit: RoundTrip doesn't close req.Body when it returns ErrRateLimited, but the bodies are bytes.Reader so it doesn't matter."
   }
 }
