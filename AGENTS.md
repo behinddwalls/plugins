@@ -26,11 +26,14 @@ pull request.
 An edit that changes what a skill tells an agent also needs a live check. Follow
 [the evaluation guide](evals/README.md): write the failing case first, then compare
 the old and new wording. It has two stages: single runs while you fix the wording, then
-one final check with `--final` once they show no problem and the reviews of the change
-are clean, so that it covers the wording you merge. A change to the wording after it
-leaves the edit unproven. The owner has agreed to up to three single runs and one final
-check for each issue, counting those an earlier round spent on it, so don't ask before
-starting them. Put the final check's result in the pull request.
+one final check with `--final`. The owner has agreed to up to three single runs and one
+final check for each issue, counting those an earlier round spent on it, so don't ask
+before starting them. Start the final check only once the reviews of the change are
+clean, with no Blocking or Major finding left, so that it covers the wording that gets
+merged. Whoever had the change reviewed runs it, or hands it back to a worker. A reword
+that a review asked for needs no single run before it, and any it gets counts toward the
+three. A change to the skill's wording or its case after the final check leaves the edit
+unproven, so you are blocked. Put the final check's result in the pull request.
 
 For a rule that you add or reword:
 
@@ -38,8 +41,8 @@ For a rule that you add or reword:
   the problem. Rethink the case once. If the result stays the same, don't make the edit.
   Comment the result on the issue and treat it as blocked, so that a person can close it.
 - `NOT FIXED` in a single run: change the wording and run it again.
-- `FIXED` in a single run: run the final check. `FIXED` there, and the standing cases
-  pass: go on.
+- `FIXED` in a single run: once the reviews are clean, run the final check. `FIXED`
+  there, and the standing cases pass: go on.
 - Anything else in the final check, or no `FIXED` within three single runs: the edit is
   unproven, so you are blocked.
 
