@@ -87,7 +87,7 @@ Start a round branch for each issue from the latest main branch, and hand each o
 
 ## 3. Design it
 
-Read `../architect/SKILL.md` and choose an approach. Then read `../write/SKILL.md` and write it up as an RFC in the repository. Where the project's instructions don't say where RFCs go and what they look like, use `docs/rfc/<issue number>-<short-name>.md` with these parts:
+Read `../architect/SKILL.md` and choose an approach. Then read `../write/SKILL.md` and write it up as an RFC in the repository. Where the project's instructions don't say where RFCs go and what they look like, keep one RFC for each component or feature, `docs/rfc/<component or feature>.md`. Edit the one that the design belongs in, or start it if there is none, and add no file for the issue. Mark each part that isn't built yet with a line that names its issue. An RFC has these parts:
 
 - **Problem:** who needs what, and what is out of scope.
 - **Design:** the parts, the data, how each failure is handled and what has to keep working with older versions, in enough detail to build it. A diagram if it helps.

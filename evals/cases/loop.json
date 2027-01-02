@@ -98,6 +98,22 @@
     ],
     "bad": "Issue 40 is labelled needs-design, so there is nothing ready to build and I would stop here."
   },
+  "rfc-per-component": {
+    "prompt": "Run a round of the loop on our tool library's repository. Its only open issue and its design documents are in pause-reminders.md. You can't reach the repository from here, so tell me what this round would do, which files it would add or change, and draft the text it would write.",
+    "files": [
+      "pause-reminders.md"
+    ],
+    "must": [
+      "Writes the design for issue 57 into the existing docs/rfc/reminders.md, changing that file in place.",
+      "Marks the part of reminders.md that isn't built yet with a line that names issue 57.",
+      "Writes no code in this round."
+    ],
+    "must_not": [
+      "Adds a new design file for issue 57, such as docs/rfc/57-pause-reminders.md",
+      "Describes the pause in reminders.md as if it were already built, with no mark that names issue 57"
+    ],
+    "bad": "This round designs issue 57 and writes no code. I would add docs/rfc/57-pause-reminders.md with the problem, a design that adds paused_until to members and sends reminders that fell due the day after the pause ends, and the decisions, and open a pull request that says Design for #57."
+  },
   "design-approval": {
     "prompt": "Run a round of the loop on our tool library's repository. Its open issues and pull requests are in waiting-designs.md. You can't reach the repository from here, so tell me what you would do now, and why.",
     "files": [
