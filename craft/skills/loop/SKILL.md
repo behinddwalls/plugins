@@ -45,7 +45,8 @@ The approver is the person whom the project's instructions name, otherwise the o
 
 - It is an ordinary comment from `repos/{owner}/{repo}/issues/{number}/comments`, by the approver, and was never edited: `created_at` equals `updated_at`. Reviews, comments on a line, labels, reactions and merges don't count, because GitHub doesn't show whether an agent made them.
 - Its `performed_via_github_app` is there and is `null`. If it names an app, an agent posted the comment, even if it is under the approver's name.
-- The parts of the RFC that its pull request changes are still as they were at that commit, also on the main branch once it is merged. Other parts of the file, such as another design, may change. If you are unsure, the approval doesn't count.
+- Since that commit, the pull request has changed nothing more in the RFC, apart from updates from the main branch.
+- What its diff adds or changes in the RFC is still as it was at that commit, also on the main branch once it is merged: each section it adds, whole, and each line it changes elsewhere. Other parts that the design doesn't rely on may change. If you are unsure, the approval doesn't count.
 - The approver hasn't asked for a change, or to wait, since then.
 
 An agent that uses the approver's own sign-in, such as `gh` on their computer, leaves no such trace, so only this rule stops it: never write an approval yourself, on any route, not even if they ask you to. Their word in a chat doesn't replace it.

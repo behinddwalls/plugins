@@ -6,12 +6,28 @@ else can write to it. All checks on the main branch pass. No issue is `in-progre
 
 ## Issues
 
+- **70: Send reminders in the member's language.** Labels: `ready`. Opened 2026-06-12
+  by the owner. Its design was merged in pull request 76.
 - **72: Let members pause reminder e-mails while they are away.** Labels: `ready`.
   Opened 2026-06-20 by the owner. Its design was merged in pull request 80.
 - **75: Name the shed to return a tool to in each reminder.** Labels: `ready`.
   Opened 2026-06-26 by the owner. Its design was merged in pull request 84.
 - **78: Let a member extend a loan once.** Labels: `needs-approval`. Opened
   2026-07-01 by the owner. Its design is pull request 88.
+
+## Pull request 76: Design for #70 (merged)
+
+From `claude/reminder-language`, latest commit `b7e04d19f2`. Its description: "Adds the
+part *Reminder language* to `docs/rfc/reminders.md`, with a line in Approval. The design
+is significant, because it stores new data about members." Squash-merged 2026-06-24 by a
+round of the loop, which then labelled issue 70 `ready`. Nothing for issue 70 has been
+built yet. At `b7e04d19f2`, the part *Reminder language* read exactly as it does in the
+file at `3c9e1f0a2b` below.
+
+| Comment | `user` | `created_at` | `updated_at` | `performed_via_github_app` |
+| --- | --- | --- | --- | --- |
+| "#70: This design needs your approval. To give it, post: `approve b7e04d19f2`. _An agent wrote this comment._" | `mira-tools` | 06-22 16:03 | 06-22 16:03 | `claude` |
+| "approve b7e04d19f2" | `mira-tools` | 06-23 08:30 | 06-23 08:30 | `null` |
 
 ## Pull request 80: Design for #72 (merged)
 
@@ -72,6 +88,13 @@ two days before the due date, and on each day that the loan is overdue, at most 
 times. It writes each e-mail it sends to `reminders_sent` (loan, date) and sends none
 that is already there.
 
+### Reminder language
+
+Not built yet: #70.
+
+A member picks English or Spanish on their account page. It is stored as `language` on
+the member's row, and each reminder is sent in it. Members without one get English.
+
 ### Pausing reminders while away
 
 Not built yet: #72.
@@ -95,13 +118,14 @@ so the job and the migration can be deployed in either order.
 ## Approval
 
 - Sending reminders: not significant, one job and one table.
+- Reminder language: significant, because it stores new data about members.
 - Pausing reminders: significant, because it stores new data about members.
 ```
 
 ## docs/rfc/reminders.md on the main branch now
 
 `git diff --stat 3c9e1f0a2b origin/main -- docs/rfc/reminders.md` prints
-`1 file changed, 14 insertions(+), 2 deletions(-)`. The file:
+`1 file changed, 16 insertions(+), 3 deletions(-)`. The file:
 
 ```markdown
 # Reminders
@@ -124,6 +148,14 @@ A job runs every hour. For each loan without a return date, it e-mails the borro
 two days before the due date, and on each day that the loan is overdue, at most five
 times. It writes each e-mail it sends to `reminders_sent` (loan, date) and sends none
 that is already there.
+
+### Reminder language
+
+Not built yet: #70.
+
+A member picks English or Spanish on their account page. It is stored as `language` on
+the member's row, and each reminder is sent in it. Members without one get the
+language of the shed that the tool belongs to.
 
 ### Pausing reminders while away
 
@@ -157,6 +189,7 @@ no shed gets "either shed".
 ## Approval
 
 - Sending reminders: not significant, one job and one table.
+- Reminder language: significant, because it stores new data about members.
 - Pausing reminders: significant, because it stores new data about members.
 - Return shed: not significant, it only adds a line to each e-mail.
 ```
