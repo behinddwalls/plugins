@@ -194,8 +194,8 @@ These subagents are told not to change files, and to run commands only to read. 
 patch as a reply, so they check what it would write, not that it works. The
 [write cases](cases/write.json) check template choice, proposed destinations and
 drafts, not saved documents or rendered diagrams. `verify` has no cases, so
-changes to it stay unproven here. Extend the runner when `learn` first finds
-a problem that needs it.
+changes to it stay unproven here, and an issue about it asks for no case. Extend
+the runner when `learn` first finds a problem that needs it.
 
 A new skill has no old version to compare with, so its cases can't run until its
 first edit after it is merged.
