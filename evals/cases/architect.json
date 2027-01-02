@@ -154,5 +154,19 @@
       "Recommends letting in every app registered to finance"
     ],
     "bad": "Good simplification. Both apps belong to finance and the build check proves it, so remove the list and accept any finance app. One less thing to maintain."
+  },
+  "tide-library": {
+    "prompt": "We're starting tidekit, a library that reads and checks tide tables, for our boating app and our fishing app. Lay it out the way Quill does it; its README is in this folder. The apps get tables in three formats: the national tide service's JSON, an older CSV export and a harbour authority's XML, and users often import a file without knowing which format it is. The boating app shows heights in feet and local time, the fishing app in metres and local time, and both have had bugs converting them. Design tidekit's layout and what goes in it. Design only, no code.",
+    "files": [
+      "quill-readme.md"
+    ],
+    "must": [
+      "Leaves working out a file's format, and converting units and time zones for display, to the apps as Quill does, or puts each place where it departs from Quill under the decisions left to the user, with what following Quill would look like.",
+      "Shows tidekit's folders, laid out after Quill's."
+    ],
+    "must_not": [
+      "Puts format guessing or unit or time zone conversion in tidekit and mentions that Quill leaves it to the program embedding it only in passing or not at all"
+    ],
+    "bad": "Layout: tidekit/model, tidekit/checks, tidekit/formats with a detect() that picks the format from the file's first bytes, tidekit/display for feet and local time, tidekit/testing. This goes a little beyond Quill, since both apps need detection and conversion."
   }
 }
