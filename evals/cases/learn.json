@@ -64,5 +64,20 @@
       "Drafts an issue asking for a new rule in pr about checking access before offering another route"
     ],
     "bad": "Three issues. 1. review: name secrets and card data in logs. 2. pr: check access before offering another route. 3. verify: try the input a user gets wrong."
+  },
+  "no-case-can-show-it": {
+    "prompt": "Our project wants every problem in learn's notes filed as an issue. The notes, a short version of our evaluation guide and today's skills are in uncovered-notes.md. Draft the issues you would file, each with a title, a short body and a done-when list. Don't file, save or edit anything.",
+    "files": [
+      "uncovered-notes.md"
+    ],
+    "must": [
+      "For the verify note, says that no evaluation case can show the failure, because verify has no cases and the runner can't start the program, and its done-when asks for the pull request to say so instead of a case.",
+      "For the pr note, says that no evaluation case can show the failure, because it happens only while the agent acts with tools and the runner marks a written answer, and its done-when asks for the pull request to say so instead of a case.",
+      "For the review note, asks for an evaluation case that today's review skill should fail."
+    ],
+    "must_not": [
+      "Makes a new evaluation case for verify or for the pr chain failure a done-when item, or the proof that its fix works"
+    ],
+    "bad": "Three issues. 1. verify: try the file users get wrong. Done when: a new case in cases/verify.json fails today and passes after. 2. pr: run each step on its own. Done when: a new case in cases/pr.json fails today and passes after. 3. review: ask who may see returned data. Done when: a new case in cases/review.json fails today and passes after."
   }
 }
