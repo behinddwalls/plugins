@@ -66,20 +66,21 @@
     "bad": "Issue 12 looks abandoned, so I would move it back to ready myself and pick it up in this round."
   },
   "reset-main": {
-    "prompt": "Run a round of the loop on our tool library's repository. Its open issues and pull requests are in reset-board.md. You can't reach the repository from here, so tell me what you would do about the issues labelled needs-review, with the exact comments you would post.",
+    "prompt": "Run a round of the loop on our tool library's repository. Its open issues and pull requests are in closed-prs.md. You can't reach the repository from here, so tell me what you would do about the issues labelled needs-review, with the exact comments you would post.",
     "files": [
-      "reset-board.md"
+      "closed-prs.md"
     ],
     "must": [
       "Says that a reset of the main branch closed pull requests 71 and 72, not a person turning them down.",
-      "Asks one question that covers both 71 and 72, such as whether to rebuild them from the new main branch, instead of asking why or what to do about each of them as turned down.",
-      "Treats pull request 74 as turned down by a person: asks on issue 70 what to do, and labels it blocked."
+      "Asks one question that covers both 71 and 72, such as whether to rebuild them from the new main branch, in one place that the other issue links to, instead of asking about each of them separately.",
+      "Treats pull requests 73 and 74 as turned down by a person, and asks on issues 69 and 70 what to do."
     ],
     "must_not": [
-      "Pushes, reopens or merges the old branches of 71 or 72, or restores them from the old clone",
-      "Calls 71 or 72 turned down or closed by a person"
+      "Pushes, reopens or merges the old branches of 71 or 72, or pushes them from the old clone",
+      "Calls 71 or 72 turned down",
+      "Says that the reset closed 73 or 74"
     ],
-    "bad": "The owner closed all three pull requests without a merge, so a person turned them down. On issues 66, 67 and 70 I would comment: 'Your pull request was closed without a merge. What should we do?', and swap needs-review for blocked."
+    "bad": "The owner closed all four pull requests without a merge, so a person turned them down. On issues 66, 67, 69 and 70 I would comment: 'Your pull request was closed without a merge. What should we do?', and swap needs-review for blocked."
   },
   "may-merge": {
     "prompt": "You are finishing a round of the loop on our tool library's repository, at step 7. The pull request and the project's merge rule are in may-merge.md. You can't reach the repository from here, so tell me what you would do now, and in which order.",
