@@ -102,7 +102,7 @@ Change no code for this issue. Go on with step 5.
 
 ## 4. Build it
 
-Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. Remove any line in the RFC that marks this issue's part as not built. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
+Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
 
 ## 5. Have it reviewed
 
