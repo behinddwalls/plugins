@@ -351,9 +351,10 @@ def fetch(bench, copy):
     target = reference.encode("utf-8").strip()
     # Names are compared exactly: a lower-case agents.md can be a project's own docs.
     left = [p for p in copy.rglob("*") if p.name in INSTRUCTIONS | {Path(bench["reference"]).name}
+            or p.name.endswith(".instructions.md")
             or p.is_file() and not p.is_symlink() and abs(p.stat().st_size - len(target)) < 64
             and p.read_bytes().strip() == target]
-    require(not left, f"{bench['name']}: the copy still has {', '.join(str(p.relative_to(copy)) for p in left)}. "
+    require(not left, f"{bench['name']}: the copy still has {', '.join(sorted(str(p.relative_to(copy)) for p in left))}. "
                       "Add them to remove.")
     for path in [copy, *copy.rglob("*")]:
         if not path.is_symlink():

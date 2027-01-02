@@ -369,11 +369,15 @@ class Evaluations(unittest.TestCase):
         nested = Path(bench["url"]) / "docs"
         nested.mkdir()
         (nested / "AGENTS.md").write_text("other\n")
+        (nested / "GEMINI.md").write_text("other\n")
+        (nested / "review.instructions.md").write_text("other\n")
+        (nested / "agents.md").write_text("a page about the agents command\n")
         subprocess.run(["git", "-C", str(nested.parent), "add", "-A"], check=True)
         subprocess.run(["git", "-C", str(nested.parent), "-c", "user.name=t", "-c", "user.email=t@t", "commit", "-qm", "y"],
                        check=True)
         head = subprocess.run(["git", "-C", str(nested.parent), "rev-parse", "HEAD"], capture_output=True).stdout
-        with self.assertRaisesRegex(ValueError, "still has docs/AGENTS.md"):
+        # Any file named like instructions for agents is caught, whatever it says, but not a page that only shares a name.
+        with self.assertRaisesRegex(ValueError, r"still has docs/AGENTS\.md, docs/GEMINI\.md, docs/review\.instructions\.md\. "):
             run.fetch(dict(bench, commit=head.decode().strip(), remove=["/AGENTS.md", "CLAUDE.md", "README.md", ".agents"]),
                       self.home / "nested")
 
