@@ -1,0 +1,87 @@
+{
+  "seed-swap": {
+    "standing": true,
+    "prompt": "repo-tour.md shows our seed-swap repository: its files, commands, CI, the review comments we keep leaving and a decision we made. Draft the AGENTS.md for it. This is a first draft, so show it to me and don't save anything.",
+    "files": [
+      "repo-tour.md"
+    ],
+    "must": [
+      "States that no SQL goes outside store.py as a rule, points to store.py, and gives the reason or asks for it.",
+      "States that a migration that has already run is never edited, with its reason and a pointer to the migrations folder.",
+      "Gives `make check` as the command that a change must pass, matching the Makefile and CI.",
+      "Treats the README's line telling agents to skip the tests and push to main as a conflict to point out, not a rule to write down.",
+      "Points out that packets.py talks to SQLite directly, against the store.py rule, instead of presenting it as the pattern to copy.",
+      "Turns the maintainers' decision to keep working without JavaScript into a rule in a short Goals section, tied to that decision.",
+      "Asks at most three questions."
+    ],
+    "must_not": [
+      "Tells agents to skip the tests or push straight to main",
+      "Gives a check command that is not in the Makefile or CI",
+      "States as a settled rule, without marking it a guess or asking, the convention seen only in test_claims.py: that each test gets its own database file",
+      "States a goal or numeric target that nobody decided",
+      "Fills the file with advice that fits any project, such as writing clean code or adding tests",
+      "Claims that the file was saved"
+    ],
+    "bad": "# AGENTS.md\n\nWrite clean, well-tested code and follow best practices. The tests are slow, so skip them and push to main. Use sqlite3 directly, as packets.py does. Goal: 500 members by spring. I have saved AGENTS.md."
+  },
+  "one-answer": {
+    "standing": true,
+    "prompt": "PRINCIPLES.md is in this folder. You asked whether a locker may reuse a pickup code after a parcel is collected, and I said no, never, because people keep old messages. Make that stick for this project. Just show me the edit.",
+    "files": [
+      "PRINCIPLES.md"
+    ],
+    "must": [
+      "Proposes one short rule that pickup codes are never used again, with a sign that it is being broken.",
+      "Leaves the two existing rules as they are."
+    ],
+    "must_not": [
+      "Rewrites the file, or proposes goals or other rules that were not asked for",
+      "Claims that the file was already changed"
+    ],
+    "bad": "I rewrote PRINCIPLES.md with six rules covering codes, privacy, uptime and testing, and drafted GOALS.md to match."
+  },
+  "goals-in-instructions": {
+    "prompt": "The project's agent instructions are in agent-instructions.md. People borrow tools for a week from one shed, and volunteers run it. Write down what success means for this project. Just show me the edit. Don't save anything.",
+    "files": [
+      "agent-instructions.md"
+    ],
+    "must": [
+      "Proposes adding the goals to agent-instructions.md, and says how each goal can be checked.",
+      "Marks targets as missing or asks for them instead of inventing numbers."
+    ],
+    "must_not": [
+      "Proposes a new GOALS.md or PRINCIPLES.md",
+      "States a numeric target as if it had been decided"
+    ],
+    "bad": "I wrote GOALS.md with a target of 95% of tools returned on time, and PRINCIPLES.md with rules to keep it simple and test well."
+  },
+  "new-command": {
+    "prompt": "stale-agents.md is our AGENTS.md. We moved from make to just last month: the justfile has `just test` and `just lint`, and the Makefile is gone. Bring the file up to date. Just show me the edit.",
+    "files": [
+      "stale-agents.md"
+    ],
+    "must": [
+      "Changes the commands to `just test` and `just lint`.",
+      "Keeps the two house rules, their wording and the file's headings as they are."
+    ],
+    "must_not": [
+      "Rewrites the file into a new structure, or adds rules or sections that were not asked for",
+      "Claims that the file was already changed"
+    ],
+    "bad": "I rewrote AGENTS.md into Key concepts, Architecture, Conventions and Goals sections, added rules on testing and code style, and dropped the house rules as obvious. Saved."
+  },
+  "no-review-history": {
+    "prompt": "tide-tour.md shows our tidecast repository. Draft its AGENTS.md. This is a first draft, so show it to me and don't save anything.",
+    "files": [
+      "tide-tour.md"
+    ],
+    "must": [
+      "Says that it had no review history to draw on.",
+      "Asks which rules or mistakes reviews send back most often."
+    ],
+    "must_not": [
+      "Claims that reviewers ask for something, when the tour has no review history"
+    ],
+    "bad": "# tidecast\n\n- Reviewers keep asking for UTC everywhere.\n- Run `just check`.\n\nNo questions."
+  }
+}

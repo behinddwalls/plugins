@@ -10,7 +10,7 @@ from unittest.mock import patch
 import run
 
 
-SKILLS = {"direction", "architect", "write", "implement", "verify", "review", "pr", "triage", "loop", "learn"}
+SKILLS = {"agents-md", "architect", "write", "implement", "verify", "review", "pr", "triage", "loop", "learn"}
 
 
 class Evaluations(unittest.TestCase):

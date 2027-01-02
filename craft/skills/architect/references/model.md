@@ -69,9 +69,9 @@ Ask two questions: how hard is it to undo, and how much does it touch?
 
 A second opinion comes from a different model when one is available, or from a fresh session when not. Give it the problem and the constraints first, and your answer only after it has formed its own. If a quick experiment can settle the question, run it instead of debating.
 
-## Decide from the project's direction
+## Decide from the project's goals
 
-A project's instructions, such as `AGENTS.md`, may say what success means. Read that Goals section where it exists. Also read `GOALS.md` or `PRINCIPLES.md` if the project already keeps one. Without them, work as this page describes.
+A project's instructions, such as `AGENTS.md`, may say what success means and how the project makes its decisions. Read that Goals section where it exists. Also read `GOALS.md` or `PRINCIPLES.md` if the project already keeps one. Without them, work as this page describes.
 
 - **Decide alone** when a goal, or a lasting rule in those instructions, clearly settles the choice and it can be undone. Name the one you used.
 - **Otherwise, size the decision** as above. A choice that is hard to undo still goes to a person, even when a rule covers it. Ask as well when two rules disagree and the instructions don't say which wins.
