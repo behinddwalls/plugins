@@ -101,6 +101,12 @@ prompt names the skill file, so this tests its wording and not whether it loads.
 skills and project instructions. They are told to use only their copy and to change
 nothing, but nothing enforces it or shows that they opened the skill. If the answer model and the judge come from the same family, they may share blind spots.
 
+With today's runner, no case whose files include the project's instructions has yet shown
+that a rule to look for and open them matters: in the runs tried, subagents read them
+anyway, even with a skill that never mentions them. An edit that only adds such a rule
+stays unproven, and a person decides whether to take it. A rule about acting on what the
+instructions say still needs a case.
+
 ## Check what loads
 
 [loading.json](loading.json) pairs each prompt with the skill it should load, if
@@ -199,11 +205,6 @@ a problem that needs it.
 
 A new skill has no old version to compare with, so its cases can't run until its
 first edit after it is merged.
-
-No case can show that a rule to read the project's instructions, such as `AGENTS.md`,
-matters. An answering agent reads every file it is given, named in the prompt or not,
-even when its skill never mentions instructions. Say so in the pull request instead of
-adding a case.
 
 ## Change the model
 
