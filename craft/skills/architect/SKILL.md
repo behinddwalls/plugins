@@ -29,7 +29,7 @@ Sketch two designs that differ in where the boundaries or the data sit, not just
 
 ## 4. Detail the components
 
-Fill in a component card for each part you add or change. Then design the errors as the model describes: for each connection, say what happens when it is slow, down, or repeated, which kind of error that is, which component handles it, and what the user sees.
+Fill in a component card for each part you add or change. Then design the errors as the model describes: for each connection, say what happens when it is slow, down, or repeated, which kind of error that is, which component handles it, and what the user sees. Call something safe, or no worse than before, only once you have tried it. Otherwise say that nobody has, and how to try it.
 
 ## 5. Settle the decisions
 
