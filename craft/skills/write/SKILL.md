@@ -9,7 +9,7 @@ Write up the work without redesigning it. Start directly from settled material, 
 
 ## 1. Set the scope
 
-Read the request and latest source. Identify the reader, what they need to decide or do and the agreed changes. Preserve protected sections and honor source exclusions. Never invent decisions, evidence or approvals.
+In a project, start from its `AGENTS.md`, or the file it keeps for agents instead, and what it points to. Read the request and latest source. Identify the reader, what they need to decide or do and the agreed changes. Preserve protected sections and honor source exclusions. Never invent decisions, evidence or approvals.
 
 For an analysis, comparison or investigation, settle the question and who will act on the answer. Ask only if the request leaves them unclear. Gather the evidence before drafting. Lead with the answer and how sure you are. Then give the evidence for and against it, what was not checked and what would change the answer. Leave the decision to its owner.
 

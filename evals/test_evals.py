@@ -247,6 +247,12 @@ class Evaluations(unittest.TestCase):
             used |= run.fixtures(probe).keys()
         self.assertEqual(used, {p.name for p in (run.EVALS / "fixtures").iterdir()})
 
+    def test_every_skill_reads_agents_md(self):
+        # A skill may name it in a reference that it reads first, as architect does in its model.
+        for folder in (run.ROOT / run.PLUGIN / "skills").iterdir():
+            text = "".join(page.read_text(encoding="utf-8") for page in folder.rglob("*.md"))
+            self.assertTrue("AGENTS.md" in text, folder.name)
+
     def test_links_between_skills(self):
         skills = run.ROOT / run.PLUGIN / "skills"
         linked = set()

@@ -11,7 +11,7 @@ Nobody may be watching. Where another skill says to ask the user, you are blocke
 
 Work on the repository the user names, or the current one. Use whatever access to GitHub this session has. Some places allow only `gh api`, whose list of issues also contains the pull requests: skip entries with a `pull_request` field.
 
-Read `../loop/SKILL.md`, relative to this file, for the labels, whose words count and what makes a design significant. A person with **write access** is one whose `permission` in `repos/{owner}/{repo}/collaborators/{user}/permission` is `admin` or `write`. If it can't be read, treat them as having none.
+Start from the project's `AGENTS.md` on the main branch, or the file it keeps for agents instead, and what it points to. Then read `../loop/SKILL.md`, relative to this file, for the labels, whose words count and what makes a design significant. A person with **write access** is one whose `permission` in `repos/{owner}/{repo}/collaborators/{user}/permission` is `admin` or `write`. If it can't be read, treat them as having none.
 
 Start every comment you post with `Triage:`, and end it with a line that says an agent wrote it. A comment is triage's own only if it starts that way and its author has write access.
 

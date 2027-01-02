@@ -9,7 +9,7 @@ The implementer makes it work. The verifier determines whether it works. Neither
 
 ## 1. Choose the checks before reading the verdict
 
-Start with the original request, success measures, changed version, run instructions and constraints. Without a handoff, find these in the request, agreed design, project instructions, including any Goals section, `GOALS.md` if the project already keeps one, and change under test. Check only the goals this change affects. Do not infer the right answer from the new code. Ask for a missing expectation or mark that measure blocked.
+Start from the project's `AGENTS.md`, or the file it keeps for agents instead, and what it points to. Then take the original request, success measures, changed version, run instructions and constraints. Without a handoff, find these in the request, agreed design, those instructions, including any Goals section, `GOALS.md` if the project already keeps one, and change under test. Check only the goals this change affects. Do not infer the right answer from the new code. Ask for a missing expectation or mark that measure blocked.
 
 Respect user and host settings. Use the current model for straightforward checks. For high-risk work such as migrations, prefer an independent check when authorized. Use a fresh context with another model family if possible, otherwise the same model. Send only these instructions and the inputs above. If you are that verifier, do the checks yourself.
 

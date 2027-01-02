@@ -10,7 +10,7 @@ The skills are written for daily use. They are kept few and short on purpose.
 
 ## What is here
 
-Everything ships as one plugin, called `craft`. [The model](craft/skills/architect/references/model.md) holds the ideas behind the skills. Architect reads all of it. The others carry the rules they need and open a section where they need more.
+Everything ships as one plugin, called `craft`. [The model](craft/skills/architect/references/model.md) holds the ideas behind the skills. Architect reads all of it. The others carry the rules they need and open a section where they need more. Each skill reads the project's `AGENTS.md`, or the file it keeps for agents instead, and what it points to.
 
 | Skill | What it does | Status |
 | --- | --- | --- |
