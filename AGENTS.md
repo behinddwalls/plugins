@@ -100,6 +100,12 @@ Rewording a rule or adding one to a single skill is not.
 
 ## Merging a pull request
 
+Open every pull request as a draft, with `gh pr create --draft`. Mark it ready with
+`gh pr ready` only once a clean review covers its latest commit, its checks have passed,
+any final check has the result this file asks for, and its description is final: just
+before you merge it or leave it to Preetam. A pull request still in draft isn't ready
+for him.
+
 Merge your own pull request without asking anyone once all of this is true, unless it
 needs a person as described below. The owner agreed to that in advance, also for edits
 to skills, although those are instructions for agents. "Your own" includes one that an
