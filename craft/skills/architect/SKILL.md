@@ -12,6 +12,7 @@ Read [the model](references/model.md) first. It holds the component card, the ga
 ## 1. Understand the problem
 
 - If there is existing code or documentation, read what the change touches before proposing anything. Reuse what is there.
+- If the user names a project to follow, read its rules and folders and follow them. Put each place you would differ under **Decisions for you**, with what following it would look like.
 - Read the project's instructions, including any Goals section. Also read `GOALS.md` or `PRINCIPLES.md` if the project already keeps one. Take the success measures from the goals, and let a lasting rule settle what it covers, as the model describes.
 - State the problem, who has it, what is out of scope, and how success will be measured.
 - Ask the user only what you cannot find out and what would change the design, all in one message and at most three questions. For everything else, make an assumption and list it.
