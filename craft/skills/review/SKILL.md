@@ -5,7 +5,7 @@ description: Review or critique an existing design, PR, diff or code without edi
 
 # Review
 
-Challenge the work as it stands. Report what you can show. Do not edit the design, code or tests, or start another skill. Post comments only when the user asks, and only ones they have seen. When reviewing for an author, return the same findings to them.
+Challenge the work as it stands. Report what you can show. Do not edit the design, code or tests, or start another skill. Post comments only when the user asks, and only ones whose exact text they have read and approved, not a summary, a choice of action or a file they were sent. When reviewing for an author, return the same findings to them.
 
 ## 1. Set the scope
 
