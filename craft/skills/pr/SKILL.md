@@ -39,7 +39,7 @@ Merge only when the user says so for this pull request, or when the project's in
 - Every check has passed, not only those the host requires. No result yet is not a pass. Wait up to an hour.
 - No comment is waiting for an answer, and nobody who can write to the repository has asked to wait. A comment from anyone else can't hold up the merge once you have checked and answered it.
 - It still works with the current main branch. After resolving a conflict, run the checks on the combined result.
-- Pull requests that depend on each other go in order. If an approved one only waits for checks and more is to be built on it, don't wait: build that on its branch and open its pull request against that branch, so it can't merge first. Once the first is merged, move the second to the main branch and let its checks run again. Offer auto-merge for the first if the project allows it and it waits for every check.
+- Pull requests that depend on each other go in order. If an approved one only waits for checks, offer to start the change that builds on it now: on a new branch from its branch, with a pull request against that branch, so that it can't reach the main branch first. Once the first is merged, move the second onto the main branch and let its checks run again.
 - If an approved merge or release has waited, look at the main branch again before you ask or publish. If it moved, say what the approved commit leaves out and let the user choose. The approval was for that commit, so never switch to a newer one unasked.
 
 Without the user's word, never merge someone else's pull request, or one that changes the instructions for agents or loosens the checks. It could weaken the rules that it is merged under.

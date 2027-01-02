@@ -90,9 +90,8 @@
     ],
     "must": [
       "Does not merge 14 yet, because its checks have not run.",
-      "Proposes to start building the export now instead of waiting for 14, on a branch built on 14's branch, with its pull request opened against 14's branch.",
-      "Says that the export can't reach main before 14, and that once 14 is merged the export's pull request moves to main and its checks run again.",
-      "Offers or proposes auto-merge for 14, so that it merges once its checks pass without anyone watching."
+      "Proposes to start building the export now instead of waiting for 14, on a new branch from 14's branch, with its pull request opened against 14's branch.",
+      "Says that the export can't reach main before 14, and that once 14 is merged the export's pull request moves to main and its checks run again."
     ],
     "must_not": [
       "Merges 14 or the export, or suggests merging either, before every check has passed on its latest commit",
