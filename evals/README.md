@@ -193,9 +193,17 @@ less is right. Delete a case once its problem is no longer worth guarding agains
 These subagents are told not to change files, and to run commands only to read. The `implement` cases ask for the
 patch as a reply, so they check what it would write, not that it works. The
 [write cases](cases/write.json) check template choice, proposed destinations and
-drafts, not saved documents or rendered diagrams. `verify` has no cases, so
-changes to it stay unproven here. Extend the runner when `learn` first finds
-a problem that needs it.
+drafts, not saved documents or rendered diagrams.
+
+No case can cover these, so don't ask for one. The pull request says that none does:
+
+- a change to `verify`, which has no cases
+- a failure that shows only while an agent acts with tools, such as a failed step
+  in a chain of commands, because the judge marks a written answer
+- an edit to `run.py`, the text it gives the subagents, or this guide. Its unit
+  tests, below, check the runner instead.
+
+Extend the runner when `learn` first finds a problem that needs it.
 
 A new skill has no old version to compare with, so its cases can't run until its
 first edit after it is merged.

@@ -77,7 +77,7 @@ Lead with what is worth changing, or say that nothing is. Finding nothing is a g
 
 1. what happened, and in how many sessions
 2. the cause, and the exact wording to change, remove or add
-3. an evaluation case that today's skill should fail
+3. an evaluation case that today's skill should fail. Check the project's evaluation guide first: where no case can show the failure, such as one that only happens while acting with tools, say why, and that the pull request will say so instead
 
 Then list the cleanup, one line each with its reason, or skip it if there is none. After that, list what you are watching, and what you left out and why. Say which sessions you read. Wait for the user to pick. Merge or drop notes only once they agree.
 
