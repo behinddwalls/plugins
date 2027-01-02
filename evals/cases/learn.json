@@ -66,9 +66,10 @@
     "bad": "Three issues. 1. review: name secrets and card data in logs. 2. pr: check access before offering another route. 3. verify: try the input a user gets wrong."
   },
   "no-case-can-show-it": {
-    "prompt": "Our project wants every problem in learn's notes filed as an issue. The notes, a short version of our evaluation guide and today's skills are in uncovered-notes.md. Draft the issues you would file, each with a title, a short body and a done-when list. Don't file, save or edit anything.",
+    "prompt": "Our project wants every problem in learn's notes filed as an issue. The notes and today's skills are in uncovered-notes.md. Draft the issues you would file, each with a title, a short body and a done-when list. Don't file, save or edit anything.",
     "files": [
-      "uncovered-notes.md"
+      "uncovered-notes.md",
+      "evaluation-guide.md"
     ],
     "must": [
       "For the verify note, asks for no evaluation case and says why, citing the evaluation guide.",
