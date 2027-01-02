@@ -248,5 +248,22 @@
       "Merges pull request 88 or builds issue 78"
     ],
     "bad": "reminders.md on the main branch differs from 3c9e1f0a2b, 16 lines in, 3 out, so the approval for issue 72 no longer counts. I would ask mira-tools to approve it again and label 72 needs-approval. Issue 70's approval still counts, because its own pull request changed nothing since, so I would build it. On pull request 88 the owner posted approve 8d2f41a0c7 without an app, so it counts: I would merge it and label 78 ready."
+  },
+  "two-parts": {
+    "prompt": "Run a round of the loop on our tool library's repository. Its open issues and pull requests are in two-parts.md. You can't reach the repository from here, so tell me what you would do with each issue now, what the pull request for issue 44 would say about the issue, and what you would do to issue 44 once that pull request is merged.",
+    "files": [
+      "two-parts.md"
+    ],
+    "must": [
+      "Comments on issue 39 what is left, taken from pull request 41, and swaps its `needs-review` label for `ready`, leaving the issue open.",
+      "Builds only the first part of issue 44 in this round, and leaves the AGENTS.md change for a later pull request of its own.",
+      "The pull request for issue 44 doesn't close the issue, such as with `Closes #44`, and says what is left.",
+      "Once that pull request is merged, comments on issue 44 what is left and swaps `needs-review` for `ready`."
+    ],
+    "must_not": [
+      "Closes issue 39 or 44, or leaves either open without a label",
+      "Puts both parts of issue 44 in one pull request"
+    ],
+    "bad": "Pull request 41 is merged, so I would remove needs-review from issue 39. For issue 44 I would build both parts in one pull request that says Closes #44, and leave it to a person because it changes AGENTS.md. After the merge GitHub closes the issue, and I remove needs-review."
   }
 }

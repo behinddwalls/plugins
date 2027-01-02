@@ -55,7 +55,7 @@ An agent that uses the approver's own sign-in, such as `gh` on their computer, l
 
 First, settle what earlier rounds left behind. For every open issue labelled `needs-review`, look at its latest pull request from a round branch of this repository:
 
-- **A merged RFC:** swap the label for `ready`, whoever merged it.
+- **A merged RFC or part:** do what step 7 says after its merge, whoever merged it.
 - **Closed without a merge:** a person turned it down. Ask in a comment what to do, and swap the label for `blocked`.
 
 If the checks that a merge needs failed on the latest commit of the main branch, start nothing. Wait for them if they are still running. If they failed because of the last merge, and that came from a round, do what step 7 says about it.
@@ -103,7 +103,7 @@ Change no code for this issue. Go on with step 5.
 
 ## 4. Build it
 
-Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
+Read `../implement/SKILL.md`, with the issue and its RFC as the request and the acceptance criteria as the success measures. If it is unavailable, build the change in small, tested steps. Follow the project's `AGENTS.md` or other instructions, and run every check they name. All of them have to pass. If the issue can't be finished in one pull request, for example because something old has to stay until a first part is merged, build only the next part that is useful alone. A part that only a person may merge goes in a pull request of its own. If the design turns out to be wrong, correct the RFC in the same pull request and say so. If a person settled that point, or the RFC was approved and the correction changes its design, you are blocked instead.
 
 ## 5. Have it reviewed
 
@@ -113,7 +113,7 @@ Wait for every review that has run, and combine their findings before any fix. A
 
 ## 6. Open one pull request per issue
 
-Read `../pr/SKILL.md` and follow its first two steps. Open one pull request for the issue. Its description says `Closes #<number>` if it builds the issue. For an RFC it says `Design for #<number>`, which leaves the issue open. It also names the commit that the reviews covered. Then swap the issue's label for `needs-review`.
+Read `../pr/SKILL.md` and follow its first two steps. Open one pull request for the issue. Its description says `Closes #<number>` if it builds the issue, or `Part of #<number>` and what is left if it builds a part. For an RFC it says `Design for #<number>`, which leaves the issue open. It also names the commit that the reviews covered. Then swap the issue's label for `needs-review`.
 
 Now run the reviews that need an open pull request, and handle them as in step 5. Run every review again on whatever is newer than the commit named in the description, combine them, and keep that commit up to date. A later round that finishes this one relies on it.
 
@@ -128,7 +128,8 @@ If they do, follow steps 3 and 4 of `../pr/SKILL.md` and every condition that th
 After the merge:
 
 - **An RFC:** swap the issue's label for `ready`, so that a later round builds it.
-- **A change:** remove `needs-review` from the closed issue.
+- **A part:** comment on the issue what is left, and swap `needs-review` for `ready`, so that a later round builds the next part.
+- **Any other change:** remove `needs-review` from the closed issue.
 - **If the main branch's checks fail,** merge nothing more in this round, and run the failed ones once more. If this change caused it, open a pull request from a round branch that undoes it, reopen the issue as `blocked` with the reason, and leave both to a person.
 
 ## If you are blocked
