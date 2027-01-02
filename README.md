@@ -84,7 +84,7 @@ Use **verify** on its own to check work that is already built. Give it the expec
 /craft:verify the eleventh webhook in a minute returns 429 and queues no delivery
 ```
 
-Use **review** to challenge an existing approach, including code outside a diff. It follows assumptions into unchanged callers and consumers. It reports without editing, and posts comments only when you ask. For someone else's pull request whose review may be posted, it recommends Approve, Request changes or Comment, and lists each comment with its file, line and exact text, ticked when it recommends posting it, so you untick what you want to hold back. Use **architect** to choose or change the approach.
+Use **review** to challenge an existing approach, including code outside a diff. It follows assumptions into unchanged callers and consumers. It reports without editing, and posts comments only when you ask, and only ones whose exact text you have read. For someone else's pull request whose review may be posted, it recommends Approve, Request changes or Comment, and lists each comment with its file, line and exact text, ticked when it recommends posting it, so you untick what you want to hold back. Use **architect** to choose or change the approach.
 
 ```
 /craft:review the webhook retry change. What happens when the worker also retries?
