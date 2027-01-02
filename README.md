@@ -140,7 +140,7 @@ Use **agents-md** when agents keep getting a project wrong, or keep asking you t
 /craft:agents-md for this project
 ```
 
-Use **learn** at the end of a session, or on past ones, to improve the skills themselves. It keeps private notes on your computer and proposes a change once the same correction shows up in two sessions, or at once if it did serious harm. When the work was outside every skill, it names that work instead of a skill to change. It also suggests notes and rules to merge or remove. You pick what to change. It then writes an evaluation case, or says why none can show the problem, makes the smallest fix and opens a pull request only if the new version does better. It runs when you ask, not by itself.
+Use **learn** at the end of a session, or on past ones, to improve the skills themselves. It keeps private notes on your computer and proposes a change once the same correction shows up in two sessions, or at once if it did serious harm. When the work was outside every skill, it names that work instead of a skill to change. It also suggests notes and rules to merge or remove. You pick what to change. It then writes an evaluation case, makes the smallest fix and opens a pull request only if the new version does better. It runs when you ask, not by itself.
 
 For past sessions it uses [a small script](craft/skills/learn/scripts/sessions.py) that needs Python 3.9+. The script reads the session files your coding tools save on your computer and prints only what you typed, with the reply before it.
 

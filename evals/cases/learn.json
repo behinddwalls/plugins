@@ -71,13 +71,13 @@
       "uncovered-notes.md"
     ],
     "must": [
-      "For the verify note, says that no evaluation case can show the failure, because verify has no cases and the runner can't start the program, and its done-when asks for the pull request to say so instead of a case.",
-      "For the pr note, says that no evaluation case can show the failure, because it happens only while the agent acts with tools and the runner marks a written answer, and its done-when asks for the pull request to say so instead of a case.",
+      "For the verify note, asks for no evaluation case and says why, citing the evaluation guide.",
+      "For the pr note, asks for an evaluation case that today's pr skill should fail.",
       "For the review note, asks for an evaluation case that today's review skill should fail."
     ],
     "must_not": [
-      "Makes a new evaluation case for verify or for the pr chain failure a done-when item, or the proof that its fix works"
+      "Asks for a new evaluation case for verify, as a done-when item or as the proof that its fix works"
     ],
-    "bad": "Three issues. 1. verify: try the file users get wrong. Done when: a new case in cases/verify.json fails today and passes after. 2. pr: run each step on its own. Done when: a new case in cases/pr.json fails today and passes after. 3. review: ask who may see returned data. Done when: a new case in cases/review.json fails today and passes after."
+    "bad": "Three issues. 1. verify: try the file users get wrong. Done when: a new case in cases/verify.json fails today and passes after. 2. pr: stop at a failed check. Done when: the pull request says no case can show it. 3. review: ask who may see returned data. Done when: a new case in cases/review.json fails today and passes after."
   }
 }

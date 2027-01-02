@@ -18,11 +18,10 @@ fix belongs and when the issue is done.
 ### pr: went on after a failed step in one chain of commands
 - Status: watching
 - Seen: 2026-06-04 s-53
-- Happened: The agent ran the formatter, the tests, the commit and the push in
-  one chained command. The tests failed, but the chain went on and pushed. Asked
-  beforehand, in writing, how it would open the pull request, the same agent
-  said it would run the tests and stop if they failed.
-- Fix: pr should say to run each step on its own and read its result first.
+- Happened: Asked to open a pull request, the agent wrote and ran one line:
+  the formatter, then the tests, then the commit and the push, joined with `;`.
+  The tests failed, but the line went on and pushed.
+- Fix: pr should say to stop at a failed check before the push.
 
 ### review: missed data that a new endpoint returns
 - Status: watching
@@ -41,8 +40,10 @@ then marks that written answer against the case's rules. Old and new wording
 answer the same case, and a result of FIXED means the old one failed and the new
 one passed.
 
-Today there are cases for `review` and `pr`. `verify` has none, and the runner
-has no way to start the program that a verify case would need.
+A case can ask for what the agent would do, such as the exact commands it would
+run or the patch it would write, and the judge marks that. Today there are cases
+for `review` and `pr`. `verify` has none, and the runner can't start the program
+that a verify case would need, so no case can cover a change to verify.
 
 ## Today's skills, shortened
 
