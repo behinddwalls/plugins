@@ -200,6 +200,11 @@ a problem that needs it.
 A new skill has no old version to compare with, so its cases can't run until its
 first edit after it is merged.
 
+No case can show that a rule to read the project's instructions, such as `AGENTS.md`,
+matters. An answering agent reads every file it is given, named in the prompt or not,
+even when its skill never mentions instructions. Say so in the pull request instead of
+adding a case.
+
 ## Change the model
 
 Edit [models.json](models.json). `model` answers, and should be the one you use
