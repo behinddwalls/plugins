@@ -126,14 +126,15 @@ A case is invented, so it shows one problem. A benchmark shows how a skill does 
 project, against what its own maintainers wrote. [benchmarks.json](benchmarks.json) pins each
 public repository once, under `repos`: its URL, a commit, its license, the reference file
 that the drafts are compared with, and what to `remove` from the copy: the reference and
-every other instruction for agents. `remove` works like `.gitignore`: a name without a
-slash, such as `AGENTS.md` or `.agents`, goes at any depth, and one with a slash, such as
-`/.github/instructions`, from the top. Each entry under `benchmarks` names a skill, a
+every other instruction for agents. A name without a slash in `remove`, such as `AGENTS.md`
+or `.agents`, goes at any depth, and one with a slash, such as `/.github/instructions`,
+from the top. As in shell patterns, `*` also matches `/`, and there is no `!`. Each entry under `benchmarks` names a skill, a
 pinned repository and the prompt, so any skill can use the same pin.
 
 At `--start`, the script fetches only the pinned commit and streams its files into the
-copy, without history and without the removed paths. It stops if a file of the
-reference's name, or a copy of the reference, is left. The reference stays out of
+copy, without history and without the removed paths. It stops if a copy of the reference,
+or a file with its name or another common name for agent instructions, such as
+`CLAUDE.md` or `.cursor`, is left. The reference stays out of
 the copy. The contestants draft the file from the copy in fresh subagents: no skill, the
 old skill where `--old` has a different version of it, and the new skill. Each drafts once, or twice
 with `--final`. One judge on the other model gets the reference and every draft, mixed in

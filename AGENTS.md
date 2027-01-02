@@ -54,8 +54,9 @@ Say so in the pull request if no case can cover the edit, such as one to `verify
   code, names or private details from the work that a lesson came from. Invent the
   examples in cases. The one exception is a benchmark: a public repository under an open
   source license, pinned by commit in `evals/benchmarks.json` and fetched only at run
-  time. Commit its URL, commit, license and paths. A pull request may give the numbers
-  and short descriptions of missed rules, never the project's text or the drafts.
+  time. Commit its name, URL, commit, license and paths. A pull request, issue or comment
+  may give the numbers and short descriptions of missed rules, never the project's text
+  or the drafts.
 - **Keep the skills few and short.** Reword or remove before you add. A rule goes in
   one place, and one that a script or test can check goes there instead.
 - **Fix the cause.** An issue names a possible fix. Check that it is the smallest one

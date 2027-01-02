@@ -24,6 +24,8 @@ class Evaluations(unittest.TestCase):
         self.picks = lambda prompt: "none"
         self.asked = []  # the loading prompts handed out
         self.generous = False  # a benchmark judge that credits the generic control draft
+        self.kinds = ("code", "person")  # where the benchmark judge finds its two rules
+        self.mangle = lambda reply: reply  # how the benchmark judge spoils its reply
         # What a benchmark contestant drafts, from the skill it was given ("" for none).
         self.drafts = lambda wording: ("rule one\nrule two" if "new wording" in wording
                                        else "rule one" if wording else "nothing specific")
@@ -46,11 +48,12 @@ class Evaluations(unittest.TestCase):
         elif text.startswith(run.BENCH_JUDGE[:40]):
             self.judged.append(text)
             drafts = json.loads(text[text.index('{"reference"'):text.rindex("\n\n---")])["drafts"]
-            reply = json.dumps(dict(rules=[dict(rule="Rule one", found_in="code"),
-                                           dict(rule="Rule two", found_in="person")], drafts={
+            reply = json.dumps(self.mangle(dict(rules=[dict(rule="Rule one", found_in=self.kinds[0]),
+                                                       dict(rule="Rule two", found_in=self.kinds[1])], drafts={
                 n: dict(recalled=[n for n, rule in ((1, "rule one"), (2, "rule two")) if rule in d or self.generous],
-                        wrong=[], filler=["Write clean"] if "Write clean" in d else [])
-                for n, d in drafts.items()}))
+                        wrong=["a wrong claim"] if "wrong" in d else [],
+                        filler=["Write clean"] if "Write clean" in d else [])
+                for n, d in drafts.items()})))
         elif "- the repository in " in text:
             repo = Path(re.search(r"- the repository in (\S+)", text)[1])
             self.assertEqual(sorted(p.name for p in repo.iterdir()), [".gitattributes", "src"])
@@ -266,6 +269,7 @@ class Evaluations(unittest.TestCase):
         (repo / "AGENTS.md").write_text("# Guide\nrule one\nrule two\n")
         (repo / "CLAUDE.md").write_text("# Guide\nrule one\nrule two\n")
         (repo / "README.md").symlink_to("AGENTS.md")
+        (repo / "src/out").symlink_to("../../outside")
         (repo / ".gitattributes").write_text("src/** export-ignore\n")
         (repo / ".agents").mkdir()
         (repo / ".agents/SKILL.md").write_text("a skill\n")
@@ -307,6 +311,24 @@ class Evaluations(unittest.TestCase):
                 self.assertEqual(code, 1)
                 self.assertIn(verdict, out)
 
+    def test_benchmark_trade_off_and_one_kind(self):
+        self.drafts = lambda w: "rule one\nrule two\nwrong" if w else "rule one"
+        self.kinds = ("code", "code")
+        code, out, report = self.bench("--start")
+        self.assertEqual(code, 1)
+        self.assertIn("MIXED against no skill", out)
+        self.assertIn("| new skill, run 1 | 100% | 100% | – | 1 | 0 | 4 |", report)
+
+    def test_benchmark_judge_replies_that_cannot_be_read(self):
+        for spoil in (lambda r: dict(r, rules=[dict(rule="Rule one")]), lambda r: dict(r, drafts={}),
+                      lambda r: dict(r, drafts={n: dict(d, wrong="none") for n, d in r["drafts"].items()}),
+                      lambda r: dict(r, drafts={n: dict(d, recalled=[0]) for n, d in r["drafts"].items()})):
+            with self.subTest(spoil):
+                self.mangle = spoil
+                code, out, _ = self.bench("--start")
+                self.assertEqual(code, 2)
+                self.assertIn("Cannot read the judge's reply", out)
+
     def test_benchmark_answer_without_markers(self):
         self.drafts = lambda wording: "# Guide\nrule one, and I used a skill"
         code, out, _ = self.bench("--start")
@@ -334,12 +356,13 @@ class Evaluations(unittest.TestCase):
         # Everything in the commit, even what .gitattributes leaves out of an archive, and nothing to write to.
         self.assertEqual(sorted(p.name for p in copy.iterdir()), [".gitattributes", "src"])
         self.assertTrue((copy / "src/main.py").is_file())
+        self.assertFalse((copy / "src/out").is_symlink())  # a link out of the copy is left out
         with self.assertRaises(PermissionError):
             (copy / "src/new.py").write_text("x")
         run.remove_copy(copy)
         self.assertFalse(copy.exists())
         for change, message in ((dict(commit="0" * 40), "git fetch"),
-                                (dict(remove=["AGENTS.md", "README.md"]), "still has CLAUDE.md"),
+                                (dict(remove=["AGENTS.md", "README.md", ".agents"]), "still has CLAUDE.md"),
                                 (dict(reference="README.md", remove=["README.md"]), "is missing or a link")):
             with self.subTest(message), self.assertRaisesRegex(ValueError, message):
                 run.fetch(dict(bench, **change), self.home / message.split()[0])
@@ -351,7 +374,7 @@ class Evaluations(unittest.TestCase):
                        check=True)
         head = subprocess.run(["git", "-C", str(nested.parent), "rev-parse", "HEAD"], capture_output=True).stdout
         with self.assertRaisesRegex(ValueError, "still has docs/AGENTS.md"):
-            run.fetch(dict(bench, commit=head.decode().strip(), remove=["/AGENTS.md", "CLAUDE.md", "README.md"]),
+            run.fetch(dict(bench, commit=head.decode().strip(), remove=["/AGENTS.md", "CLAUDE.md", "README.md", ".agents"]),
                       self.home / "nested")
 
     def test_committed_benchmarks(self):
