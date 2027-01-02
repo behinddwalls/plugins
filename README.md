@@ -93,7 +93,7 @@ Use **review** to challenge an existing approach, including code outside a diff.
 
 Review runs by default before presenting a substantial design and after a behavior change, even when verification is blocked. Small fixes get a short pass; trivial edits skip it. The author fixes proven issues in scope and rechecks once. Implementation shares that one repair pass across verification and review, then reports what remains.
 
-Use **pr** once a change is built and checked. It opens the pull request, fixes what reviewers and checks find, and drafts replies for you to post. It merges only when you or the project's `AGENTS.md` say so, and only if the approvals and checks cover the latest commit.
+Use **pr** once a change is built and checked. It opens the pull request, fixes what reviewers and checks find, and drafts replies for you to post. It merges only when you or the project's `AGENTS.md` say so, and only if the approvals and checks cover the latest commit. While an approved one only waits for checks, it offers to start the next change on top of it instead of waiting.
 
 ```
 /craft:pr open one for this change
