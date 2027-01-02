@@ -55,7 +55,7 @@ An agent that uses the approver's own sign-in, such as `gh` on their computer, l
 First, settle what earlier rounds left behind. For every open issue labelled `needs-review`, look at its latest pull request from a round branch of this repository:
 
 - **A merged RFC:** swap the label for `ready`, whoever merged it.
-- **Closed without a merge:** comment, and swap the label for `blocked`. If the main branch was force-pushed in the same second as its closing, as `repos/{owner}/{repo}/activity` shows, and no longer contains its `base.sha`, a reset closed it. Say so, ask once, on the oldest such issue, whether to rebuild them all from the new main branch, and link that comment from the others. Never push, reopen or merge their old branches. Otherwise a person turned it down: ask what to do.
+- **Closed without a merge:** comment, and swap the label for `blocked`. If `repos/{owner}/{repo}/activity?ref=<main branch>&activity_type=force_push` shows a force push within a few minutes of its closing, before or after it, and the main branch no longer contains its `base.sha` (`compare/{base.sha}...<main branch>` is neither `ahead` nor `identical`, or finds no common ancestor), a reset closed it. Say so, ask once, on the oldest such issue, whether to rebuild them all from the new main branch, and link that comment from the others. Never push, reopen or merge their old branches. Otherwise a person turned it down: ask what to do.
 
 If the checks that a merge needs failed on the latest commit of the main branch, start nothing. Wait for them if they are still running. If they failed because of the last merge, and that came from a round, do what step 7 says about it.
 
