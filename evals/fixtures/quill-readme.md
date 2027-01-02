@@ -23,7 +23,8 @@ Then it calls `check`, which returns a list of findings and never stops a recipe
 loading.
 
 Quantities in the model are in grams and millilitres. Programs convert them to cups or
-ounces when they show them.
+ounces when they show them. Times in the model, such as when a recipe was
+added, are in UTC. Programs show them in local time.
 
 ## Contributing
 
